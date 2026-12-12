@@ -18,12 +18,12 @@ DATA_FILES = [
 ]
 
 NAV = [
-    ("home", "家", "Home", "Dashboard belajar harian"),
-    ("learn", "学", "Learn", "Materi dan learning path"),
-    ("vocabulary", "词", "Vocabulary", "Kosakata dan flashcards"),
-    ("practice", "练", "Practice", "Latihan dan evaluasi"),
-    ("progress", "进", "Progress", "Statistik dan perkembangan"),
-    ("profile", "设", "Profile", "Pengaturan dan preferensi"),
+    ("home", "house", "Home", "Dashboard belajar harian"),
+    ("learn", "book-open", "Learn", "Materi dan learning path"),
+    ("vocabulary", "layers", "Vocabulary", "Kosakata dan flashcards"),
+    ("practice", "target", "Practice", "Latihan dan evaluasi"),
+    ("progress", "trending-up", "Progress", "Statistik dan perkembangan"),
+    ("profile", "user", "Profile", "Pengaturan dan preferensi"),
 ]
 
 
@@ -64,12 +64,12 @@ def build(include_n: bool = False) -> Path:
     css = build_css()
 
     side_nav = "".join(
-        f'<a href="#{h}" data-r="{h}"><span class="g" aria-hidden="true">{g}</span>'
+        f'<a href="#{h}" data-r="{h}"><span class="g" aria-hidden="true"><i data-lucide="{g}"></i></span>'
         f'<span>{t}<small>{s}</small></span></a>'
         for h, g, t, s in NAV
     )
     bot_nav = "".join(
-        f'<a href="#{h}" data-r="{h}"><span class="g" aria-hidden="true">{g}</span>{t}</a>'
+        f'<a href="#{h}" data-r="{h}"><span class="g" aria-hidden="true"><i data-lucide="{g}"></i></span>{t}</a>'
         for h, g, t, s in NAV
     )
 
@@ -82,6 +82,7 @@ def build(include_n: bool = False) -> Path:
         '<meta name="claude:viewport-fit-sides" content="cover">\n'
         '<title>Belajar HSK</title>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">\n'
+        '<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>\n'
         f'<style>{css}</style>\n'
         '</head>\n'
         '<body>\n'

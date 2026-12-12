@@ -43,6 +43,7 @@ function render(){
   document.title='Belajar HSK';
   if($('#pad'))mountPad();
   if($('#hw'))mountHW();
+  if(window.lucide)lucide.createIcons();
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 window.addEventListener('resize',()=>{if($('#pad'))mountPad()});
