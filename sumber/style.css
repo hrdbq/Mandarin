@@ -1,28 +1,54 @@
 
-/* Layout: a workbook. Education palette (Graphite #1C1F3A, Notebook #FAF7F0, Chalk Green #1B5845, Highlighter #FFE45C, Ruby #B1223F, Periwinkle #C9CCFF). */
+/* Design System: Education Palette
+   Primary:   #B1223F (Ruby)        + tints & shades
+   Secondary: #1B5845 (Chalk Green) + tints & shades
+   Support:   #FFE45C (Highlighter), #C9CCFF (Periwinkle)
+   Neutrals:  #1C1F3A (Graphite) to #FAF7F0 (Notebook) */
 :root{
-  --bg:#FAF7F0; --surface:#FFFFFF; --ink:#1C1F3A; --muted:#4E5270; --line:#E2DEC9; --line-strong:#C5C0AA; --grid:#D9D5C3;
-  --accent:#1B5845; --accent-ink:#FAF7F0; --accent-soft:#E3EFEA;
-  --good:#1B5845; --good-soft:#E3EFEA; --bad:#B1223F; --bad-soft:#F9E6EA;
-  --hi:#FFE45C; --peri:#C9CCFF;
-  --t1:#B1223F; --t2:#9E6E00; --t3:#1B5845; --t4:#474E9C; --t0:#676B87;
+  /* Primary (Ruby) */
+  --primary:#B1223F; --primary-hover:#911B33; --primary-dark:#6E1326;
+  --primary-tint:#F9E6EA; --primary-tint-2:#F2CCD4; --primary-ink:#FAF7F0;
+  /* Secondary (Chalk Green) */
+  --secondary:#1B5845; --secondary-hover:#144334; --secondary-dark:#0E3025;
+  --secondary-tint:#E3EFEA; --secondary-tint-2:#C5DFD5; --secondary-ink:#FAF7F0;
+  /* Supporting accents */
+  --hi:#FFE45C; --hi-tint:#FFF7CC; --hi-shade:#9E6E00;
+  --peri:#C9CCFF; --peri-tint:#EEF0FF; --peri-shade:#474E9C;
+  /* Neutrals */
+  --n-950:#131528; --n-900:#1C1F3A; --n-700:#373B5C; --n-500:#565A7A;
+  --n-300:#C5C0AA; --n-200:#E2DEC9; --n-100:#F2EEE4; --n-50:#FAF7F0; --n-0:#FFFFFF;
+  /* Semantic tokens (Light) */
+  --bg:var(--n-50); --surface:var(--n-0); --surface-alt:var(--n-100);
+  --ink:var(--n-900); --muted:var(--n-500);
+  --line:var(--n-200); --line-strong:var(--n-300); --grid:#D9D5C3;
+  --accent:var(--primary); --accent-hover:var(--primary-hover);
+  --accent-ink:var(--primary-ink); --accent-soft:var(--primary-tint);
+  --good:var(--secondary); --good-soft:var(--secondary-tint);
+  --bad:var(--primary); --bad-soft:var(--primary-tint);
+  --t1:#B1223F; --t2:#9E6E00; --t3:#1B5845; --t4:#474E9C; --t0:var(--n-500);
   --f-hanzi:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
   --f-body:'Source Sans 3','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#131528; --surface:#1C1F3A; --ink:#FAF7F0; --muted:#B4B7D1; --line:#2D3158; --line-strong:#43487A; --grid:#343966;
-    --accent:#47B894; --accent-ink:#131528; --accent-soft:#1D3B3D;
-    --good:#47B894; --good-soft:#183834; --bad:#FF738B; --bad-soft:#3B1A2B;
-    --hi:#FFE45C; --peri:#C9CCFF;
+    --bg:var(--n-950); --surface:var(--n-900); --surface-alt:#24284A;
+    --ink:var(--n-50); --muted:#B4B7D1;
+    --line:#2D3158; --line-strong:#43487A; --grid:#343966;
+    --accent:#E04B69; --accent-hover:#C92A4B;
+    --accent-ink:var(--n-50); --accent-soft:#3D1A29;
+    --good:#47B894; --good-soft:#183834;
+    --bad:#FF738B; --bad-soft:#3B1A2B;
     --t1:#FF738B; --t2:#FFE45C; --t3:#5CD1AA; --t4:#C9CCFF; --t0:#A4A8C4; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#131528; --surface:#1C1F3A; --ink:#FAF7F0; --muted:#B4B7D1; --line:#2D3158; --line-strong:#43487A; --grid:#343966;
-  --accent:#47B894; --accent-ink:#131528; --accent-soft:#1D3B3D;
-  --good:#47B894; --good-soft:#183834; --bad:#FF738B; --bad-soft:#3B1A2B;
-  --hi:#FFE45C; --peri:#C9CCFF;
+  --bg:var(--n-950); --surface:var(--n-900); --surface-alt:#24284A;
+  --ink:var(--n-50); --muted:#B4B7D1;
+  --line:#2D3158; --line-strong:#43487A; --grid:#343966;
+  --accent:#E04B69; --accent-hover:#C92A4B;
+  --accent-ink:var(--n-50); --accent-soft:#3D1A29;
+  --good:#47B894; --good-soft:#183834;
+  --bad:#FF738B; --bad-soft:#3B1A2B;
   --t1:#FF738B; --t2:#FFE45C; --t3:#5CD1AA; --t4:#C9CCFF; --t0:#A4A8C4; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -70,7 +96,7 @@ section.blk{display:flex;flex-direction:column;gap:14px;min-width:0}
 .icon{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);display:inline-grid;place-items:center;flex:none;color:var(--accent)}
 .icon svg{width:18px;height:18px;fill:currentColor}
 .meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.meter>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.meter>i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .3s}
 .meter-l{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:6px}
 
 /* tone colors */
