@@ -1,0 +1,17 @@
+Belajar HSK (HSK 1-4 + Hafalan)
+
+CARA PAKAI
+Buka index.html di browser (Chrome/Safari/Edge). Tidak perlu instal apa pun.
+Data hafalan tersimpan di browser (localStorage). Fitur contoh kalimat otomatis
+(Hafalan) hanya aktif saat halaman dibuka di Claude. Tanpa itu halaman tetap jalan.
+Font dan pustaka tulisan hanzi dimuat dari internet; tanpa internet tampilan memakai font cadangan.
+
+ISI
+index.html  : situs lengkap (versi 14, sudah termasuk semua data kosa kata)
+sumber/     : file sumber (data d/e/f/g/h/i/n, app1-3.js, extra.css, build.py, patch.py)
+referensi/  : daftar kosa kata yang kamu kirim
+
+CATATAN
+- File sumber x1-x7 dan pat.js tidak ikut karena tidak tersedia lagi; isinya sudah ada di index.html.
+- n1-n4.js (500 kata resmi HSK 4 yang belum ada) belum digabung ke index.html.
+- build.py membutuhkan file x1-x7 dan pat.js, jadi tidak bisa dijalankan ulang apa adanya.

@@ -1,0 +1,702 @@
+<title>Belajar HSK</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: a workbook. Top tab row, one column of content (max 760px). Every hanzi sits in a 田字格 field with faint cross and diagonal guides, like practice paper. */
+:root{
+  --bg:#EDF2F0; --surface:#FFFFFF; --ink:#11201E; --muted:#556866; --line:#D2DCD9; --line-strong:#A8BAB6; --grid:#CFDBD8;
+  --accent:#0B6E63; --accent-ink:#FFFFFF; --accent-soft:#D9EEEA;
+  --good:#17794A; --good-soft:#DCF1E4; --bad:#B3321F; --bad-soft:#F8E1DC;
+  --t1:#C93A32; --t2:#A86300; --t3:#1B8A4F; --t4:#2F5FD0; --t0:#667774;
+  --f-hanzi:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --f-body:'Source Sans 3','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1514; --surface:#15211F; --ink:#E6EFED; --muted:#93A8A4; --line:#263634; --line-strong:#3E5652; --grid:#2A3E3B;
+    --accent:#3CC4AE; --accent-ink:#06201B; --accent-soft:#12332F;
+    --good:#4BCB88; --good-soft:#12301F; --bad:#FF8A78; --bad-soft:#3A1A15;
+    --t1:#FF7A70; --t2:#F0A93A; --t3:#4BCB88; --t4:#7BA2FF; --t0:#9BB0AC; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1514; --surface:#15211F; --ink:#E6EFED; --muted:#93A8A4; --line:#263634; --line-strong:#3E5652; --grid:#2A3E3B;
+  --accent:#3CC4AE; --accent-ink:#06201B; --accent-soft:#12332F;
+  --good:#4BCB88; --good-soft:#12301F; --bad:#FF8A78; --bad-soft:#3A1A15;
+  --t1:#FF7A70; --t2:#F0A93A; --t3:#4BCB88; --t4:#7BA2FF; --t0:#9BB0AC; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{width:100%;max-width:792px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.hz{font-family:var(--f-hanzi);font-weight:500}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px 4px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.1rem}
+.brand-hz{width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--ink);font-family:var(--f-hanzi);font-size:20px;font-weight:700;background:var(--surface);position:relative}
+.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-block:4px 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:7px 12px;border-radius:999px;border:1px solid transparent}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.tabs a:not([aria-current="page"]):hover{border-color:var(--line-strong);color:var(--ink)}
+
+main{padding-block:20px 56px;display:flex;flex-direction:column;gap:20px}
+section.blk{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lead{color:var(--muted);max-width:60ch}
+
+/* controls */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.warn{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.split{justify-content:space-between}
+.icon{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);display:inline-grid;place-items:center;flex:none;color:var(--accent)}
+.icon svg{width:18px;height:18px;fill:currentColor}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.meter-l{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:6px}
+
+/* tone colors */
+.t0{color:var(--t0)}.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}
+.pinyin{font-weight:600}
+
+/* 田字格 field */
+.field{position:relative;border:2px solid var(--line-strong);background:var(--surface);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.field::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat,
+  linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat,
+  linear-gradient(to bottom right,transparent calc(50% - .5px),var(--grid) calc(50% - .5px),var(--grid) calc(50% + .5px),transparent calc(50% + .5px)),
+  linear-gradient(to bottom left,transparent calc(50% - .5px),var(--grid) calc(50% - .5px),var(--grid) calc(50% + .5px),transparent calc(50% + .5px))}
+.field .hz{position:relative;line-height:1;white-space:nowrap}
+.z1{font-size:clamp(72px,30vw,132px)}.z2{font-size:clamp(54px,22vw,102px)}.z3{font-size:clamp(42px,16vw,78px)}
+
+/* level cards (peta) */
+.levels{display:grid;gap:16px}
+.lvl{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lvl-head{display:flex;gap:14px;align-items:flex-start}
+.lvl-n{flex:none;width:52px;height:52px;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--f-hanzi);font-size:26px;font-weight:700;background:var(--bg)}
+.lvl-stat{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem}
+.lvl-stat b{font-variant-numeric:tabular-nums}
+.cols{display:grid;gap:14px}
+.lvl h3.sm{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+.lvl ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+@media(min-width:640px){.cols{grid-template-columns:1fr 1fr}}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:baseline}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+
+/* flashcards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:360px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;cursor:pointer;user-select:none;position:relative}
+.card .field{width:min(100%,260px)}
+.card .tag{position:absolute;top:12px;left:14px;font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.card .hint{position:absolute;bottom:12px;font-size:.82rem;color:var(--muted)}
+.card .py{font-size:1.9rem;font-weight:600;line-height:1.2}
+.card .mean{font-size:1.5rem;font-weight:600;max-width:20ch;text-wrap:balance}
+.card .hzs{font-size:1.4rem}
+.card.known{border-color:var(--good)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav3{display:flex;gap:10px;justify-content:space-between;align-items:center}
+
+/* quiz */
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:12px;padding:14px 16px;min-height:52px;font-weight:600;display:flex;align-items:center;gap:10px}
+.opt.hzopt{font-family:var(--f-hanzi);font-size:1.5rem;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.qbox .qhz{font-family:var(--f-hanzi);font-size:clamp(44px,16vw,72px);line-height:1.1}
+.qbox .qid{font-size:1.5rem;font-weight:600;text-wrap:balance}
+.fb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.fb.ok{background:var(--good-soft)}.fb.no{background:var(--bad-soft)}
+.score{font-family:var(--f-hanzi);font-size:3.2rem;font-weight:700;line-height:1}
+.wlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.wlist>div{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.wlist>div:last-child{border-bottom:0}
+.wlist .hz{font-size:1.3rem}
+
+/* patterns */
+.pat{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.pat summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;font-weight:700}
+.pat summary::-webkit-details-marker{display:none}
+.pat summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--muted);font-weight:400}
+.pat[open] summary::after{content:"\2212"}
+.pat .body{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.lvtag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);flex:none}
+.formula{font-family:var(--f-hanzi);background:var(--bg);border:1px dashed var(--line-strong);border-radius:8px;padding:8px 12px;font-size:1.1rem}
+.ex{display:flex;gap:10px;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
+.ex .txt{flex:1;min-width:0}
+.ex .hz{font-size:1.35rem;line-height:1.3}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;align-self:flex-start}
+.seg button{border:0;background:transparent;padding:9px 16px;font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg)}
+
+/* sentence builder */
+.slot{min-height:64px;border:2px dashed var(--line-strong);border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface)}
+.slot.ok{border-style:solid;border-color:var(--good);background:var(--good-soft)}
+.slot.no{border-style:solid;border-color:var(--bad)}
+.tok{border:1.5px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:8px 14px;font-family:var(--f-hanzi);font-size:1.35rem;min-height:46px}
+.tok:hover{border-color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+
+/* dialog */
+.dlg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.line{display:flex;flex-direction:column;gap:2px;max-width:88%;padding:10px 14px;border-radius:14px;cursor:pointer;text-align:left;border:0;background:var(--bg);color:var(--ink)}
+.line.a{align-self:flex-start;border-bottom-left-radius:4px}
+.line.b{align-self:flex-end;background:var(--accent-soft);border-bottom-right-radius:4px}
+.line .who{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.line .hz{font-size:1.25rem;line-height:1.4}
+.line .id{font-size:.92rem;color:var(--muted)}
+.line.playing{outline:2px solid var(--accent)}
+
+/* write */
+.picker{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.picker button{flex:none;width:46px;height:46px;border:1px solid var(--line-strong);background:var(--surface);font-family:var(--f-hanzi);font-size:1.4rem;border-radius:8px}
+.picker button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pad{width:min(100%,380px);margin-inline:auto;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad .ghost{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-hanzi);color:var(--ink);opacity:.14;line-height:1;pointer-events:none;user-select:none}
+.pad .ghost.off{display:none}
+.rules{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+
+/* nada */
+.tones{display:grid;gap:12px}
+.tone{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.tone svg{width:120px;height:70px;display:block}
+.tone .big{font-size:1.5rem;font-weight:700}
+@media(max-width:420px){.tone{grid-template-columns:96px 1fr}.tone svg{width:96px;height:56px}}
+.sandhi{display:grid;gap:10px}
+.sandhi>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.note{font-size:.88rem;color:var(--muted)}
+.empty{padding:24px;text-align:center;border:1px dashed var(--line-strong);border-radius:12px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#peta"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>
+    <span class="count" id="count"></span>
+  </div>
+  <nav class="wrap tabs" id="tabs" aria-label="Menu belajar">
+    <a href="#peta" data-r="peta">Peta</a>
+    <a href="#kartu" data-r="kartu">Kartu</a>
+    <a href="#kuis" data-r="kuis">Kuis</a>
+    <a href="#pola" data-r="pola">Pola kalimat</a>
+    <a href="#dialog" data-r="dialog">Dialog</a>
+    <a href="#tulis" data-r="tulis">Tulis Hanzi</a>
+    <a href="#nada" data-r="nada">Nada</a>
+  </nav>
+</header>
+<main class="wrap" id="view"></main>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- data ---------- */
+const VOCAB=[
+// HSK 1
+['我','wǒ','saya',1],['你','nǐ','kamu',1],['他','tā','dia (laki-laki)',1],['她','tā','dia (perempuan)',1],
+['我们','wǒ men','kami, kita',1],['你们','nǐ men','kalian',1],['的','de','partikel kepemilikan (…nya, milik)',1],
+['好','hǎo','baik, bagus',1],['谢谢','xiè xie','terima kasih',1],['不客气','bú kè qi','sama-sama',1],
+['再见','zài jiàn','sampai jumpa',1],['对不起','duì bu qǐ','maaf',1],['没关系','méi guān xi','tidak apa-apa',1],
+['是','shì','adalah',1],['不','bù','tidak',1],['有','yǒu','punya, ada',1],['没有','méi yǒu','tidak punya, tidak ada',1],
+['吃','chī','makan',1],['喝','hē','minum',1],['水','shuǐ','air',1],['茶','chá','teh',1],['米饭','mǐ fàn','nasi',1],
+['苹果','píng guǒ','apel',1],['想','xiǎng','ingin',1],['要','yào','mau, perlu',1],['会','huì','bisa (karena dipelajari)',1],
+['去','qù','pergi',1],['来','lái','datang',1],['看','kàn','melihat, menonton',1],['说','shuō','berbicara',1],
+['学习','xué xí','belajar',1],['老师','lǎo shī','guru',1],['学生','xué sheng','murid, pelajar',1],['朋友','péng you','teman',1],
+['家','jiā','rumah, keluarga',1],['爸爸','bà ba','ayah',1],['妈妈','mā ma','ibu',1],['今天','jīn tiān','hari ini',1],
+['明天','míng tiān','besok',1],['现在','xiàn zài','sekarang',1],['几','jǐ','berapa (jumlah kecil)',1],
+['多少','duō shao','berapa banyak',1],['钱','qián','uang',1],['买','mǎi','membeli',1],['大','dà','besar',1],['小','xiǎo','kecil',1],
+['中国','Zhōng guó','Tiongkok',1],['什么','shén me','apa',1],['谁','shéi','siapa',1],['哪儿','nǎr','di mana',1],
+['喜欢','xǐ huan','suka',1],['叫','jiào','dipanggil, bernama',1],['名字','míng zi','nama',1],['书','shū','buku',1],
+['这','zhè','ini',1],['那','nà','itu',1],['汉语','Hàn yǔ','bahasa Mandarin',1],['一','yī','satu',1],['二','èr','dua',1],['三','sān','tiga',1],
+// HSK 2
+['比','bǐ','dibandingkan (pola perbandingan)',2],['能','néng','bisa, boleh (kemampuan, izin)',2],['应该','yīng gāi','seharusnya',2],
+['次','cì','kali (frekuensi)',2],['时间','shí jiān','waktu',2],['小时','xiǎo shí','jam (durasi)',2],['分钟','fēn zhōng','menit',2],
+['每天','měi tiān','setiap hari',2],['早上','zǎo shang','pagi',2],['晚上','wǎn shang','malam',2],['昨天','zuó tiān','kemarin',2],
+['天气','tiān qì','cuaca',2],['下雨','xià yǔ','hujan',2],['热','rè','panas',2],['冷','lěng','dingin',2],['忙','máng','sibuk',2],
+['累','lèi','lelah',2],['贵','guì','mahal',2],['便宜','pián yi','murah',2],['漂亮','piào liang','cantik, indah',2],
+['好吃','hǎo chī','enak (makanan)',2],['菜','cài','hidangan, sayur',2],['面条','miàn tiáo','mi',2],['饭店','fàn diàn','restoran',2],
+['医院','yī yuàn','rumah sakit',2],['医生','yī shēng','dokter',2],['生病','shēng bìng','jatuh sakit',2],['药','yào','obat',2],
+['路','lù','jalan',2],['左边','zuǒ bian','sisi kiri',2],['右边','yòu bian','sisi kanan',2],['旁边','páng biān','di samping',2],
+['飞机','fēi jī','pesawat',2],['火车','huǒ chē','kereta api',2],['出租车','chū zū chē','taksi',2],['公司','gōng sī','perusahaan',2],
+['工作','gōng zuò','bekerja; pekerjaan',2],['告诉','gào su','memberi tahu',2],['觉得','jué de','merasa, berpendapat',2],
+['问','wèn','bertanya',2],['帮助','bāng zhù','membantu',2],['玩','wán','bermain',2],['唱歌','chàng gē','bernyanyi',2],
+['休息','xiū xi','beristirahat',2],['等','děng','menunggu',2],['远','yuǎn','jauh',2],['近','jìn','dekat',2],
+// HSK 3
+['因为','yīn wèi','karena',3],['所以','suǒ yǐ','maka, oleh karena itu',3],['虽然','suī rán','meskipun',3],['但是','dàn shì','tetapi',3],
+['被','bèi','oleh (penanda pasif)',3],['把','bǎ','penanda objek di depan kata kerja',3],['还是','hái shi','atau; sebaiknya',3],
+['主意','zhǔ yi','ide, gagasan',3],['经验','jīng yàn','pengalaman',3],['经理','jīng lǐ','manajer',3],['准备','zhǔn bèi','mempersiapkan',3],
+['担心','dān xīn','khawatir',3],['高兴','gāo xìng','senang',3],['难过','nán guò','sedih',3],['生气','shēng qì','marah',3],
+['害怕','hài pà','takut',3],['紧张','jǐn zhāng','gugup, tegang',3],['突然','tū rán','tiba-tiba',3],['终于','zhōng yú','akhirnya',3],
+['然后','rán hòu','kemudian',3],['已经','yǐ jīng','sudah',3],['一直','yì zhí','terus; lurus',3],['特别','tè bié','sangat, istimewa',3],
+['而且','ér qiě','lagi pula',3],['一般','yì bān','biasanya',3],['习惯','xí guàn','kebiasaan; terbiasa',3],['参加','cān jiā','ikut serta',3],
+['变化','biàn huà','perubahan',3],['打算','dǎ suàn','berencana',3],['同意','tóng yì','setuju',3],['旅游','lǚ yóu','bepergian, wisata',3],
+['机场','jī chǎng','bandara',3],['宾馆','bīn guǎn','hotel',3],['行李箱','xíng li xiāng','koper',3],['迟到','chí dào','terlambat',3],
+['满意','mǎn yì','puas',3],['关心','guān xīn','peduli, memperhatikan',3],['完','wán','selesai (komplemen hasil)',3],
+['到','dào','sampai (komplemen hasil)',3],['办法','bàn fǎ','cara',3],['洗澡','xǐ zǎo','mandi',3],['比较','bǐ jiào','cukup, relatif',3],
+['讲','jiǎng','menjelaskan, berbicara',3],['别人','bié ren','orang lain',3]
+];
+const LV=[
+ {n:1,judul:'Fondasi & Survival Basic',intro:'Gerbang awal agar telinga terbiasa dengan nada (shengdiao) dan kamu bisa bertahan di situasi paling dasar.',kata:150,hanzi:150,
+  kalimat:['Pola dasar S-P-O, contoh: Wǒ chī píngguǒ (Saya makan apel)','Tanya dengan 吗 di akhir kalimat, plus shénme, shuí, nǎr, jǐ','Kepemilikan dengan 的, contoh: Wǒ de shū (Buku saya)','Kata kerja modal huì, xiǎng, yào'],
+  topik:['Perkenalan diri singkat','Menyapa','Menanyakan waktu dan tanggal','Berbelanja, harga barang sederhana','Hobi dasar']},
+ {n:2,judul:'Percakapan Rutin & Interaksi Sosial',intro:'Keluar dari zona kata tunggal dan mulai merangkai cerita pendek tentang rutinitas harian.',kata:300,hanzi:300,
+  kalimat:['Perbandingan sederhana dengan 比 (bǐ)','是…的 untuk menjelaskan waktu, tempat, atau cara suatu kejadian','néng (bisa, boleh) dan yīnggāi (seharusnya)','Frekuensi (yī cì, satu kali) dan durasi'],
+  topik:['Kegiatan sehari-hari','Cuaca','Memesan makanan di restoran','Menanyakan arah jalan','Dokter dan kesehatan sederhana','Rencana dalam waktu dekat']},
+ {n:3,judul:'Kemandirian & Topik Abstrak Ringan',intro:'Level transisi. Kamu sudah bisa berkomunikasi mandiri dalam kehidupan sehari-hari, perjalanan, dan pekerjaan tingkat dasar.',kata:600,hanzi:600,
+  kalimat:['Konjungsi: yīnwèi… suǒyǐ… dan suīrán… dànshì…','Pasif dasar dengan 被 (bèi), jiào, atau ràng','Komplemen arah (shàng lái) dan hasil (wán, dào)','Saran dan pendapat: hái shì, zhǔyì'],
+  topik:['Pengalaman kerja dan belajar','Hobi dan latar belakang lebih dalam','Mengungkapkan perasaan','Tawar-menawar yang lebih kompleks','Kendala saat bepergian: hotel, transportasi umum']}
+];
+const PAT=[
+ {lv:1,judul:'Kalimat dasar S + P + O',rumus:'Subjek + Kata kerja + Objek',info:'Urutan kata sama seperti bahasa Indonesia. Kata kerja tidak berubah bentuk, tidak ada tenses.',ex:[['我吃苹果。','Wǒ chī píng guǒ.','Saya makan apel.'],['他学习汉语。','Tā xué xí Hàn yǔ.','Dia belajar bahasa Mandarin.'],['她喝茶。','Tā hē chá.','Dia minum teh.']]},
+ {lv:1,judul:'Pertanyaan dengan 吗',rumus:'Kalimat pernyataan + 吗？',info:'Tambahkan 吗 di akhir kalimat untuk mengubahnya menjadi pertanyaan ya/tidak.',ex:[['你好吗？','Nǐ hǎo ma?','Apa kabar?'],['你是学生吗？','Nǐ shì xué sheng ma?','Apakah kamu pelajar?'],['你喝茶吗？','Nǐ hē chá ma?','Apakah kamu minum teh?']]},
+ {lv:1,judul:'Kata tanya: 什么, 谁, 哪儿, 几',rumus:'Kata tanya menempati posisi jawabannya',info:'Berbeda dengan 吗, kata tanya tidak pindah ke depan. Ia berdiri di tempat jawaban akan muncul.',ex:[['这是什么？','Zhè shì shén me?','Ini apa?'],['他是谁？','Tā shì shéi?','Dia siapa?'],['你去哪儿？','Nǐ qù nǎr?','Kamu pergi ke mana?'],['现在几点？','Xiàn zài jǐ diǎn?','Sekarang jam berapa?']]},
+ {lv:1,judul:'Kepemilikan dengan 的',rumus:'Pemilik + 的 + Benda',info:'Urutannya terbalik dari bahasa Indonesia: pemilik lebih dulu. Untuk kerabat dekat, 的 sering dihilangkan (wǒ māma).',ex:[['我的书','Wǒ de shū','Buku saya'],['她的朋友','Tā de péng you','Temannya (perempuan)'],['老师的名字','Lǎo shī de míng zi','Nama guru']]},
+ {lv:1,judul:'Kata kerja modal 会, 想, 要',rumus:'Subjek + 会 / 想 / 要 + Kata kerja',info:'会 untuk kemampuan yang dipelajari, 想 untuk keinginan, 要 untuk kemauan yang lebih tegas atau kebutuhan.',ex:[['我会说汉语。','Wǒ huì shuō Hàn yǔ.','Saya bisa berbahasa Mandarin.'],['我想喝水。','Wǒ xiǎng hē shuǐ.','Saya ingin minum air.'],['我要买苹果。','Wǒ yào mǎi píng guǒ.','Saya mau beli apel.']]},
+ {lv:2,judul:'Perbandingan dengan 比',rumus:'A + 比 + B + Sifat',info:'Jangan memakai 很 di depan sifat dalam pola ini. Untuk selisih, tambahkan di belakang sifat (比我高一点, sedikit lebih tinggi).',ex:[['今天比昨天冷。','Jīn tiān bǐ zuó tiān lěng.','Hari ini lebih dingin daripada kemarin.'],['他比我忙。','Tā bǐ wǒ máng.','Dia lebih sibuk daripada saya.'],['这个比那个便宜。','Zhè ge bǐ nà ge pián yi.','Yang ini lebih murah daripada yang itu.']]},
+ {lv:2,judul:'是…的 untuk detail kejadian',rumus:'Subjek + 是 + (waktu / tempat / cara) + Kata kerja + 的',info:'Dipakai saat kejadiannya sudah pasti terjadi dan kamu ingin menekankan kapan, di mana, atau bagaimana.',ex:[['你是什么时候来的？','Nǐ shì shén me shí hou lái de?','Kamu datang kapan?'],['我是昨天来的。','Wǒ shì zuó tiān lái de.','Saya datang kemarin.'],['他是坐飞机来的。','Tā shì zuò fēi jī lái de.','Dia datang naik pesawat.']]},
+ {lv:2,judul:'能 dan 应该',rumus:'Subjek + 能 / 应该 + Kata kerja',info:'能 untuk kemampuan atau izin dalam keadaan tertentu, 应该 untuk anjuran atau kewajiban.',ex:[['你能来吗？','Nǐ néng lái ma?','Bisakah kamu datang?'],['你应该休息。','Nǐ yīng gāi xiū xi.','Kamu seharusnya istirahat.'],['这里不能玩手机。','Zhè lǐ bù néng wán shǒu jī.','Di sini tidak boleh main ponsel.']]},
+ {lv:2,judul:'Frekuensi dan durasi',rumus:'Kata kerja + Durasi + (Objek)   |   Kata kerja + 过 + 次数',info:'Keterangan durasi diletakkan setelah kata kerja, bukan sebelumnya. 次 menghitung berapa kali.',ex:[['我每天学习两个小时。','Wǒ měi tiān xué xí liǎng ge xiǎo shí.','Setiap hari saya belajar dua jam.'],['我去过一次中国。','Wǒ qù guo yí cì Zhōng guó.','Saya pernah sekali ke Tiongkok.'],['他等了十分钟。','Tā děng le shí fēn zhōng.','Dia menunggu sepuluh menit.']]},
+ {lv:3,judul:'因为…所以…',rumus:'因为 + Sebab，所以 + Akibat',info:'Dalam bahasa Mandarin kedua kata hubung ini boleh dipakai bersamaan, tidak seperti "karena…maka" yang terasa berlebihan di Indonesia.',ex:[['因为下雨，所以我不去。','Yīn wèi xià yǔ, suǒ yǐ wǒ bú qù.','Karena hujan, saya tidak pergi.'],['因为我很忙，所以没有时间。','Yīn wèi wǒ hěn máng, suǒ yǐ méi yǒu shí jiān.','Karena sibuk, saya tidak punya waktu.']]},
+ {lv:3,judul:'虽然…但是…',rumus:'虽然 + Fakta pertama，但是 + Fakta berlawanan',info:'Sama seperti pola sebab-akibat, kedua kata hubung dipakai berpasangan.',ex:[['虽然很贵，但是很好吃。','Suī rán hěn guì, dàn shì hěn hǎo chī.','Meskipun mahal, tetapi enak sekali.'],['虽然他很累，但是他很高兴。','Suī rán tā hěn lèi, dàn shì tā hěn gāo xìng.','Meskipun lelah, dia senang.']]},
+ {lv:3,judul:'Kalimat pasif dengan 被',rumus:'Penderita + 被 + Pelaku + Kata kerja + 了',info:'Kata kerja tidak berdiri sendiri. Ia perlu hasil atau 了 di belakangnya. Dalam percakapan, 叫 dan 让 bisa menggantikan 被.',ex:[['我的书被他拿走了。','Wǒ de shū bèi tā ná zǒu le.','Buku saya dibawa pergi olehnya.'],['苹果被我吃完了。','Píng guǒ bèi wǒ chī wán le.','Apelnya habis saya makan.']]},
+ {lv:3,judul:'Komplemen arah dan hasil',rumus:'Kata kerja + 完 / 到 / 上来 …',info:'Komplemen hasil memberi tahu hasil sebuah aksi (selesai, sampai). Komplemen arah memberi tahu ke mana gerakannya.',ex:[['他走上来了。','Tā zǒu shàng lái le.','Dia berjalan naik ke sini.'],['作业我写完了。','Zuò yè wǒ xiě wán le.','PR-nya sudah saya selesaikan.'],['我们已经到了。','Wǒ men yǐ jīng dào le.','Kami sudah sampai.']]},
+ {lv:3,judul:'Saran dan pendapat: 还是, 主意',rumus:'Subjek + 还是 + Kata kerja + 吧   |   有一个好主意',info:'还是 di depan kata kerja berarti "sebaiknya". Tambahkan 吧 supaya saran terdengar lembut.',ex:[['你还是去医院吧。','Nǐ hái shi qù yī yuàn ba.','Sebaiknya kamu ke rumah sakit.'],['我有一个好主意。','Wǒ yǒu yí ge hǎo zhǔ yi.','Saya punya ide bagus.']]}
+];
+const SB=[
+ {lv:1,t:['我','吃','苹果'],py:'Wǒ chī píng guǒ',id:'Saya makan apel.'},
+ {lv:1,t:['你','是','学生','吗'],py:'Nǐ shì xué sheng ma',id:'Apakah kamu pelajar?'},
+ {lv:1,t:['我','想','喝','水'],py:'Wǒ xiǎng hē shuǐ',id:'Saya ingin minum air.'},
+ {lv:1,t:['这','是','我','的','书'],py:'Zhè shì wǒ de shū',id:'Ini buku saya.'},
+ {lv:2,t:['今天','比','昨天','冷'],py:'Jīn tiān bǐ zuó tiān lěng',id:'Hari ini lebih dingin daripada kemarin.'},
+ {lv:2,t:['他','是','昨天','来','的'],py:'Tā shì zuó tiān lái de',id:'Dia datang kemarin.'},
+ {lv:2,t:['你','应该','休息'],py:'Nǐ yīng gāi xiū xi',id:'Kamu seharusnya beristirahat.'},
+ {lv:2,t:['我','每天','学习','两个','小时'],py:'Wǒ měi tiān xué xí liǎng ge xiǎo shí',id:'Setiap hari saya belajar dua jam.'},
+ {lv:3,t:['因为','下雨','所以','我','不','去'],py:'Yīn wèi xià yǔ, suǒ yǐ wǒ bú qù',id:'Karena hujan, jadi saya tidak pergi.'},
+ {lv:3,t:['虽然','很贵','但是','很好吃'],py:'Suī rán hěn guì, dàn shì hěn hǎo chī',id:'Meskipun mahal, tetapi enak sekali.'},
+ {lv:3,t:['苹果','被','我','吃','完','了'],py:'Píng guǒ bèi wǒ chī wán le',id:'Apelnya sudah habis saya makan.'},
+ {lv:3,t:['你','还是','去','医院','吧'],py:'Nǐ hái shi qù yī yuàn ba',id:'Sebaiknya kamu pergi ke rumah sakit.'}
+];
+const DLG=[
+ {lv:1,judul:'Perkenalan diri',b:[
+  ['A','你好！我叫李明。你叫什么名字？','Nǐ hǎo! Wǒ jiào Lǐ Míng. Nǐ jiào shén me míng zi?','Halo! Namaku Li Ming. Siapa namamu?'],
+  ['B','我叫王芳。我是学生。你呢？','Wǒ jiào Wáng Fāng. Wǒ shì xué sheng. Nǐ ne?','Namaku Wang Fang. Aku pelajar. Kamu?'],
+  ['A','我是老师。很高兴认识你。','Wǒ shì lǎo shī. Hěn gāo xìng rèn shi nǐ.','Aku guru. Senang berkenalan denganmu.'],
+  ['B','我也很高兴认识你。','Wǒ yě hěn gāo xìng rèn shi nǐ.','Aku juga senang berkenalan denganmu.']]},
+ {lv:1,judul:'Membeli apel',b:[
+  ['A','这个苹果多少钱？','Zhè ge píng guǒ duō shao qián?','Apel ini berapa harganya?'],
+  ['B','一斤五块钱。','Yì jīn wǔ kuài qián.','Lima yuan per jin (500 gram).'],
+  ['A','我要两斤。','Wǒ yào liǎng jīn.','Saya mau dua jin.'],
+  ['B','好的，一共十块。','Hǎo de, yí gòng shí kuài.','Baik, totalnya sepuluh yuan.']]},
+ {lv:2,judul:'Memesan makanan',b:[
+  ['A','你想吃什么？','Nǐ xiǎng chī shén me?','Kamu mau makan apa?'],
+  ['B','我想吃面条，你呢？','Wǒ xiǎng chī miàn tiáo, nǐ ne?','Aku mau mi. Kamu?'],
+  ['A','我要一个鸡蛋汤。','Wǒ yào yí ge jī dàn tāng.','Aku mau satu sup telur.'],
+  ['B','服务员，我们点菜！','Fú wù yuán, wǒ men diǎn cài!','Pelayan, kami mau pesan!']]},
+ {lv:2,judul:'Menanyakan arah',b:[
+  ['A','请问，医院在哪儿？','Qǐng wèn, yī yuàn zài nǎr?','Permisi, rumah sakit di mana?'],
+  ['B','一直走，然后往左边走。','Yì zhí zǒu, rán hòu wǎng zuǒ bian zǒu.','Jalan lurus, lalu belok kiri.'],
+  ['A','远吗？','Yuǎn ma?','Jauh?'],
+  ['B','不远，走十分钟就到了。','Bù yuǎn, zǒu shí fēn zhōng jiù dào le.','Tidak jauh, jalan sepuluh menit sudah sampai.']]},
+ {lv:3,judul:'Masalah di hotel',b:[
+  ['A','你好，我的房间空调坏了。','Nǐ hǎo, wǒ de fáng jiān kōng tiáo huài le.','Halo, AC kamar saya rusak.'],
+  ['B','对不起，我马上叫人去修。','Duì bu qǐ, wǒ mǎ shàng jiào rén qù xiū.','Maaf, saya segera suruh orang memperbaikinya.'],
+  ['A','虽然有点麻烦，但是谢谢你。','Suī rán yǒu diǎn má fan, dàn shì xiè xie nǐ.','Meski agak merepotkan, terima kasih.'],
+  ['B','不客气，还需要别的吗？','Bú kè qi, hái xū yào bié de ma?','Sama-sama, perlu yang lain?']]},
+ {lv:3,judul:'Terlambat karena macet',b:[
+  ['A','你怎么迟到了？','Nǐ zěn me chí dào le?','Kenapa kamu terlambat?'],
+  ['B','因为路上堵车，所以我来晚了。','Yīn wèi lù shang dǔ chē, suǒ yǐ wǒ lái wǎn le.','Karena macet di jalan, aku datang terlambat.'],
+  ['A','下次你还是早点儿出发吧。','Xià cì nǐ hái shi zǎo diǎnr chū fā ba.','Lain kali sebaiknya berangkat lebih awal.'],
+  ['B','好的，我知道了。','Hǎo de, wǒ zhī dào le.','Baik, aku mengerti.']]}
+];
+const TONES=[
+ {n:1,nama:'Nada 1',desk:'Tinggi dan datar',ex:['mā','妈','ibu'],pts:'15,12 105,12'},
+ {n:2,nama:'Nada 2',desk:'Naik, seperti bertanya "hah?"',ex:['má','麻','rami'],pts:'15,36 105,12'},
+ {n:3,nama:'Nada 3',desk:'Turun lalu naik',ex:['mǎ','马','kuda'],pts:'15,40 45,60 105,26'},
+ {n:4,nama:'Nada 4',desk:'Jatuh tajam, seperti memerintah',ex:['mà','骂','memarahi'],pts:'15,12 105,60'},
+ {n:0,nama:'Nada netral',desk:'Pendek dan ringan, tanpa tanda',ex:['ma','吗','partikel tanya'],pts:''}
+];
+const TQ=[['妈',1],['麻',2],['马',3],['骂',4],['诗',1],['时',2],['史',3],['是',4],['汤',1],['糖',2],['躺',3],['烫',4]];
+const CHARS=(function(){const seen=new Set(),o=[];VOCAB.forEach(function(w,wi){Array.from(w[0]).forEach(function(c){if(!seen.has(c)){seen.add(c);o.push({c:c,wi:wi,lv:w[3]})}})});return o})();
+
+/* ---------- helpers ---------- */
+const $=function(s){return document.querySelector(s)};
+const view=$('#view');
+const esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+const MARK={'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
+function toneOf(s){for(const c of s.toLowerCase()){if(MARK[c])return MARK[c]}return 0}
+function py(p){return p.split(' ').map(function(s){return '<span class="t'+toneOf(s)+'">'+esc(s)+'</span>'}).join(' ')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function zc(h){const n=Array.from(h).length;return n===1?'z1':n===2?'z2':'z3'}
+const store={get:function(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const known=new Set(store.get('hsk.known',[]));
+function saveKnown(){store.set('hsk.known',Array.from(known))}
+const lvWords=function(n){return VOCAB.filter(function(w){return n===0||w[3]===n})};
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const TTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+let zhVoice=null;
+function pickVoice(){if(!TTS)return;try{const v=speechSynthesis.getVoices();zhVoice=v.find(function(x){return /^zh[-_]CN/i.test(x.lang)})||v.find(function(x){return /^zh/i.test(x.lang)})||null}catch(e){}}
+if(TTS){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function speak(text,cb){
+  if(!TTS){if(cb)cb();return false}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.8;
+    if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u);return true}catch(e){if(cb)cb();return false}
+}
+const spkBtn=function(t,extra){return TTS?'<button class="icon" data-act="say" data-t="'+esc(t)+'" aria-label="Dengarkan"'+(extra||'')+'>'+SPK+'</button>':''};
+const chips=function(cur,act,opts){return '<div class="chips" role="group">'+opts.map(function(o){return '<button class="chip'+(cur===o[0]?' on':'')+'" data-act="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'};
+const LVOPT=[[0,'Semua'],[1,'HSK 1'],[2,'HSK 2'],[3,'HSK 3']];
+
+/* ---------- state ---------- */
+const fc={level:1,mode:'hz',shuffle:false,only:false,deck:[],i:0,flip:false};
+const qz={phase:'setup',level:1,type:'hz-id',n:10,qs:[],idx:0,score:0,wrong:[],ans:null};
+const po={tab:'pola',level:0};
+const sb={level:1,list:[],i:0,bank:[],picked:[],res:null,show:false};
+const dg={level:1,py:true,id:true,playing:-1};
+const wr={level:1,i:0,ghost:true,strokes:[]};
+const nq={cur:null,res:null,score:0,total:0};
+
+function fcBuild(){
+  let d=VOCAB.map(function(w,i){return i}).filter(function(i){const w=VOCAB[i];return (fc.level===0||w[3]===fc.level)&&(!fc.only||!known.has(w[0]))});
+  if(fc.shuffle)d=shuffle(d);
+  fc.deck=d;fc.i=0;fc.flip=false;
+}
+function sbBuild(){
+  sb.list=SB.filter(function(s){return sb.level===0||s.lv===sb.level});sb.i=0;sbItem();
+}
+function sbItem(){
+  const it=sb.list[sb.i%sb.list.length];
+  let bank=it.t.map(function(t,k){return {id:k,t:t}}),tries=0,b;
+  do{b=shuffle(bank);tries++}while(it.t.length>1&&b.map(function(x){return x.t}).join('')===it.t.join('')&&tries<12);
+  sb.bank=b;sb.picked=[];sb.res=null;sb.show=false;
+}
+fcBuild();sbBuild();
+
+/* ---------- views ---------- */
+function vPeta(){
+  const done=known.size;
+  let h='<section class="blk"><h1 class="hz" style="font-size:clamp(1.9rem,7vw,2.6rem)">汉语 HSK 1–3</h1>'
+   +'<p class="lead">Peta belajar Mandarin dari sapaan pertama sampai bisa mengurus hotel dan transportasi sendiri, lengkap dengan kartu kosakata, kuis, pola kalimat, dialog, latihan menulis Hanzi, dan latihan nada.</p></section>';
+  h+='<section class="blk"><h2>Cara memakai</h2><ol class="steps">'
+   +'<li><span><b>Nada dulu.</b> Latih empat nada di tab Nada sampai telingamu bisa membedakan mā, má, mǎ, mà.</span></li>'
+   +'<li><span><b>Kartu 10 kata per hari.</b> Tandai Hafal atau Belum, kartu yang Belum akan muncul lagi.</span></li>'
+   +'<li><span><b>Kuis.</b> Uji kata yang sudah kamu lihat. Jawaban salah otomatis kembali ke daftar Belum hafal.</span></li>'
+   +'<li><span><b>Pola, dialog, dan tulis.</b> Pakai pola dalam kalimat utuh, ulangi dialog dengan suara, lalu tulis karakternya.</span></li></ol></section>';
+  h+='<section class="blk"><h2>Tiga level</h2><div class="levels">';
+  LV.forEach(function(L){
+    const tot=lvWords(L.n).length,kn=lvWords(L.n).filter(function(w){return known.has(w[0])}).length;
+    h+='<article class="lvl"><div class="lvl-head"><div class="lvl-n" aria-hidden="true">'+['一','二','三'][L.n-1]+'</div><div style="min-width:0"><h3>HSK '+L.n+' · '+L.judul+'</h3><p class="muted">'+L.intro+'</p></div></div>'
+    +'<div class="lvl-stat"><span>Target kosakata <b>≈ '+L.kata+'</b></span><span>Target Hanzi tulis <b>≈ '+L.hanzi+'</b></span></div>'
+    +'<div><div class="meter-l"><span>Kata inti di aplikasi yang sudah hafal</span><span>'+kn+' / '+tot+'</span></div><div class="meter"><i style="width:'+(tot?Math.round(kn/tot*100):0)+'%"></i></div></div>'
+    +'<div class="cols"><div><h3 class="sm">Struktur kalimat</h3><ul>'+L.kalimat.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'
+    +'<div><h3 class="sm">Topik percakapan</h3><ul>'+L.topik.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'
+    +'<div class="row"><button class="btn primary" data-act="go" data-to="kartu" data-lv="'+L.n+'">Kartu</button><button class="btn" data-act="go" data-to="kuis" data-lv="'+L.n+'">Kuis</button><button class="btn" data-act="go" data-to="pola" data-lv="'+L.n+'">Pola</button><button class="btn" data-act="go" data-to="dialog" data-lv="'+L.n+'">Dialog</button><button class="btn" data-act="go" data-to="tulis" data-lv="'+L.n+'">Tulis</button></div></article>';
+  });
+  h+='</div><p class="note">Aplikasi ini berisi '+VOCAB.length+' kata inti dan '+CHARS.length+' karakter yang diturunkan dari kata-kata itu. Itu bahan latihan awal, bukan seluruh daftar target di bawah. Lengkapi dengan buku atau daftar resmi HSK.</p></section>';
+  h+='<section class="blk"><h2>Rekap perbandingan</h2><div class="tbl"><table><thead><tr><th>Parameter</th><th>HSK 1</th><th>HSK 2</th><th>HSK 3</th></tr></thead><tbody>'
+   +'<tr><td>Total kosakata</td><td>150 kata</td><td>300 kata</td><td>600 kata</td></tr>'
+   +'<tr><td>Target Hanzi (tulis)</td><td>150 karakter</td><td>300 karakter</td><td>600 karakter</td></tr>'
+   +'<tr><td>Fokus utama</td><td>Pengenalan &amp; survival</td><td>Rutinitas &amp; situasi sosial</td><td>Kemandirian &amp; alasan/opini</td></tr>'
+   +'<tr><td>Kompleksitas kalimat</td><td>S-P-O &amp; tanya dasar</td><td>Perbandingan &amp; detail kejadian</td><td>Konjungsi sebab-akibat &amp; pasif</td></tr>'
+   +'</tbody></table></div></section>';
+  return h;
+}
+
+function vFlash(){
+  const tot=lvWords(fc.level),kn=tot.filter(function(w){return known.has(w[0])}).length;
+  let h='<section class="blk"><h2>Kartu kosakata</h2>'+chips(fc.level,'fcLevel',LVOPT)
+   +'<div class="chips"><button class="chip'+(fc.mode==='hz'?' on':'')+'" data-act="fcMode" data-v="hz">Hanzi dulu</button><button class="chip'+(fc.mode==='id'?' on':'')+'" data-act="fcMode" data-v="id">Arti dulu</button>'
+   +'<button class="chip'+(fc.shuffle?' on':'')+'" data-act="fcShuffle" aria-pressed="'+fc.shuffle+'">Acak</button><button class="chip'+(fc.only?' on':'')+'" data-act="fcOnly" aria-pressed="'+fc.only+'">Hanya yang belum hafal</button></div>'
+   +'<div><div class="meter-l"><span>Hafal</span><span>'+kn+' / '+tot.length+'</span></div><div class="meter"><i style="width:'+(tot.length?Math.round(kn/tot.length*100):0)+'%"></i></div></div>';
+  if(!fc.deck.length){
+    h+='<div class="empty">Tidak ada kartu untuk pilihan ini. Matikan "Hanya yang belum hafal" atau pilih level lain.</div></section>';return h;
+  }
+  if(fc.i>=fc.deck.length){
+    h+='<div class="card" style="cursor:default"><div class="score">完</div><h3>Satu putaran selesai</h3><p class="muted">'+fc.deck.length+' kartu sudah kamu lewati. Hafal sekarang '+kn+' dari '+tot.length+' kata.</p><div class="row"><button class="btn primary" data-act="fcRestart">Ulangi dari awal</button></div></div></section>';return h;
+  }
+  const w=VOCAB[fc.deck[fc.i]],hz=w[0],isK=known.has(hz);
+  h+='<div class="card'+(isK?' known':'')+'" data-act="flip" role="button" tabindex="0" aria-label="Balik kartu"><span class="tag">HSK '+w[3]+' · '+(fc.i+1)+'/'+fc.deck.length+(isK?' · hafal':'')+'</span>';
+  if(!fc.flip){
+    h+= fc.mode==='hz' ? '<div class="field"><div class="hz '+zc(hz)+'">'+esc(hz)+'</div></div>' : '<div class="mean">'+esc(w[2])+'</div>';
+    h+='<span class="hint">Ketuk untuk melihat jawaban</span>';
+  }else{
+    if(fc.mode==='id')h+='<div class="hz hzs" style="font-size:3rem">'+esc(hz)+'</div>'; else h+='<div class="hz hzs">'+esc(hz)+'</div>';
+    h+='<div class="py">'+py(w[1])+'</div><div class="mean">'+esc(w[2])+'</div>';
+  }
+  h+='</div>';
+  h+='<div class="actions"><button class="btn warn" data-act="again">Belum hafal</button><button class="btn good" data-act="know">Hafal</button></div>';
+  h+='<div class="nav3"><button class="btn" data-act="prev"'+(fc.i===0?' disabled':'')+'>Sebelumnya</button>'+spkBtn(hz)+'<button class="btn" data-act="next">Lewati</button></div>';
+  h+='<p class="note">Pintasan keyboard: Spasi membalik kartu, panah kiri dan kanan berpindah kartu.</p></section>';
+  return h;
+}
+
+function qzStart(){
+  const pool=VOCAB.map(function(w,i){return i}).filter(function(i){return qz.level===0||VOCAB[i][3]===qz.level});
+  const picks=shuffle(pool).slice(0,Math.min(qz.n,pool.length));
+  qz.qs=picks.map(function(i){const o=shuffle(pool.filter(function(j){return j!==i})).slice(0,3);return {i:i,opts:shuffle([i].concat(o))}});
+  qz.idx=0;qz.score=0;qz.wrong=[];qz.ans=null;qz.phase='play';
+}
+function vQuiz(){
+  let h='<section class="blk"><h2>Kuis</h2>';
+  if(qz.phase==='setup'){
+    h+='<p class="lead">Pilih level dan jenis soal. Jawaban yang salah otomatis dikembalikan ke daftar "belum hafal" di kartu.</p>'
+     +'<div><h3 class="sm muted" style="font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Level</h3>'+chips(qz.level,'qzLevel',LVOPT)+'</div>'
+     +'<div><h3 class="muted" style="font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Jenis soal</h3>'+chips(qz.type,'qzType',[['hz-id','Hanzi → arti'],['id-hz','Arti → Hanzi']].concat(TTS?[['listen','Dengar → Hanzi']]:[]))+'</div>'
+     +'<div><h3 class="muted" style="font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Jumlah soal</h3>'+chips(qz.n,'qzN',[[10,'10'],[20,'20']])+'</div>'
+     +'<div class="row"><button class="btn primary" data-act="qzStart">Mulai kuis</button></div>';
+    return h+'</section>';
+  }
+  if(qz.phase==='done'){
+    const tot=qz.qs.length,pct=Math.round(qz.score/tot*100);
+    h+='<div class="qbox"><div class="score">'+qz.score+' / '+tot+'</div><p class="muted">'+pct+'% benar'+(pct>=80?'. Kuat, lanjut ke level berikutnya atau coba soal campuran.':pct>=50?'. Lumayan, ulangi kartu yang belum hafal.':'. Masih awal, kembali ke kartu dulu lalu coba lagi.')+'</p></div>';
+    if(qz.wrong.length){
+      h+='<h3>Perlu diulang</h3><div class="wlist">'+qz.wrong.map(function(i){const w=VOCAB[i];return '<div><span class="hz">'+esc(w[0])+'</span><span class="pinyin">'+py(w[1])+'</span><span class="muted">'+esc(w[2])+'</span></div>'}).join('')+'</div>';
+    }
+    h+='<div class="row"><button class="btn primary" data-act="qzStart">Ulangi kuis</button><button class="btn" data-act="qzSetup">Ubah pengaturan</button></div>';
+    return h+'</section>';
+  }
+  const q=qz.qs[qz.idx],w=VOCAB[q.i];
+  h+='<div><div class="meter-l"><span>Soal '+(qz.idx+1)+' dari '+qz.qs.length+'</span><span>Benar '+qz.score+'</span></div><div class="meter"><i style="width:'+Math.round(qz.idx/qz.qs.length*100)+'%"></i></div></div>';
+  h+='<div class="qbox">';
+  if(qz.type==='hz-id')h+='<div class="qhz">'+esc(w[0])+'</div><p class="muted">Apa artinya?</p>';
+  else if(qz.type==='id-hz')h+='<div class="qid">'+esc(w[2])+'</div><p class="muted">Pilih Hanzi yang tepat</p>';
+  else h+=spkBtn(w[0],' style="width:64px;height:64px"')+'<p class="muted">Dengarkan, lalu pilih Hanzi yang tepat</p>';
+  h+='</div><div class="opts">';
+  q.opts.forEach(function(j){
+    const o=VOCAB[j],cls=[];
+    if(qz.ans!==null){if(j===q.i)cls.push('ok');else if(j===qz.ans)cls.push('no')}
+    const isHz=qz.type!=='hz-id';
+    h+='<button class="opt'+(isHz?' hzopt':'')+(cls.length?' '+cls.join(' '):'')+'" data-act="ans" data-v="'+j+'"'+(qz.ans!==null?' disabled':'')+'>'+esc(isHz?o[0]:o[2])+'</button>';
+  });
+  h+='</div>';
+  if(qz.ans!==null){
+    const ok=qz.ans===q.i;
+    h+='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Benar':'Belum tepat')+'</b><span><span class="hz" style="font-size:1.3rem">'+esc(w[0])+'</span> · <span class="pinyin">'+py(w[1])+'</span> · '+esc(w[2])+'</span></div>'
+     +'<div class="row"><button class="btn primary" data-act="qnext">'+(qz.idx+1<qz.qs.length?'Soal berikutnya':'Lihat hasil')+'</button>'+spkBtn(w[0])+'</div>';
+  }
+  return h+'</section>';
+}
+
+function vPola(){
+  let h='<section class="blk"><h2>Pola kalimat</h2><div class="seg" role="group"><button class="'+(po.tab==='pola'?'on':'')+'" data-act="poTab" data-v="pola">Pola</button><button class="'+(po.tab==='susun'?'on':'')+'" data-act="poTab" data-v="susun">Susun kalimat</button></div>';
+  if(po.tab==='pola'){
+    h+=chips(po.level,'poLevel',LVOPT);
+    const list=PAT.filter(function(p){return po.level===0||p.lv===po.level});
+    h+=list.map(function(p,k){
+      return '<details class="pat"'+(k===0?' open':'')+'><summary><span class="lvtag">HSK '+p.lv+'</span><span>'+esc(p.judul)+'</span></summary><div class="body"><div class="formula">'+esc(p.rumus)+'</div><p>'+esc(p.info)+'</p>'
+      +p.ex.map(function(e){return '<div class="ex"><div class="txt"><div class="hz">'+esc(e[0])+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div></div>'+spkBtn(e[0])+'</div>'}).join('')+'</div></details>';
+    }).join('');
+    return h+'</section>';
+  }
+  h+=chips(sb.level,'sbLevel',LVOPT);
+  const it=sb.list[sb.i%sb.list.length];
+  const pickedIds=sb.picked.map(function(t){return t.id});
+  h+='<div class="qbox"><p class="muted">Susun kata menjadi kalimat</p><div class="qid">'+esc(it.id)+'</div></div>';
+  h+='<div class="slot'+(sb.res===true?' ok':sb.res===false?' no':'')+'" aria-label="Jawabanmu">'+(sb.picked.length?sb.picked.map(function(t){return '<button class="tok" data-act="unpick" data-v="'+t.id+'"'+(sb.res===true?' disabled':'')+'>'+esc(t.t)+'</button>'}).join(''):'<span class="muted">Ketuk kata di bawah untuk menyusun</span>')+'</div>';
+  h+='<div class="bank">'+sb.bank.filter(function(t){return pickedIds.indexOf(t.id)<0}).map(function(t){return '<button class="tok" data-act="pick" data-v="'+t.id+'"'+(sb.res===true?' disabled':'')+'>'+esc(t.t)+'</button>'}).join('')+'</div>';
+  if(sb.res===false)h+='<div class="fb no"><b>Belum tepat</b><span>Coba ubah urutannya. Ingat: pemilik sebelum benda, keterangan waktu sebelum kata kerja.</span></div>';
+  if(sb.res===true||sb.show){
+    h+='<div class="fb '+(sb.res===true?'ok':'no')+'"><b>'+(sb.res===true?'Benar':'Jawaban')+'</b><span class="hz" style="font-size:1.4rem">'+esc(it.t.join(''))+'</span><span class="pinyin">'+py(it.py)+'</span></div>';
+  }
+  h+='<div class="row">';
+  if(sb.res===true)h+='<button class="btn primary" data-act="sbNext">Kalimat berikutnya</button>'+spkBtn(it.t.join(''));
+  else h+='<button class="btn primary" data-act="sbCheck"'+(sb.picked.length?'':' disabled')+'>Periksa</button><button class="btn" data-act="sbReset">Ulang</button><button class="btn" data-act="sbShow">Lihat jawaban</button>'+(sb.show?'<button class="btn" data-act="sbNext">Lewati</button>':'');
+  h+='</div><p class="note">Kalimat '+((sb.i%sb.list.length)+1)+' dari '+sb.list.length+'</p></section>';
+  return h;
+}
+
+function vDialog(){
+  const list=DLG.filter(function(d){return dg.level===0||d.lv===dg.level});
+  let h='<section class="blk"><h2>Dialog</h2><p class="lead">Ketuk satu baris untuk mendengarnya. Sembunyikan pinyin atau terjemahan untuk menguji dirimu.</p>'+chips(dg.level,'dgLevel',LVOPT)
+   +'<div class="chips"><button class="chip'+(dg.py?' on':'')+'" data-act="dgPy" aria-pressed="'+dg.py+'">Pinyin</button><button class="chip'+(dg.id?' on':'')+'" data-act="dgId" aria-pressed="'+dg.id+'">Terjemahan</button></div>';
+  h+=list.map(function(d){
+    const di=DLG.indexOf(d);
+    return '<article class="dlg"><div class="row split"><h3><span class="lvtag" style="margin-right:8px">HSK '+d.lv+'</span>'+esc(d.judul)+'</h3>'+(TTS?'<button class="btn" data-act="playall" data-v="'+di+'">Putar semua</button>':'')+'</div>'
+    +d.b.map(function(l,k){
+      return '<button class="line '+(l[0]==='A'?'a':'b')+(dg.playing===di*10+k?' playing':'')+'" data-act="sayline" data-d="'+di+'" data-k="'+k+'"><span class="who">'+l[0]+'</span><span class="hz">'+esc(l[1])+'</span>'+(dg.py?'<span class="pinyin">'+py(l[2])+'</span>':'')+(dg.id?'<span class="id">'+esc(l[3])+'</span>':'')+'</button>';
+    }).join('')+'</article>';
+  }).join('');
+  return h+'</section>';
+}
+
+function wrList(){return CHARS.filter(function(c){return wr.level===0||c.lv===wr.level})}
+function vWrite(){
+  const L=wrList();if(wr.i>=L.length)wr.i=0;
+  const cur=L[wr.i],w=VOCAB[cur.wi];
+  let h='<section class="blk"><h2>Tulis Hanzi</h2><p class="lead">Tulis di atas bayangan karakter, goresan demi goresan. Pakai jari atau stylus.</p>'+chips(wr.level,'wrLevel',LVOPT)
+   +'<div class="picker" id="picker">'+L.map(function(c,k){return '<button class="'+(k===wr.i?'on':'')+'" data-act="wrPick" data-v="'+k+'" aria-label="Karakter '+esc(c.c)+'">'+esc(c.c)+'</button>'}).join('')+'</div>'
+   +'<div class="pad field" id="pad"><div class="ghost'+(wr.ghost?'':' off')+'" id="ghost">'+esc(cur.c)+'</div><canvas id="cv" aria-label="Area menulis"></canvas></div>'
+   +'<div class="row split"><span class="note">Goresan: <b id="sc">0</b></span><div class="row">'+spkBtn(w[0])+'<button class="btn" data-act="wrGhost" aria-pressed="'+wr.ghost+'">Bayangan: '+(wr.ghost?'nyala':'mati')+'</button><button class="btn" data-act="wrUndo">Batalkan goresan</button><button class="btn warn" data-act="wrClear">Hapus</button></div></div>'
+   +'<div class="lvl"><div class="row"><span class="hz" style="font-size:2rem">'+esc(cur.c)+'</span><div><div class="pinyin">'+py(w[1])+'</div><div class="muted">dari kata '+esc(w[0])+' · '+esc(w[2])+'</div></div></div></div>'
+   +'<div class="lvl"><h3>Urutan goresan</h3><ol class="rules"><li>Atas lebih dulu, lalu bawah (三).</li><li>Kiri lebih dulu, lalu kanan (们).</li><li>Mendatar sebelum menurun saat berpotongan (十).</li><li>Miring kiri sebelum miring kanan (人).</li><li>Tengah sebelum sisi yang simetris (小).</li><li>Luar sebelum dalam (月).</li><li>Penutup kotak ditulis terakhir (国).</li></ol><p class="note">Kamu bisa memeriksa hasilnya dengan mematikan bayangan lalu membandingkannya dengan karakter di atas.</p></div></section>';
+  return h;
+}
+function mountPad(){
+  const pad=$('#pad'),cv=$('#cv');if(!pad||!cv)return;
+  const s=pad.clientWidth,d=window.devicePixelRatio||1;
+  cv.width=Math.round(s*d);cv.height=Math.round(s*d);
+  const g=$('#ghost');if(g)g.style.fontSize=(s*.74)+'px';
+  const ctx=cv.getContext('2d');
+  const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#000';
+  function redraw(){
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=Math.max(5,s*.035);
+    wr.strokes.forEach(function(st){
+      if(st.length===1){ctx.beginPath();ctx.arc(st[0][0]*s,st[0][1]*s,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();return}
+      ctx.beginPath();ctx.moveTo(st[0][0]*s,st[0][1]*s);for(let i=1;i<st.length;i++)ctx.lineTo(st[i][0]*s,st[i][1]*s);ctx.stroke();
+    });
+    const sc=$('#sc');if(sc)sc.textContent=wr.strokes.length;
+  }
+  function pt(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+  let cur=null;
+  cv.addEventListener('pointerdown',function(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];wr.strokes.push(cur);redraw()});
+  cv.addEventListener('pointermove',function(e){if(!cur)return;cur.push(pt(e));redraw()});
+  const end=function(){cur=null};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  redraw();
+  const on=document.querySelector('#picker .on');if(on&&on.scrollIntoView){try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
+}
+
+function tonePath(t){
+  if(!t.pts)return '<circle cx="60" cy="42" r="5" fill="var(--t0)"/><circle cx="76" cy="46" r="3" fill="var(--t0)" opacity=".6"/>';
+  const p=t.pts.split(' ').pop().split(',');
+  return '<polyline points="'+t.pts+'" fill="none" stroke="var(--t'+t.n+')" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="var(--t'+t.n+')"/>';
+}
+function nqNew(){const q=TQ[Math.floor(Math.random()*TQ.length)];nq.cur=q;nq.res=null}
+function vNada(){
+  let h='<section class="blk"><h2>Nada</h2><p class="lead">Mandarin punya empat nada dan satu nada netral. Satu suku kata yang sama bisa berubah arti total hanya karena nadanya berbeda.</p><div class="tones">';
+  TONES.forEach(function(t){
+    h+='<div class="tone"><svg viewBox="0 0 120 70" role="img" aria-label="Kontur '+t.nama+'"><g stroke="var(--grid)" stroke-width="1">'+[12,24,36,48,60].map(function(y){return '<line x1="4" x2="116" y1="'+y+'" y2="'+y+'"/>'}).join('')+'</g>'+tonePath(t)+'</svg>'
+     +'<div><div class="big t'+t.n+'">'+t.nama+'</div><div class="muted">'+t.desk+'</div><div class="row" style="margin-top:6px"><span class="pinyin t'+t.n+'" style="font-size:1.2rem">'+t.ex[0]+'</span><span class="hz" style="font-size:1.4rem">'+t.ex[1]+'</span><span class="muted">'+t.ex[2]+'</span>'+spkBtn(t.ex[1])+'</div></div></div>';
+  });
+  h+='</div>';
+  h+='<h2 style="margin-top:8px">Tebak nada</h2><p class="lead">Dengarkan satu suku kata, lalu pilih nadanya. Kualitas suara bergantung pada perangkatmu.</p>';
+  if(!TTS){h+='<div class="empty">Perangkat atau browser ini tidak menyediakan suara. Latihan dengar tidak tersedia, tetapi kamu tetap bisa mempelajari kontur nada di atas.</div>'}
+  else{
+    if(!nq.cur)nqNew();
+    h+='<div class="qbox">'+spkBtn(nq.cur[0],' style="width:64px;height:64px"')+'<p class="muted">Skor '+nq.score+' / '+nq.total+'</p></div><div class="opts" style="grid-template-columns:repeat(2,1fr)">';
+    [1,2,3,4].forEach(function(n){
+      let cls='';if(nq.res){if(n===nq.cur[1])cls=' ok';else if(n===nq.res.pick)cls=' no'}
+      h+='<button class="opt'+cls+'" data-act="nqAns" data-v="'+n+'"'+(nq.res?' disabled':'')+'><span class="t'+n+'" style="font-weight:700">Nada '+n+'</span></button>';
+    });
+    h+='</div>';
+    if(nq.res)h+='<div class="fb '+(nq.res.ok?'ok':'no')+'"><b>'+(nq.res.ok?'Benar':'Belum tepat')+'</b><span><span class="hz" style="font-size:1.3rem">'+nq.cur[0]+'</span> adalah nada '+nq.cur[1]+'.</span></div><div class="row"><button class="btn primary" data-act="nqNext">Berikutnya</button></div>';
+    else h+='<div class="row"><button class="btn" data-act="nqRepeat">Putar lagi</button></div>';
+  }
+  h+='<h2 style="margin-top:8px">Perubahan nada</h2><div class="sandhi">'
+   +'<div><b>Dua nada 3 berurutan</b><p class="muted">Yang pertama dibaca nada 2. 你好 ditulis <span class="pinyin"><span class="t3">nǐ</span> <span class="t3">hǎo</span></span>, dibaca <span class="pinyin"><span class="t2">ní</span> <span class="t3">hǎo</span></span>.</p></div>'
+   +'<div><b>不 (bù)</b><p class="muted">Sebelum nada 4 berubah jadi <span class="pinyin t2">bú</span>: 不是 <span class="pinyin"><span class="t2">bú</span> <span class="t4">shì</span></span>, 不客气 <span class="pinyin"><span class="t2">bú</span> <span class="t4">kè</span> <span class="t0">qi</span></span>.</p></div>'
+   +'<div><b>一 (yī)</b><p class="muted">Sebelum nada 4 jadi <span class="pinyin t2">yí</span> (一个 <span class="pinyin"><span class="t2">yí</span> <span class="t0">ge</span></span>). Sebelum nada 1, 2, atau 3 jadi <span class="pinyin t4">yì</span> (一天 <span class="pinyin"><span class="t4">yì</span> <span class="t1">tiān</span></span>).</p></div></div>'
+   +'<p class="note">Pinyin di aplikasi ini sudah memakai perubahan 不 dan 一. Perubahan dua nada 3 tidak ditulis, sesuai kebiasaan umum.</p></section>';
+  return h;
+}
+
+/* ---------- router ---------- */
+const ROUTES={peta:vPeta,kartu:vFlash,kuis:vQuiz,pola:vPola,dialog:vDialog,tulis:vWrite,nada:vNada};
+function curRoute(){const r=(location.hash||'').replace('#','');return ROUTES[r]?r:'peta'}
+function render(){
+  const r=curRoute();
+  view.innerHTML=ROUTES[r]();
+  document.querySelectorAll('#tabs a').forEach(function(a){if(a.dataset.r===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#count').textContent=known.size+' kata hafal';
+  document.title='Belajar HSK';
+  if(r==='tulis')mountPad();
+  if(r==='kuis'&&qz.phase==='play'&&qz.type==='listen'&&qz.ans===null)speak(VOCAB[qz.qs[qz.idx].i][0]);
+}
+window.addEventListener('hashchange',function(){render();window.scrollTo(0,0)});
+window.addEventListener('resize',function(){if(curRoute()==='tulis')mountPad()});
+
+/* ---------- actions ---------- */
+function next(){fc.i++;fc.flip=false;render()}
+const ACT={
+  go:function(b){const n=+b.dataset.lv;fc.level=n;qz.level=n;po.level=n;sb.level=n;dg.level=n;wr.level=n;wr.i=0;wr.strokes=[];fcBuild();sbBuild();qz.phase='setup';
+    if(location.hash==='#'+b.dataset.to)render();else location.hash=b.dataset.to},
+  say:function(b){speak(b.dataset.t)},
+  fcLevel:function(b,v){fc.level=+v;fcBuild();render()},
+  fcMode:function(b,v){fc.mode=v;fc.flip=false;render()},
+  fcShuffle:function(){fc.shuffle=!fc.shuffle;fcBuild();render()},
+  fcOnly:function(){fc.only=!fc.only;fcBuild();render()},
+  fcRestart:function(){fcBuild();render()},
+  flip:function(){fc.flip=!fc.flip;render()},
+  prev:function(){if(fc.i>0){fc.i--;fc.flip=false;render()}},
+  next:next,
+  know:function(){known.add(VOCAB[fc.deck[fc.i]][0]);saveKnown();next()},
+  again:function(){known.delete(VOCAB[fc.deck[fc.i]][0]);saveKnown();next()},
+  qzLevel:function(b,v){qz.level=+v;render()},
+  qzType:function(b,v){qz.type=v;render()},
+  qzN:function(b,v){qz.n=+v;render()},
+  qzStart:function(){qzStart();render()},
+  qzSetup:function(){qz.phase='setup';render()},
+  ans:function(b,v){
+    if(qz.ans!==null)return;const q=qz.qs[qz.idx];qz.ans=+v;
+    if(qz.ans===q.i)qz.score++;else{qz.wrong.push(q.i);known.delete(VOCAB[q.i][0]);saveKnown()}
+    render();
+  },
+  qnext:function(){qz.idx++;qz.ans=null;if(qz.idx>=qz.qs.length)qz.phase='done';render()},
+  poTab:function(b,v){po.tab=v;render()},
+  poLevel:function(b,v){po.level=+v;render()},
+  sbLevel:function(b,v){sb.level=+v;sbBuild();render()},
+  pick:function(b,v){const t=sb.bank.find(function(x){return x.id===+v});if(t&&sb.res!==true){sb.picked.push(t);sb.res=null;render()}},
+  unpick:function(b,v){sb.picked=sb.picked.filter(function(x){return x.id!==+v});sb.res=null;render()},
+  sbCheck:function(){const it=sb.list[sb.i%sb.list.length];sb.res=sb.picked.map(function(x){return x.t}).join('')===it.t.join('');render();if(sb.res)speak(it.t.join(''))},
+  sbReset:function(){sb.picked=[];sb.res=null;render()},
+  sbShow:function(){sb.show=true;render()},
+  sbNext:function(){sb.i++;sbItem();render()},
+  dgLevel:function(b,v){dg.level=+v;render()},
+  dgPy:function(){dg.py=!dg.py;render()},
+  dgId:function(){dg.id=!dg.id;render()},
+  sayline:function(b){const d=+b.dataset.d,k=+b.dataset.k;dg.playing=d*10+k;render();speak(DLG[d].b[k][1],function(){dg.playing=-1;if(curRoute()==='dialog')render()})},
+  playall:function(b,v){
+    const d=+v,ls=DLG[d].b;let k=0;
+    (function step(){if(k>=ls.length||curRoute()!=='dialog'){dg.playing=-1;render();return}dg.playing=d*10+k;render();const t=ls[k][1];k++;speak(t,step)})();
+  },
+  wrLevel:function(b,v){wr.level=+v;wr.i=0;wr.strokes=[];render()},
+  wrPick:function(b,v){wr.i=+v;wr.strokes=[];render()},
+  wrGhost:function(){wr.ghost=!wr.ghost;render()},
+  wrUndo:function(){wr.strokes.pop();render()},
+  wrClear:function(){wr.strokes=[];render()},
+  nqAns:function(b,v){if(nq.res)return;const n=+v;nq.total++;const ok=n===nq.cur[1];if(ok)nq.score++;nq.res={ok:ok,pick:n};render()},
+  nqNext:function(){nqNew();render();speak(nq.cur[0])},
+  nqRepeat:function(){speak(nq.cur[0])}
+};
+view.addEventListener('click',function(e){
+  const b=e.target.closest('[data-act]');if(!b||!view.contains(b))return;
+  const a=ACT[b.dataset.act];if(a)a(b,b.dataset.v);
+});
+document.addEventListener('keydown',function(e){
+  if(curRoute()==='kartu'&&fc.i<fc.deck.length){
+    const tag=(document.activeElement&&document.activeElement.tagName)||'';
+    if(e.key===' '&&tag!=='BUTTON'){e.preventDefault();ACT.flip()}
+    else if(e.key==='Enter'&&document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.act==='flip'){ACT.flip()}
+    else if(e.key==='ArrowRight'){next()}
+    else if(e.key==='ArrowLeft'){ACT.prev()}
+  }
+});
+render();
+})();
+</script>

@@ -1,0 +1,2026 @@
+# HSK 3.0 Level 4 - Master Cumulative Vocabulary List (2,000 Words)
+# Structure: Hanzi | Pinyin | Meaning (Bahasa Indonesia)
+
+==================================================
+SECTION 1: FOUNDATIONAL VOCABULARY (LEVEL 1-2 BASICS)
+==================================================
+1. 爱 | ài | Cinta / Menyukai
+2. 八 | bā | Delapan
+3. 爸爸 | bàba | Ayah
+4. 杯子 | bēizi | Gelas / Cangkir
+5. 北京 | Běijīng | Beijing
+6. 本 | běn | Jilid / Satuan buku
+7. 不客气 | bú kèqi | Sama-sama / Tidak usah sungkan
+8. 不 | bù | Tidak
+9. 菜 | cài | Masakan / Sayuran
+10. 茶 | chá | Teh
+11. 吃 | chī | Makan
+12. 出租车 | chūzūchē | Taksi
+13. 打电话 | dǎ diànhuà | Menelepon
+14. 大 | dà | Besar
+15. 的 | de | Partikel kepemilikan
+16. 点 | diǎn | Jam / Titik / Sedikit
+17. 电脑 | diànnǎo | Komputer
+18. 电视 | diànshì | Televisi
+19. 电影 | diànyǐng | Film
+20. 东西 | dōngxi | Barang / Benda
+21. 都 | dōu | Semua / Sudah
+22. 读 | dú | Membaca
+23. 对不起 | duìbuqǐ | Maaf
+24. 多 | duō | Banyak / Seberapa
+25. 多少 | duōshǎo | Berapa
+26. 儿子 | érzi | Anak laki-laki
+27. 二 | èr | Dua
+28. 饭店 | fàndiàn | Restoran / Hotel
+29. 飞机 | fēijī | Pesawat terbang
+30. 分钟 | fēnzhōng | Menit
+31. 高兴 | gāoxìng | Senang
+32. 个 | gè | Satuan umum
+33. 工作 | gōngzuò | Bekerja / Pekerjaan
+34. 狗 | gǒu | Anjing
+35. 汉语 | Hànyǔ | Bahasa Mandarin
+36. 好 | hǎo | Baik / Bagus
+37. 号 | hào | Nomor / Tanggal
+38. 喝 | hē | Minum
+39. 和 | hé | Dan / Dengan
+40. 很 | hěn | Sangat
+41. 后面 | hòumiàn | Bagian belakang
+42. 回 | huí | Kembali / Pulang
+43. 会 | huì | Bisa / Akan / Rapat
+44. 几 | jǐ | Berapa (jumlah kecil)
+45. 家 | jiā | Rumah / Keluarga
+46. 叫 | jiào | Dipanggil / Memanggil
+47. 今天 | jīntiān | Hari ini
+48. 九 | jiǔ | Sembilan
+49. 开 | kāi | Membuka / Menyetir / Menyalakan
+50. 看 | kàn | Melihat / Membaca
+51. 看见 | kànjiàn | Melihat (berhasil melihat)
+52. 块 | kuài | Yuan (mata uang) / Potong
+53. 来 | lái | Datang
+54. 老师 | lǎoshī | Guru
+55. 了 | le | Partikel perubahan keadaan/selesai
+56. 冷 | lěng | Dingin
+57. 里 | lǐ | Dalam
+58. 六 | liù | Enam
+59. 妈妈 | māma | Ibu
+60. 吗 | ma | Partikel pertanyaan (Apakah?)
+61. 买 | mǎi | Membeli
+62. 猫 | māo | Kucing
+63. 没关系 | méi guānxi | Tidak apa-apa
+64. 没有 | méiyǒu | Tidak ada / Belum
+65. 米饭 | mǐfàn | Nasi putih
+66. 名字 | míngzi | Nama
+67. 明天 | míngtiān | Besok
+68. 哪 | nǎ | Yang mana
+69. 哪儿 | nǎr | Di mana
+70. 那 | nà | Itu
+71. 呢 | ne | Partikel pertanyaan (bagaimana dengan...?)
+72. 能 | néng | Bisa / Boleh
+73. 你 | nǐ | Kamu
+74. 年 | nián | Tahun
+75. 女儿 | nǚ'ér | Anak perempuan
+76. 朋友 | péngyou | Teman
+77. 漂亮 | piàoliang | Cantik / Indah
+78. 苹果 | píngguǒ | Apel
+79. 七 | qī | Tujuh
+80. 前面 | qiánmiàn | Depan
+81. 钱 | qián | Uang
+82. 请 | qǐng | Silakan / Mengundang / Meminta
+83. 去 | qù | Pergi
+84. 热 | rè | Panas
+85. 人 | rén | Orang
+86. 认识 | rènshi | Mengenal / Kenal
+87. 三 | sān | Tiga
+88. 商店 | shāngdiàn | Toko
+89. 上 | shàng | Atas / Naik
+90. 上午 | shàngwǔ | Pagi hari (menjelang siang)
+91. 少 | shǎo | Sedikit / Kurang
+92. 谁 | shéi | Siapa
+93. 什么 | shénme | Apa
+94. 十 | shí | Sepuluh
+95. 时候 | shíhou | Waktu / Saat
+96. 是 | shì | Adalah / Ya
+97. 书 | shū | Buku
+98. 水 | shuǐ | Air
+99. 水果 | shuǐguǒ | Buah-buahan
+100. 睡觉 | shuìjiào | Tidur
+101. 说话 | shuōhuà | Berbicara
+102. 四 | sì | Empat
+103. 岁 | suì | Umur / Tahun (usia)
+104. 他 | tā | Dia (laki-laki)
+105. 她 | tā | Dia (perempuan)
+106. 太 | tài | Terlalu / Sangat
+107. 天气 | tiānqì | Cuaca
+108. 听 | tīng | Mendengar
+109. 同学 | tóngxué | Teman sekelas
+110. 喂 | wèi | Halo (telepon)
+111. 我 | wǒ | Saya / Aku
+112. 我们 | wǒmen | Kami / Kita
+113. 五 | wǔ | Lima
+114. 喜欢 | xǐhuan | Menyukai
+115. 下 | xià | Bawah / Turun
+116. 下午 | xiàwǔ | Sore hari
+117. 下雨 | xià yǔ | Hujan
+118. 先生 | xiānsheng | Tuan / Bapak / Suami
+119. 现在 | xiànzài | Sekarang
+120. 想 | xiǎng | Ingin / Rindu / Berpikir
+121. 小 | xiǎo | Kecil
+122. 小姐 | xiǎojiě | Nona
+123. 些 | xiē | Beberapa
+124. 写 | xiě | Menulis
+125. 谢谢 | xièxie | Terima kasih
+126. 星期 | xīngqī | Minggu / Hari
+127. 学生 | xuésheng | Murid / Siswa
+128. 学习 | xuéxí | Belajar
+129. 学校 | xuéxiào | Sekolah
+130. 一 | yī | Satu
+131. 衣服 | yīfu | Pakaian / Baju
+132. 医生 | yīshēng | Dokter
+133. 医院 | yīyuàn | Rumah sakit
+134. 椅子 | yǐzi | Kursi
+135. 有 | yǒu | Memiliki / Ada
+136. 月 | yuè | Bulan (kalender)
+137. 再见 | zàijiàn | Sampai jumpa
+138. 在 | zài | Di / Sedang
+139. 怎么 | zěnme | Bagaimana
+140. 怎么样 | zěnmeyàng | Bagaimana menurutmu?
+141. 这 | zhè | Ini
+142. 中国 | Zhōngguó | Tiongkok
+143. 中午 | zhōngwǔ | Siang hari
+144. 住 | zhù | Tinggal / Mampir
+145. 桌子 | zhuōzi | Meja
+146. 字 | zì | Karakter / Kata
+147. 昨天 | zuótiān | Kemarin
+148. 坐 | zuò | Duduk / Naik (kendaraan)
+149. 做 | zuò | Membuat / Mengerjakan
+150. 吧 | ba | Partikel saran / Harapan
+
+==================================================
+SECTION 2: INTERMEDIATE BASE (LEVEL 3 VOCABULARY)
+==================================================
+151. 阿姨 | āyí | Bibi / Pengasuh
+152. 啊 | a | Partikel seru
+153. 矮 | ǎi | Pendek (tinggi badan)
+154. 爱好 | àihào | Hobi
+155. 安静 | ānjìng | Tenang / Hening
+156. 把 | bǎ | Memegang / Partikel struktur bǎ
+157. 班 | bān | Kelas / Shift kerja
+158. 搬 | bān | Memindahkan
+159. 办法 | bànfǎ | Cara / Solusi
+160. 办公室 | bàngōngshì | Kantor
+161. 半 | bàn | Setengah
+162. 帮忙 | bāngmáng | Membantu
+163. 包 | bāo | Tas / Membungkus
+164. 饱 | bǎo | Kenyang
+165. 报纸 | bàozhǐ | Koran
+166. 被 | bèi | Oleh (kalimat pasif)
+167. 鼻子 | bízi | Hidung
+168. 比较 | bǐjiào | Cukup / Membandingkan
+169. 比赛 | bǐsài | Pertandingan / Lomba
+170. 变化 | biànhuà | Perubahan
+171. 表示 | biǎoshì | Menyatakan / Menunjukkan
+172. 表演 | biǎoyǎn | Pertunjukan / Akting
+173. 别人 | biérén | Orang lain
+174. 宾馆 | bīnguǎn | Hotel
+175. 冰箱 | bīngxiāng | Kulkas
+176. 才 | cái | Baru saja / Hanya
+177. 菜单 | càidān | Menu
+178. 参加 | cānjiā | Mengikuti / Berpartisipasi
+179. 草 | cǎo | Rumput
+180. 层 | céng | Lantai / Tingkat
+181. 差 | chà | Kurang / Buruk
+182. 长 | cháng | Panjang
+183. 超市 | chāoshì | Supermarket
+184. 衬衫 | chènshān | Kemeja
+185. 成绩 | chéngjì | Nilai / Prestasi
+186. 城市 | chéngshì | Kota
+187. 迟到 | chídào | Terlambat
+188. 出现 | chūxiàn | Muncul
+189. 厨房 | chúfáng | Dapur
+190. 除了 | chúle | Selain
+191. 春 | chūn | Musim semi
+192. 词语 | cíyǔ | Kosakata
+193. 聪明 | cōngmíng | Pintar
+194. 打扫 | dǎsǎo | Membersihkan
+195. 打算 | dǎsuàn | Berencana
+196. 带 | dài | Membawa / Memimpin
+197. 担心 | dānxīn | Khawatir
+198. 蛋糕 | dàngāo | Kue
+199. 当然 | dāngrán | Tentu saja
+200. 地 | de | Partikel adverbia
+201. 灯 | dēng | Lampu
+202. 地方 | dìfang | Tempat
+203. 地铁 | dìtiě | MRT / Kereta bawah tanah
+204. 地图 | dìtú | Peta
+205. 电梯 | diàntī | Lift
+206. 电子邮箱 | diànzǐ yóuxiāng | Email
+207. 冬 | dōng | Musim dingin
+208. 动物 | dòngwù | Hewan
+209. 短 | duǎn | Pendek (ukuran)
+210. 段 | duàn | Bagian / Paragraf
+211. 锻炼 | duànliàn | Berolahraga
+212. 多么 | duōme | Betapa / Sangat
+213. 饿 | è | Lapar
+214. 耳朵 | ěrduo | Telinga
+215. 发烧 | fāshāo | Demam
+216. 发现 | fāxiàn | Menemukan / Menyadari
+217. 方便 | fāngbiàn | Praktis / Nyaman
+218. 放 | fàng | Meletakkan / Melepas
+219. 放心 | fàngxīn | Tenang / Berlega hati
+220. 分 | fēn | Menit / Nilai / Membagi
+221. 复习 | fùxí | Mengulang pelajaran
+222. 干净 | gānjìng | Bersih
+223. 感冒 | gǎnmào | Flu / Masuk angin
+224. 感兴趣 | gǎn xīngqù | Tertarik pada
+225. 刚才 | gāngcái | Baru saja
+226. 高 | gāo | Tinggi
+227. 各 | gè | Masing-masing
+228. 个子 | gèzi | Postur tubuh
+229. 给 | gěi | Memberi / Untuk
+230. 跟 | gēn | Dengan / Mengikuti
+231. 根据 | gēnjù | Berdasarkan
+232. 更 | gèng | Lebih
+233. 公斤 | gōngjīn | Kilogram
+234. 公园 | gōngyuán | Taman
+235. 故事 | gùshi | Cerita
+236. 刮风 | guāfēng | Berangin kencang
+237. 关 | guān | Menutup / Mematikan
+238. 关系 | guānxi | Hubungan
+239. 关心 | guānxīn | Peduli / Memperhatikan
+240. 关于 | guānyú | Tentang / Mengenai
+241. 国家 | guójiā | Negara
+242. 过 | guò | Melewati / Pernah
+243. 过去 | guòqù | Masa lalu
+244. 还是 | háishì | Atau / Masih
+245. 害怕 | hàipà | Takut
+246. 黑板 | hēibǎn | Papan tulis
+247. 后来 | hòulái | Kemudian / Belakangan
+248. 护照 | hùzhào | Paspor
+249. 花 | huā | Bunga / Menghabiskan
+250. 画 | huà | Melukis / Gambar
+251. 坏 | huài | Rusak / Buruk
+252. 环境 | huánjìng | Lingkungan
+253. 换 | huàn | Menukar / Mengganti
+254. 黄河 | Huáng Hé | Sungai Kuning
+255. 会议 | huìyì | Rapat
+256. 或者 | huòzhě | Atau
+257. 几乎 | jīhū | Hampir / Nyaris
+258. 机会 | jīhuì | Kesempatan
+259. 极 | jí | Sangat
+260. 季节 | jìjié | Musim
+261. 检查 | jiǎnchá | Memeriksa
+262. 简单 | jiǎndān | Sederhana
+263. 健康 | jiànkāng | Sehat
+264. 见面 | jiànmiàn | Bertemu
+265. 讲 | jiǎng | Menjelaskan / Berbicara
+266. 教 | jiāo | Mengajar
+267. 脚 | jiǎo | Kaki
+268. 角 | jiǎo | Sudut / 0.1 Yuan
+269. 接 | jiē | Menerima / Memjemput
+270. 街道 | jiēdào | Jalanan / Area jalan
+271. 结婚 | jiéhūn | Menikah
+272. 结束 | jiéshù | Selesai
+273. 节目 | jiémù | Acara / Program
+274. 节日 | jiérì | Hari raya
+275. 解决 | jiějué | Menyelesaikan
+276. 借 | jiè | Meminjam
+277. 经常 | jīngcháng | Sering
+278. 经过 | jīngguò | Melalui / Melewati
+279. 经理 | jīnglǐ | Manajer
+280. 久 | jiǔ | Lama (waktu)
+281. 旧 | jiù | Lama / Bekas
+282. 句子 | jùzi | Kalimat
+283. 决定 | juédìng | Memutuskan
+284. 可爱 | kě'ài | Lucu / Imut
+285. 渴 | kě | Haus
+286. 刻 | kè | Seperempat jam (15 menit)
+287. 客人 | kèrén | Tamu
+288. 空调 | kōngtiáo | AC
+289. 口 | kǒu | Mulut / Satuan anggota keluarga
+290. 哭 | kū | Menangis
+291. 裤子 | kùzi | Celana
+292. 块 | kuài | Potong / Yuan
+293. 快 | kuài | Cepat / Hampir
+294. 快乐 | kuàilè | Senang / Bahagia
+295. 筷子 | kuàizi | Sumpit
+296. 蓝 | lán | Biru
+297. 老 | lǎo | Tua
+298. 离开 | líkāi | Meninggalkan
+299. 礼物 | lǐwù | Hadiah
+300. 历史 | lìshǐ | Sejarah
+301. 脸 | liǎn | Wajah
+302. 练习 | liànxí | Latihan
+303. 辆 | liàng | Satuan kendaraan
+304. 了解 | liǎojiě | Memahami
+305. 邻居 | línjū | Tetangga
+306. 留学 | liúxué | Belajar di luar negeri
+307. 楼 | lóu | Gedung / Lantai
+308. 绿 | lǜ | Hijau
+309. 马虎 | mǎhu | Ceroboh
+310. 满意 | mǎnyì | Puas
+311. 面包 | miànbāo | Roti
+312. 明白 | míngbai | Paham / Jelas
+313. 拿 | ná | Mengambil / Memegang
+314. 奶奶 | nǎinai | Nenek
+315. 南 | nán | Selatan
+316. 难 | nán | Sulit
+317. 难过 | nánguò | Sedih
+318. 年级 | niánjí | Tingkat kelas
+319. 年轻 | niánqīng | Muda
+320. 鸟 | niǎo | Burung
+321. 努力 | nǔlì | Berusaha keras
+322. 爬山 | páshān | Mendaki gunung
+323. 盘子 | pánzi | Piring
+324. 胖 | pàng | Gemuk
+325. 皮鞋 | píxié | Sepatu kulit
+326. 啤酒 | píjiǔ | Bir
+327. 普通话 | pǔtōnghuà | Bahasa Mandarin standar
+328. 其实 | qíshí | Sebenarnya
+329. 其他 | qítá | Yang lain
+330. 骑 | qí | Mengendarai (sepeda/kuda)
+331. 铅笔 | qiānbǐ | Pensil
+332. 清楚 | qīngchu | Jelas
+333. 秋 | qiū | Musim gugur
+334. 请假 | qǐngjià | Minta izin cuti
+335. 裙子 | qúnzi | Rok
+336. 热情 | rèqíng | Ramah / Antusias
+337. 认为 | rènwéi | Menganggap / Berpendapat
+338. 认真 | rènzhēn | Serius / Sungguh-sungguh
+339. 容易 | róngyì | Mudah
+340. 如果 | rúguǒ | Jika
+341. 伞 | sǎn | Payung
+342. 上网 | shàngwǎng | Berselancar internet
+343. 生气 | shēngqì | Marah
+344. 声音 | shēngyīn | Suara
+345. 使 | shǐ | Menyebabkan / Membuat
+346. 世界 | shìjiè | Dunia
+347. 瘦 | shòu | Kurus
+348. 舒服 | shūfu | Nyaman
+349. 叔叔 | shūshu | Paman
+350. 树 | shù | Pohon
+351. 数学 | shùxué | Matematika
+352. 刷牙 | shuāyá | Menggosok gigi
+353. 双 | shuāng | Sepasang
+354. 水平 | shuǐpíng | Tingkat / Level
+355. 司机 | sījī | Sopir
+356. 太阳 | tàiyáng | Matahari
+357. 特别 | tèbié | Sangat / Khusus
+358. 疼 | téng | Sakit
+359. 提高 | tígāo | Meningkatkan
+360. 体育 | tǐyù | Olahraga
+361. 甜 | tián | Manis
+362. 条 | tiáo | Satuan benda panjang
+363. 同事 | tóngshì | Rekan kerja
+364. 同意 | tóngyì | Setuju
+365. 头发 | tóufa | Rambut
+366. 突然 | tūrán | Tiba-tiba
+367. 图书馆 | túshūguǎn | Perpustakaan
+368. 腿 | tuǐ | Kaki
+369. 完成 | wánchéng | Menyelesaikan
+370. 碗 | wǎn | Mangkuk
+371. 万 | wàn | Puluh ribu (10.000)
+372. 忘记 | wàngjì | Lupa
+373. 为 | wèi | Demi / Untuk
+374. 为了 | wèile | Demi / Untuk
+375. 位 | wèi | Satuan orang (sopan)
+376. 文化 | wénhuà | Kebudayaan
+377. 西 | xī | Barat
+378. 习惯 | xíguàn | Terbiasa / Kebiasaan
+379. 洗洗手 | xǐ xǐshǒu | Mencuci tangan
+380. 洗手间 | xǐshǒujiān | Kamar mandi
+381. 洗衣机 | xǐyījī | Mesin cuci
+382. 夏 | xià | Musim panas
+383. 先 | xiān | Terlebih dahulu
+384. 香蕉 | xiāngjiāo | Pisang
+385. 相同 | xiāngtóng | Sama
+386. 相信 | xiāngxìn | Percaya
+387. 像 | xiàng | Mirip / Seperti
+388. 小心 | xiǎoxīn | Hati-hati
+389. 校长 | xiàozhǎng | Kepala sekolah
+390. 新闻 | xīnwén | Berita
+391. 新鲜 | xīnxiān | Segar
+392. 信用卡 | xìnyòngkǎ | Kartu kredit
+393. 行李箱 | xínglixiāng | Koper
+394. 熊猫 | xióngmāo | Panda
+395. 需要 | xūyào | Membutuhkan
+396. 选择 | xuǎnzé | Memilih / Pilihan
+397. 眼镜 | yǎnjìng | Kacamata
+398. 要求 | yāoqiú | Syarat / Meminta
+399. 爷爷 | yéye | Kakek
+400. 一定 | yídìng | Pasti
+401. 一共 | yígòng | Total / Keseluruhan
+402. 一会儿 | yíhuìr | Sebentar
+403. 一样 | yíyàng | Sama
+404. 以前 | yǐqián | Sebelum / Dulu
+405. 一般 | yìbān | Biasa / Umumnya
+406. 一边 | yìbiān | Sambil
+407. 一直 | yìzhí | Terus-menerus
+408. 音乐 | yīnyuè | Musik
+409. 银行 | yínháng | Bank
+410. 饮料 | yǐnliào | Minuman
+411. 一共 | yígòng | Total
+412. 影响 | yǐngxiǎng | Pengaruh
+413. 用 | yòng | Menggunakan
+414. 游戏 | yóuxì | Permainan / Game
+415. 有名 | yǒumíng | Terkenal
+416. 又 | yòu | Lagi (sudah terjadi)
+417. 遇到 | yùdào | Bertemu / Menjumpai
+418. 元 | yuán | Yuan (mata uang)
+419. 愿意 | yuànyì | Bersedia / Mau
+420. 月亮 | yuèliang | Bulan
+421. 越 | yuè | Semakin
+422. 站 | zhàn | Stasiun / Berdiri
+423. 张 | zhāng | Satuan lembar/kertas
+424. 照顾 | zhàogu | Merawat
+425. 照片 | zhàopiàn | Foto
+426. 照相机 | zhàoxiāngjī | Kamera
+427. 只 | zhǐ | Hanya
+428. 中间 | zhōngjiān | Tengah
+429. 中文 | Zhōngwén | Bahasa Mandarin
+430. 终于 | zhōngyú | Akhirnya
+431. 种 | zhǒng | Jenis
+432. 重要 | zhòngyào | Penting
+433. 周末 | zhōumò | Akhir pekan
+434. 主要 | zhǔyào | Utama
+435. 祝 | zhù | Mendoakan / Selamat
+436. 注意 | zhùyì | Memperhatikan
+437. 字典 | zìdiǎn | Kamus karakter
+438. 自己 | zìjǐ | Diri sendiri
+439. 总是 | zǒngshì | Selalu
+440. 嘴 | zuǐ | Mulut
+441. 最后 | zuìhòu | Terakhir
+442. 尊重 | zūnzhòng | Menghargai
+443. 作业 | zuòyè | Pekerjaan rumah (PR)
+444. 作用 | zuòyòng | Peran / Efek
+445. 座 | zuò | Satuan bangunan/gunung
+446. 座位 | zuòwèi | Tempat duduk
+447. 各种 | gèzhǒng | Berbagai macam
+448. 复杂 | fùzá | Rumit
+449. 重新 | chóngxīn | Ulang / Kembali dari awal
+450. 互相 | hùxiāng | Saling
+
+==================================================
+SECTION 3: HSK 4 SPECIFIC VOCABULARY (PART A: 451-750)
+==================================================
+451. 爱情 | àiqíng | Cinta romantis
+452. 安排 | ānpái | Mengatur / Rencana
+453. 按时 | ànshí | Tepat waktu
+454. 按照 | ànzhào | Berdasarkan
+455. 抱歉 | bàoqiàn | Minta maaf
+456. 保证 | bǎozhèng | Jaminan / Menjamin
+457. 报名 | bàomíng | Mendaftar
+458. 倍 | bèi | Kali lipat
+459. 笨 | bèn | Bodoh / Lambat belajar
+460. 毕业 | bìyè | Lulus sekolah
+461. 遍 | biàn | Kali (putaran proses)
+462. 标准 | biāozhǔn | Standar
+463. 表格 | biǎogé | Formulir
+464. 表示 | biǎoshì | Menyatakan
+465. 表扬 | biǎoyáng | Memuji
+466. 饼干 | bǐnggān | Biskuit
+467. 并且 | bìngqiě | Dan / Serta
+468. 博士 | bóshì | Doktor (S3)
+469. 不但 | búdàn | Tidak hanya
+470. 不过 | búguò | Tetapi / Namun
+471. 不得不 | bùdébù | Mau tidak mau / Harus
+472. 部分 | bùfen | Bagian
+473. 擦 | cā | Mengusap / Menghapus
+474. 猜 | cāi | Menebak
+475. 材料 | cáiliào | Bahan / Material
+476. 参观 | cānguān | Mengunjungi (objek wisata/pabrik)
+477. 差不多 | chàbuduō | Hampir sama / Kurang lebih
+478. 长城 | Chángchéng | Tembok Besar Tiongkok
+479. 长江 | Chángjiāng | Sungai Yangtze
+480. 尝 | cháng | Mencicipi
+481. 场 | chǎng | Satuan pertunjukan/lomba
+482. 超过 | chāoguò | Melebihi
+483. 成功 | chénggōng | Sukses / Berhasil
+484. 诚实 | chéngshí | Jujur
+485. 乘坐 | chéngzuò | Menumpang / Naik kendaraan
+486. 吃惊 | chījīng | Kaget / Terkejut
+487. 抽烟 | chōuyān | Merokok
+488. 出差 | chūchāi | Perjalanan dinas
+489. 出发 | chūfā | Berangkat
+490. 出生 | chūshēng | Lahir
+491. 厨房 | chúfáng | Dapur
+492. 传 | chuán | Menyampaikan
+493. 传统 | chuántǒng | Tradisi / Tradisional
+494. 窗户 | chuānghu | Jendela
+495. 词典 | cídiǎn | Kamus kata
+496. 从来 | cónglái | Sejak dulu (dengan tidak/belum)
+497. 粗心 | cūxīn | Ceroboh
+498. 存 | cún | Menyimpan
+499. 错误 | cuòwù | Kesalahan
+500. 答案 | dá'àn | Jawaban
+501. 打扮 | dǎban | Berdandan
+502. 打扰 | dǎrǎo | Mengganggu
+503. 打折 | dǎzhé | Diskon
+504. 打印 | dǎyìn | Mencetak / Print
+505. 打字 | dǎzì | Mengetik
+506. 大概 | dàgài | Kira-kira
+507. 大家 | dàjiā | Semua orang
+508. 大使馆 | dàshǐguǎn | Kedutaan besar
+509. 大约 | dàyuē | Sekitar / Kurang lebih
+510. 大方 | dàfāng | Dermawan / Sopan
+511. 戴 | dài | Memakai (aksesoris)
+512. 代表 | dàibiǎo | Perwakilan / Mewakili
+513. 代替 | dàitì | Menggantikan
+514. 大夫 | dàifu | Dokter
+515. 弹钢琴 | tán gāngqín | Bermain piano
+516. 当 | dāng | Menjadi / Saat
+517. 当地 | dāngdì | Lokal / Setempat
+518. 当时 | dāngshí | Saat itu
+519. 刀 | dāo | Pisau
+520. 导游 | dǎoyóu | Pemandu wisata
+521. 到处 | dàochù | Di mana-mana
+522. 到底 | dàodǐ | Sebenarnya / Pada akhirnya
+523. 道歉 | dàoqiàn | Meminta maaf
+524. 得意 | déyì | Bangga pada diri sendiri
+525. 得 | děi | Harus
+526. 登机牌 | dēngjīpái | Boarding pass
+527. 等待 | děngdài | Menunggu
+528. 低 | dī | Rendah / Menunduk
+529. 底 | dǐ | Dasar / Akhir
+530. 地点 | dìdiǎn | Lokasi
+531. 地球 | dìqiú | Bumi
+532. 地址 | dìzhǐ | Alamat
+533. 调查 | diàochá | Menyurvei / Investigasi
+534. 掉 | diào | Jatuh / Hilang
+535. 丢 | diū | Hilang / Membuang
+536. 动作 | dòngzuò | Gerakan
+537. 堵车 | dǔchē | Macet lalu lintas
+538. 肚子 | dùzi | Perut
+539. 断 | duàn | Putus / Patah
+540. 对话 | duìhuà | Dialog / Percakapan
+541. 对面 | duìmiàn | Seberang
+542. 儿童 | értóng | Anak-anak
+543. 而 | ér | Dan / Tetapi
+544. 法律 | fǎlǜ | Hukum
+545. 番茄 | fānqié | Tomat
+546. 翻译 | fānyì | Menerjemahkan / Penerjemah
+547. 烦恼 | fánnǎo | Gelisah / Risau
+548. 反对 | fǎnduì | Menolak / Menentang
+549. 反映 | fǎnyìng | Mencerminkan
+550. 范围 | fànwéi | Ruang lingkup
+551. 方法 | fāngfǎ | Cara / Metode
+552. 方面 | fāngmiàn | Aspek
+553. 方向 | fāngxiàng | Arah
+554. 房东 | fángdōng | Pemilik kontrakan
+555. 放弃 | fàngqì | Menyerah
+556. 放暑假 | fàng shǔjià | Libur musim panas
+557. 份 | fèn | Porsi / Lembar
+558. 丰富 | fēngfù | Kaya / Melimpah
+559. 否则 | fǒuzé | Jika tidak
+560. 符合 | fúhé | Sesuai dengan
+561. 父亲 | fùqīn | Ayah (resmi)
+562. 付款 | fùkuǎn | Membayar
+563. 负责 | fùzé | Bertanggung jawab
+564. 复印 | fùyìn | Fotokopi
+565. 改变 | gǎibiàn | Mengubah
+566. 干杯 | gānbēi | Tos / Hancurkan gelas
+567. 干燥 | gānzào | Kering
+568. 感动 | gǎndòng | Tersentuh (emosi)
+569. 感觉 | gǎnjué | Perasaan / Merasakan
+570. 感情 | gǎnqíng | Perasaan / Hubungan batin
+571. 感谢 | gǎnxiè | Berterima kasih
+572. 高速公路 | gāosù gōnglù | Jalan tol
+573. 胳膊 | gēbo | Lengan
+574. 各 | gè | Masing-masing
+575. 工资 | gōngzī | Gaji
+576. 公里 | gōnglǐ | Kilometer
+577. 功夫 | gōngfu | Kungfu / Keahlian
+578. 共同 | gòngtóng | Bersama-sama
+579. 购物 | gòuwù | Berbelanja
+580. 够 | gòu | Cukup
+581. 估计 | gūjì | Mengira / Estimasi
+582. 鼓励 | gǔlì | Mendorong / Memotivasi
+583. 顾客 | gùkè | Pelanggan
+584. 故意 | gùyì | Sengaja
+585. 挂 | guà | Menggantung / Menutup telepon
+586. 关键 | guānjiàn | Kunci penting
+587. 观众 | guānzhòng | Penonton
+588. 管理 | guǎnlǐ | Mengelola / Manajemen
+589. 光 | guāng | Sinar / Habis / Hanya
+590. 广播 | guǎngbō | Siaran radio
+591. 广告 | guǎnggào | Iklan
+592. 逛 | guàng | Jalan-jalan / Cuci mata
+593. 规定 | guīdìng | Peraturan
+594. 国籍 | guójí | Kewarganegaraan
+595. 国际 | guójì | Internasional
+596. 果汁 | guǒzhī | Jus buah
+597. 过程 | guòchéng | Proses
+598. 海洋 | hǎiyáng | Samudra / Lautan
+599. 害羞 | hàixiū | Pemalu
+600. 寒假 | hánjià | Libur musim dingin
+601. 汗 | hàn | Keringat
+602. 航班 | hángbān | Penerbangan
+603. 好处 | hǎochu | Keuntungan / Manfaat
+604. 好像 | hǎoxiàng | Sepertinya
+605. 号码 | hàomǎ | Nomor
+606. 合格 | hégé | Memenuhi standar / Lolos
+607. 合适 | héshì | Cocok / Sesuai
+608. 盒子 | hézi | Kotak
+609. 猴子 | hóuzi | Monyet
+610. 厚 | hòu | Tebal
+611. 后悔 | hòuhuǐ | Menyesal
+612. 互联网 | hùliánwǎng | Internet
+613. 护士 | hùshi | Perawat
+614. 怀疑 | huáiyí | Meragukan / Curiga
+615. 回回忆 | huíyì | Kenangan / Mengingat
+616. 活动 | huódòng | Kegiatan / Acara
+617. 活泼 | huópo | Lincah / Ceria
+618. 火 | huǒ | Api / Populer
+619. 获得 | huòdé | Mendapatkan
+620. 基础 | jīchǔ | Dasar / Fondasi
+621. 激动 | jīdòng | Terharu / Terangsang emosi
+622. 积极 | jījí | Positif / Aktif
+623. 积累 | jīlěi | Menumpuk / Mengumpulkan
+624. 极其 | jíqí | Sangat amat
+625. 及时 | jíshí | Tepat waktu / Segera
+626. 集合 | jíhé | Berkumpul
+627. 计划 | jìhuà | Rencana
+628. 记者 | jìzhě | Wartawan / Reporter
+629. 技术 | jìshù | Teknologi / Keahlian
+630. 既然 | jìrán | Seince / Karena sudah
+631. 继续 | jìxù | Melanjutkan
+632. 寄 | jì | Mengirim (pos)
+633. 加班 | jiābān | Lembur
+634. 加油站 | jiāyóuzhàn | SPBU / Pom bensin
+635. 家具 | jiājù | Mebel / Furniture
+636. 假 | jiǎ | Palsu / Bohong
+637. 价格 | jiàgé | Harga
+638. 坚持 | jiānchí | Gigih / Bertahan
+639. 减肥 | jiǎnféi | Diet menurunkan berat badan
+640. 减少 | jiǎnshǎo | Mengurangi
+641. 建议 | jiànyì | Menyarankan / Saran
+642. 将来 | jiānglái | Masa depan
+643. 奖金 | jiǎngjīn | Bonus / Hadiah uang
+644. 降低 | jiàngdī | Menurunkan
+645. 降落 | jiàngluò | Mendarat
+646. 交 | jiāo | Menyerahkan / Berteman
+647. 交流 | jiāoliú | Berkomunikasi / Bertukar
+648. 交通 | jiāotōng | Lalu lintas / Transportasi
+649. 郊区 | jiāoqū | Pinggiran kota
+650. 骄傲 | jiāo'ào | Sombong / Bangga
+651. 饺子 | jiǎozi | Pangsit / Jiaozi
+652. 教授 | jiàoshòu | Profesor
+653. 教育 | jiàoyù | Pendidikan
+654. 接受 | jiēshòu | Menerima
+655. 接着 | jiēzhe | Melanjutkan / Lalu
+656. 节约 | jiéyuē | Menghemat
+657. 解释 | jiěshì | Menjelaskan
+658. 尽管 | jǐnguǎn | Meskipun
+659. 紧张 | jǐnzhāng | Gugup / Tegang
+660. 进行 | jìnxíng | Melangsungkan
+661. 禁止 | jìnzhǐ | Melarang
+662. 精彩 | jīngcǎi | Memukau / Luar biasa
+663. 精神 | jīngshén | Semangat / Mental
+664. 经济 | jīngjì | Ekonomi
+665. 经验 | jīngyàn | Pengalaman
+666. 京剧 | jīngjù | Opera Beijing
+667. 警察 | jǐngchá | Polisi
+668. 竟然 | jìngrán | Tak disangka / Ternyata
+669. 竞争 | jìngzhēng | Bersaing
+670. 镜子 | jìngzi | Cermin
+671. 究竟 | jiūjìng | Sebenarnya
+672. 举 | jǔ | Mengangkat
+673. 举办 | jǔbàn | Mengadakan
+674. 举行 | jǔxíng | Melaksanakan
+675. 拒绝 | jùjué | Menolak
+676. 距离 | jùlí | Jarak
+677. 开玩笑 | kāi wánxiào | Bercanda
+678. 看法 | kànfǎ | Pandangan / Pendapat
+679. 考虑 | kǎolǜ | Mempertimbangkan
+680. 棵 | kē | Satuan pohon
+681. 科学 | kēxué | Ilmu pengetahuan / Sains
+682. 咳嗽 | késou | Batuk
+683. 可怜 | kělián | Kasihan / Malang
+684. 可是 | kěshì | Tetapi
+685. 可惜 | kěxī | Sayang sekali
+686. 客厅 | kètīng | Ruang tamu
+687. 肯定 | kěndìng | Pasti / Tentu
+688. 空 | kōng | Kosong
+689. 矿泉水 | kuàngquánshuǐ | Air mineral
+690. 困 | kùn | Mengantuk / Terjebak
+691. 困难 | kùnnan | Kesulitan
+692. 垃圾桶 | lājītǒng | Tempat sampah
+693. 拉 | lā | Menarik / Hela
+694. 辣 | là | Pedas
+695. 来不及 | láibují | Tidak sempat
+696. 来得及 | láidejí | Masih sempat
+697. 来自 | láizì | Berasal dari
+698. 懒 | lǎn | Malas
+699. 浪费 | làngfèi | Membuang-buang / Boros
+700. 浪漫 | làngmàn | Romantis
+701. 老虎 | lǎohǔ | Harimau
+702. 冷静 | lěngjìng | Tenang / Kepala dingin
+703. 礼貌 | lǐmào | Sopan santun
+704. 理发 | lǐfà | Potong rambut
+705. 理解 | lǐjiě | Memahami
+706. 理想 | lǐxiǎng | Cita-cita / Ideal
+707. 力气 | lìqi | Tenaga
+708. 厉害 | lìhai | Hebat / Parah
+709. 俩 | liǎ | Dua orang
+710. 连 | lián | Bahkan / Menyambung
+711. 联系 | liánxì | Menghubungi / Kontak
+712. 凉快 | liángkuai | Sejuk
+713. 零 | líng | Nol
+714. 另外 | lìngwài | Selain itu / Lainnya
+715. 留 | liú | Tinggal / Meninggalkan
+716. 流利 | liúlì | Lancar (fasih)
+717. 流泪 | liú lèi | Meneteskan air mata
+718. 流行 | liúxíng | Populer / Tren
+719. 乱 | luàn | Berantakan / Acak
+720. 律师 | lǜshī | Pengacara
+721. 麻烦 | máfan | Merepotkan
+722. 马虎 | mǎhu | Ceroboh
+723. 满 | mǎn | Penuh
+724. 毛 | máo | Bulu / 0.1 Yuan
+725. 毛巾 | máojīn | Handuk
+726. 美丽 | měilì | Indah / Cantik
+727. 梦 | mèng | Mimpi
+728. 迷路 | mílù | Tersesat
+729. 密码 | mìmǎ | Kata sandi / Password
+730. 免费 | miǎnfèi | Gratis
+731. 秒 | miǎo | Detik
+732. 民族 | mínzú | Suku bangsa
+733. 母亲 | mǔqīn | Ibu (resmi)
+734. 目的 | mùdì | Tujuan
+735. 耐心 | nàixīn | Sabar
+736. 难道 | nándào | Apakah masa... (retoris)
+737. 内容 | nèiróng | Isi / Konten
+738. 能力 | nénglì | Kemampuan
+739. 年龄 | niánlíng | Usia / Umur
+740. 农村 | nóngcūn | Pedesaan
+741. 弄 | nòng | Membuat / Mengerjakan
+742. 暖和 | nuǎnhuo | Hangat
+743. 偶尔 | ǒu'ěr | Kadang-kadang
+744. 排列 | páiliè | Menyusun / Mengurutkan
+745. 判断 | pànduàn | Menilai / Memutuskan
+
+==================================================
+SECTION 4: HSK 4 SPECIFIC VOCABULARY (PART B: 751-1000)
+==================================================
+746. 陪 | péi | Memperingati / Menemani
+747. 批评 | pīpíng | Mengkritik
+748. 皮肤 | pífū | Kulit
+749. 脾气 | píqi | Sifat / Emosi
+750. 篇 | piān | Satuan artikel/tulisan
+751. 乒乓球 | pīngpāngqiú | Tenis meja
+752. 平时 | píngshí | Biasanya / Hari biasa
+753. 瓶子 | píngzi | Botol
+754. 破 | pò | Rusak / Pecah
+755. 葡萄 | pútao | Anggur
+756. 普遍 | pǔbiàn | Umum / Merata
+757. 其次 | qícì | Selanjutnya / Kedua
+758. 起飞 | qǐfēi | Lepas landas (pesawat)
+759. 起来 | qǐlái | Bangkit / Mulai
+760. 气候 | qìhòu | Iklim
+761. 千 | qiān | Ribu
+762. 千万 | qiānwàn | Pastikan / Harus (sangat mewanti)
+763. 签证 | qiānzhèng | Visa
+764. 墙 | qiáng | Dinding
+765. 敲 | qiāo | Memukul / Ketuk pintu
+766. 桥 | qiáo | Jembatan
+767. 巧克力 | qiǎokèlì | Cokelat
+768. 亲戚 | qīnqi | Kerabat / Saudara
+769. 轻 | qīng | Ringan
+770. 轻松 | qīngsōng | Santai / Ringan
+771. 情况 | qíngkuàng | Situasi / Keadaan
+772. 请客 | qǐngkè | Traktir
+773. 穷 | qióng | Miskin
+774. 区别 | qūbié | Perbedaan
+775. 取 | qǔ | Mengambil (uang/barang)
+776. 全部 | quánbù | Seluruhnya
+777. 缺点 | quēdiǎn | Kekurangan
+778. 缺少 | quēshǎo | Kekurangan (jumlah)
+779. 却 | què | Namun / Malah
+780. 确认 | quèrèn | Konfirmasi
+781. 群 | qún | Kawanan / Kelompok
+782. 热闹 | rènao | Ramai / Meriah
+783. 人民币 | rénmínbì | Renminbi (RMB)
+784. 任何 | rènhé | Apapun / Bagaimanapun
+785. 任务 | rènwu | Tugas
+786. 扔 | rēng | Membuang / Melempar
+787. 仍然 | réngrán | Masih / Tetap
+788. 日记 | rìjì | Buku harian
+789. 入口 | rùkǒu | Pintu masuk
+790. 散步 | sànbù | Jalan-jalan santai
+791. 森林 | sēnlín | Hutan
+792. 沙发 | shāfā | Sofa
+793. 伤心 | shāngxīn | Sakit hati / Sedih
+794. 商量 | shāngliang | Berdiskusi
+795. 稍微 | shāowēi | Sedikit / Agak
+796. 社会 | shèhuì | Masyarakat
+797. 深 | shēn | Dalam / Gelap (warna)
+798. 申请 | shēnqǐng | Mengajukan / Memohon
+799. 甚至 | shènzhì | Bahkan
+800. 生活 | shēnghuó | Kehidupan / Hidup
+801. 生命 | shēngmìng | Nyawa / Jiwa
+802. 省 | shěng | Provinsi / Menghemat
+803. 剩 | shèng | Tersisa
+804. 失败 | shībài | Gagal
+805. 失望 | shīwàng | Kecewa
+806. 师傅 | shīfu | Master / Panggilan teknisi/sopir
+807. 湿润 | shīrùn | Lembap
+808. 狮子 | shīzi | Singa
+809. 十分 | shífēn | Sangat (100%)
+810. 实际 | shíjì | Kenyataan / Praktis
+811. 食品 | shípǐn | Makanan olahan
+812. 实验 | shíyàn | Eksperimen / Uji coba
+813. 使用 | shǐyòng | Menggunakan
+814. 世纪 | shìjì | Abad
+815. 是否 | shìfǒu | Apakah (ya atau tidak)
+816. 适合 | shìhé | Cocok / Sesuai
+817. 适应 | shìyìng | Beradaptasi
+818. 收 | shōu | Menerima / Mengumpulkan
+819. 收入 | shōurù | Pendapatan
+820. 收拾 | shōushi | Merapikan
+821. 首都 | shǒudū | Ibu kota
+822. 首先 | shǒuxiān | Pertama-tama
+823. 受不了 | shòu bu liǎo | Tidak tahan
+824. 受到 | shòudào | Menerima / Mendapatkan
+825. 售货员 | shòuhuòyuán | Pelayan toko
+826. 输 | shū | Kalah
+827. 熟悉 | shúxī | Paham betul / Akrab
+828. 数量 | shùliàng | Kuantitas / Jumlah
+829. 数字 | shùzì | Angka
+830. 帅 | shuài | Tampan
+831. 顺便 | shùnbiàn | Sekalian
+832. 顺利 | shùnlì | Lancar
+833. 顺序 | shùnxù | Urutan
+834. 说明 | shuōmíng | Menjelaskan
+835. 硕士 | shuòshì | Magister (S2)
+836. 死 | sǐ | Mati
+837. 速度 | sùdù | Kecepatan
+838. 塑料袋 | sùliàodài | Kantong plastik
+839. 酸 | suān | Asam / Pegal
+840. 随便 | suíbiàn | Sembarangan / Bebas
+841. 随着 | suízhe | Seiring dengan
+842. 孙子 | sūnzi | Cucu laki-laki
+843. 所有 | suǒyǒu | Semua / Seluruh
+844. 台 | tái | Satuan mesin/panggung
+845. 抬 | tái | Mengangkat (bersama)
+846. 态度 | tàidu | Sikap
+847. 谈 | tán | Berbincang
+848. 汤 | tāng | Sup
+849. 糖 | táng | Gula / Permen
+850. 躺 | tǎng | Berbaring
+851. 趟 | tàng | Kali (perjalanan)
+852. 讨论 | tǎolùn | Berdiskusi
+853. 讨厌 | tǎoyàn | Benci / Menyebalkan
+854. 特点 | tèdiǎn | Ciri khas
+855. 提供 | tígōng | Menyediakan / Memfasilitasi
+856. 提前 | tíqián | Lebih awal / Maju jadwal
+857. 提醒 | tíxǐng | Mengingatkan
+858. 填空 | tiánkòng | Mengisi bagian kosong
+859. 条件 | tiáojiàn | Syarat / Kondisi
+860. 停止 | tíngzhǐ | Berhenti
+861. 挺 | tǐng | Sangat / Cukup
+862. 通过 | tōngguò | Lulus / Melalui
+863. 通知 | tōngzhī | Pemberitahuan / Pengumuman
+864. 同情 | tóngqíng | Simpati / Kasihan
+865. 推 | tuī | Mendorong
+866. 推迟 | tuīchí | Menunda
+867. 脱 | tuō | Melepas (baju/sepatu)
+868. 词语 | cíyǔ | Kosakata
+869. 袜子 | wàzi | Kaos kaki
+870. 完全 | wánquán | Sepenuhnya
+871. 往 | wǎng | Ke arah
+872. 往往 | wǎngwǎng | Sering kali
+873. 网球 | wǎngqiú | Tenis
+874. 网站 | wǎngzhàn | Situs web
+875. 危险 | wēixiǎn | Bahaya
+876. 卫生间 | wèishēngjiān | Kamar mandi / Toilet
+877. 味道 | wèidào | Rasa / Aroma
+878. 温度 | wēndù | Suhu
+879. 文章 | wénzhāng | Artikel
+880. 污染 | wūrǎn | Polusi
+881. 无 | wú | Tidak ada / Tanpa
+882. 无聊 | wúliáo | Bosan / Membosankan
+883. 无论 | wúlùn | Tidak peduli / Bagaimanapun
+884. 误会 | wùhuì | Kesalahpahaman
+885. 吸引 | xīyǐn | Menarik perhatian
+886. 西红柿 | xīhóngshì | Tomat
+887. 咸 | xián | Asin
+888. 现金 | xiànjīn | Uang tunai
+889. 羡慕 | xiànmù | Iri hati (positif) / Kagum
+890. 香 | xiāng | Harum / Enak
+891. 详细 | xiángxì | Detail / Rinci
+892. 响 | xiǎng | Berbunyi
+893. 橡皮 | xiàngpí | Penghapus
+894. 消息 | xiāoxi | Berita / Pesan
+895. 小吃 | xiǎochī | Jajanan / Camilan
+896. 小说 | xiǎoshuō | Novel
+897. 效果 | xiàoguǒ | Efek / Hasil
+898. 笑话 | xiàohua | Lelucon
+899. 心情 | xīnqíng | Suasana hati / Mood
+900. 辛苦 | xīnkǔ | Kerja keras / Lelah
+901. 信封 | xìnfēng | Amplop
+902. 信息 | xìnxī | Informasi
+903. 信心 | xìnxīn | Kepercayaan diri
+904. 兴奋 | xīngfèn | Sangat antusias / Gembira
+905. 行 | xíng | Boleh / Bisa
+906. 醒 | xǐng | Bangun tidur / Sadar
+907. 幸福 | xìngfú | Bahagia
+908. 性格 | xìnggé | Kepribadian
+909. 修 | xiū | Memperbaiki
+910. 许多 | xǔduō | Banyak
+911. 血 | xuè | Darah
+912. 压力 | yālì | Tekanan / Stres
+913. 牙膏 | yágāo | Pasta gigi
+914. 亚洲 | Yàzhōu | Asia
+915. 呀 | ya | Kata seru
+916. 盐 | yán | Garam
+917. 严格 | yángé | Ketat / Disiplin
+918. 严重 | yánzhòng | Serius / Parah
+919. 研究生 | yánjiūshēng | Mahasiswa S2/S3
+920. 演出 | yǎnchū | Pertunjukan
+921. 演员 | yǎnyuán | Aktor / Aktris
+922. 阳光 | yángguāng | Sinar matahari
+923. 养 | yǎng | Memelihara / Merawat
+924. 样子 | yàngzi | Rupa / Bentuk
+925. 邀请 | yāoqǐng | Mengundang
+926. 钥匙 | yàoshi | Kunci
+927. 页 | yè | Halaman
+928. 叶子 | yèzi | Daun
+929. 一切 | yíqiè | Semuanya
+930. 移动 | yídòng | Bergerak / Seluler
+931. 意见 | yìjiàn | Pendapat
+932. 艺术 | yìshù | Seni
+933. 由 | yóu | Oleh / Dari
+934. 由于 | yóuyú | Karena
+935. 邮局 | yóujú | Kantor pos
+936. 友好 | yǒuhǎo | Ramah / Bersahabat
+937. 友谊 | yǒuyì | Persahabatan
+938. 有趣 | yǒu qù | Menarik
+939. 于是 | yúshì | Maka dari itu
+940. 愉快 | yúkuài | Gembira
+941. 与 | yǔ | Dan / Dengan
+942. 羽毛球 | yǔmáoqiú | Bulu tangkis
+943. 语法 | yǔfǎ | Tata bahasa
+944. 语言 | yǔyán | Bahasa
+945. 预习 | yùxí | Pelajari awal
+946. 圆 | yuán | Bulat
+947. 原谅 | yuánliàng | Memaafkan
+948. 原因 | yuányīn | Alasan
+949. 约会 | yuēhuì | Janji kencan
+950. 允许 | yǔnxǔ | Mengizinkan
+951. 杂志 | zázhì | Majalah
+952. 咱们 | zánmen | Kita (pembicara + pendengar)
+953. 暂时 | zànshí | Sementara
+954. 脏 | zāng | Kotor
+955. 责任 | zérèn | Tanggung jawab
+956. 增加 | zēngjiā | Menambah
+957. 占线 | zhànxiàn | Jalur sibuk (telepon)
+958. 招聘 | zhāopìn | Rekrutmen kerja
+959. 照 | zhào | Menyinari / Memfoto
+960. 者 | zhě | Orang yang...
+961. 折 | zhé | Diskon / Mematahkan
+962. 着急 | zháojí | Cemas / Terburu-buru
+963. 真正 | zhēnzhèng | Sungguh-sungguh / Sejati
+964. 整理 | zhěnglǐ | Merapikan
+965. 正常 | zhèngcháng | Normal / Biasa
+966. 正好 | zhènghǎo | Kebetulan / Pas
+967. 正确 | zhèngquè | Benar / Tepat
+968. 正式 | zhèngshì | Resmi
+969. 证明 | zhèngmíng | Membuktikan / Surat bukti
+970. 之 | zhī | Partikel kepemilikan (klasik)
+971. 支持 | zhīchí | Mendukung
+972. 知识 | zhīshi | Pengetahuan
+973. 直接 | zhíjiē | Langsung
+974. 值得 | zhídé | Layak / Setimpal
+975. 职业 | zhíyè | Pekerjaan / Profesi
+976. 植物 | zhíwù | Tumbuhan
+977. 只好 | zhǐhǎo | Terpaksa / Mau tak mau
+978. 只要 | zhǐyào | Asalkan
+979. 指 | zhǐ | Menunjuk / Jari
+980. 纸 | zhǐ | Kertas
+981. 中介 | zhōngjiè | Agen / Perantara
+982. 重点 | zhòngdiǎn | Poin penting
+983. 重视 | zhòngshì | Mementingkan
+984. 主人 | zhǔrén | Pemilik / Tuan rumah
+985. 主意 | zhǔyi | Ide / Gagasan
+986. 祝贺 | zhùhè | Selamat
+987. 著名 | zhùmíng | Terkenal
+988. 专门 | zhuānmén | Khusus
+989. 专业 | zhuānyè | Jurusan / Profesional
+990. 赚 | zhuàn | Menghasilkan uang
+991. 准确 | zhǔnquè | Akurat
+992. 准时 | zhǔnshí | Tepat waktu
+993. 仔细 | zǐxì | Teliti
+994. 自然 | zìrán | Alam / Alami
+995. 自信 | zìxìn | Percaya diri
+996. 总结 | zǒngjié | Menyimpulkan
+997. 租 | zū | Menyewa
+998. 最好 | zuìhǎo | Sebaiknya
+999. 尊重 | zūnzhòng | Menghargai
+1000. 左右 | zuǒyòu | Kurang lebih / Sekitar
+
+==================================================
+SECTION 5: NEW ERA DIGITAL & PRACTICAL EXTENSIONS (1001-2000)
+==================================================
+1001. 移动支付 | yídòng zhīfù | Pembayaran digital
+1002. 网购 | wǎnggòu | Belanja online
+1003. 二维码 | èrwéimǎ | Kode QR
+1004. 扫码 | sǎo mǎ | Memindai kode QR
+1005. 软件 | ruǎnjiàn | Perangkat lunak / Aplikasi
+1006. 点赞 | diǎn zàn | Memberikan like
+1007. 转发 | zhuǎnfā | Bagikan / Forward
+1008. 粉丝 | fěnsī | Pengikut / Fan
+1009. 关注 | guānzhù | Mengikuti (Follow)
+1010. 直播 | zhíbō | Siaran langsung
+1011. 外卖 | wàimài | Layanan pesan antar
+1012. 快递 | kuàidì | Kurir / Pengiriman cepat
+1013. 高铁 | gāotiě | Kereta cepat
+1014. 共享单车 | gòngxiǎng dānchē | Sepeda umum berbagi
+1015. 人工智能 | réngōng zhìnéng | Kecerdasan buatan (AI)
+1016. 充值 | chōngzhí | Isi ulang (top-up)
+1017. 验证码 | yànzhèngmǎ | Kode verifikasi (OTP)
+1018. 账号 | zhànghào | Akun
+1019. 登录 | dēnglù | Masuk (log in)
+1020. 注册 | zhùcè | Mendaftar (sign up)
+1021. 链接 | liànjiē | Tautan (link)
+1022. 下载 | xiàzǎi | Mengunduh (download)
+1023. 上传 | shàngchuán | Mengunggah (upload)
+1024. 设置 | shèzhì | Pengaturan (settings)
+1025. 搜索 | sōusuǒ | Mencari (search)
+1026. 屏幕 | píngmù | Layar
+1027. 电池 | diànchí | Baterai
+1028. 信号 | xìnhào | Sinyal
+1029. 流量 | liúliàng | Kuota data internet
+1030. 充电宝 | chōngdiànbǎo | Powerbank
+1031. 蓝牙 | láyá | Bluetooth
+1032. 无线网 | wúxiànwǎng | Wi-Fi
+1033. 朋友圈 | péngyouquān | Feed / Moments media sosial
+1034. 点外卖 | diǎn wàimài | Memesan pesan-antar
+1035. 退款 | tuìkuǎn | Pengembalian dana (refund)
+1036. 评价 | píngjià | Penilaian / Ulasan
+1037. 好评 | hǎopíng | Ulasan positif
+1038. 差评 | chàpíng | Ulasan buruk
+1039. 客服 | kèfú | Layanan pelanggan (CS)
+1040. 包邮 | bāoyóu | Gratis ongkir
+1041. 优惠券 | yōuhuìquàn | Kupon diskon
+1042. 购物车 | gòuwùchē | Keranjang belanja
+1043. 确认收货 | quèrèn shōuhuò | Konfirmasi penerimaan barang
+1044. 商家 | shāngjiā | Penjual / Merchant
+1045. 发货 | fāhuò | Mengirimkan barang
+1046. 物流 | wùliú | Logistik
+1047. 签收 | qiānshōu | Tanda tangan penerimaan
+1048. 拒绝 | jùjué | Menolak
+1049. 取消 | qǔxiāo | Membatalkan
+1050. 提交 | tíjiāo | Mengirimkan / Submit
+1051. 审核 | shěnhé | Memeriksa / Verifikasi
+1052. 批准 | pīzhǔn | Mengesahkan / Mengizinkan
+1053. 提升 | tíshēng | Meningkatkan / Menaikkan
+1054. 降低 | jiàngdī | Menurunkan
+1055. 保持 | bǎochí | Menjaga / Mempertahankan
+1056. 克服 | kèfú | Mengatasi
+1057. 避免 | bìmiǎn | Menghindari
+1058. 阻止 | zǔzhǐ | Mencegah
+1059. 保护 | bǎohù | Melindungi
+1060. 修复 | xiūfù | Memperbaiki
+1061. 收集 | shōují | Mengumpulkan
+1062. 节省 | jiéshěng | Menghemat
+1063. 投资 | tóuzī | Berinvestasi
+1064. 消费 | xiāofèi | Berbelanja / Pengeluaran
+1065. 标志 | biāozhì | Simbol / Tanda
+1066. 数据 | shùjù | Data
+1067. 共享 | gòngxiǎng | Berbagi
+1068. 扫码支付 | sǎomǎ zhīfù | Bayar via scan QR
+1069. 指纹 | zhǐwén | Sidik jari
+1070. 环保 | huánbǎo | Ramah lingkungan
+1071. 低碳 | dītàn | Rendah karbon
+1072. 绿色出行 | lǜsè chūxíng | Bepergian ramah lingkungan
+1073. 民宿 | mínsù | Homestay
+1074. 打卡 | dǎkǎ | Presensi / Berfoto di titik hits
+1075. 网约车 | wǎngyuēchē | Taksi online
+1076. 大数据 | dàshùjù | Big Data
+1077. 云计算 | yúnjìsuàn | Cloud computing
+1078. 体验 | tǐyàn | Pengalaman langsung
+1079. 立场 | lìchǎng | Posisi / Pendirian
+1080. 角度 | jiǎodù | Sudut pandang
+1081. 模式 | móshì | Pola / Model
+1082. 结构 | jiégòu | Struktur
+1083. 主题 | zhǔtí | Tema
+1084. 题目 | tímù | Judul / Soal
+1085. 核心 | héxīn | Inti
+1086. 前提 | qiántí | Prasyarat
+1087. 优势 | yōushì | Keunggulan
+1088. 劣势 | lièshì | Kelemahan
+1089. 风险 | fēngxiǎn | Risiko
+1090. 挑战 | tiǎozhàn | Tantangan
+1091. 机遇 | jīyù | Peluang
+1092. 潜力 | qiǎnlì | Potensi
+1093. 趋势 | qūshì | Tren
+1094. 方案 | fāng'àn | Proposal rencana
+1095. 策略 | cèlüè | Strategi
+1096. 措施 | cuòshī | Langkah-langkah
+1097. 步骤 | bùzhòu | Tahapan
+1098. 流程 | liúchéng | Alur proses
+1099. 环节 | huánjié | Bagian proses
+1100. 机制 | jīzhì | Mekanisme
+1101. 效率 | xiàolǜ | Efisiensi
+1102. 质量 | zhìliàng | Kualitas
+1103. 数量 | shùliàng | Kuantitas
+1104. 规模 | guīmó | Skala
+1105. 范围 | fànwéi | Cakupan / Jangkauan
+1106. 程度 | chéngdù | Tingkatan / Sejauh mana
+1107. 水平 | shuǐpíng | Level / Standar
+1108. 状态 | zhuàngtài | Kondisi / Status
+1109. 形式 | xíngshì | Bentuk / Format
+1110. 内容 | nèiróng | Isi / Konten
+1111. 现象 | xiànxiàng | Fenomena
+1112. 规律 | guīlǜ | Hukum alam / Pola
+1113. 原则 | yuánzé | Prinsip
+1114. 逻辑 | luóji | Logika
+1115. 观点 | guāndiǎn | Pandangan / Pendapat
+1116. 态度 | tàidu | Sikap
+1117. 情绪 | qíngxù | Emosi / Mood
+1118. 心理 | xīnlǐ | Psikologis / Kejiwaan
+1119. 思想 | sīxiǎng | Pemikiran / Ideologi
+1120. 意识 | yìshí | Kesadaran
+1121. 观念 | guānniàn | Konsep / Gagasan
+1122. 价值 | jiàzhí | Nilai
+1123. 意义 | yìyì | Makna / Arti
+1124. 目标 | mùbiāo | Target / Tujuan
+1125. 任务 | rènwu | Tugas
+1126. 责任 | zérèn | Tanggung jawab
+1127. 义务 | yìwù | Kewajiban
+1128. 权利 | quánlì | Hak
+1129. 利益 | lìyì | Kepentingan / Keuntungan
+1130. 成本 | chéngběn | Biaya produksi
+1131. 利润 | lìrùn | Keuntungan bersih
+1132. 收入 | shōurù | Pendapatan
+1133. 支出 | zhīchū | Pengeluaran
+1134. 预算 | yùsuàn | Anggaran
+1135. 资金 | zījīn | Dana / Modal
+1136. 资源 | zīyuán | Sumber daya
+1137. 能源 | néngyuán | Energi
+1138. 材料 | cáiliào | Bahan
+1139. 设备 | shèbèi | Peralatan
+1140. 工具 | gōngjù | Alat
+1141. 系统 | xìtǒng | Sistem
+1142. 网络 | wǎnglù | Jaringan
+1143. 平台 | píngtái | Platform
+1144. 渠道 | qúdào | Saluran / Kanal
+1145. 媒体 | méitǐ | Media
+1146. 信息 | xìnxī | Informasi
+1147. 知识 | zhīshi | Pengetahuan
+1148. 技能 | jìnéng | Keterampilan
+1149. 经验 | jīngyàn | Pengalaman
+1150. 能力 | nénglì | Kemampuan
+1151. 素质 | sùzhì | Kualitas diri / Karakter
+1152. 潜力 | qiǎnlì | Potensi
+1153. 智力 | zhìlì | Kecerdasan
+1154. 体力 | tǐlì | Tenaga fisik
+1155. 精力 | jīnglì | Energi / Semangat
+1156. 动力 | dònglì | Motivasi / Daya dorong
+1157. 阻力 | zǔlì | Hambatan
+1158. 压力 | yālì | Stres / Tekanan
+1159. 负担 | fùdān | Beban
+1160. 影响 | yǐngxiǎng | Pengaruh
+1161. 作用 | zuòyòng | Peran
+1162. 效果 | xiàoguǒ | Hasil / Efek
+1163. 后果 | hòuguǒ | Konsekuensi (buruk)
+1164. 结果 | jiéguǒ | Hasil akhir
+1165. 结局 | jiéjú | Akhir cerita / Ending
+1166. 过程 | guòchéng | Proses
+1167. 阶段 | jiēduàn | Tahapan / Fase
+1168. 时期 | shíqī | Periode waktu
+1169. 时代 | shídài | Era / Zaman
+1170. 世纪 | shìjì | Abad
+1171. 年代 | niándài | Dekade
+1172. 季节 | jìjié | Musim
+1173. 气候 | qìhòu | Iklim
+1174. 天气 | tiānqì | Cuaca
+1175. 环境 | huánjìng | Lingkungan
+1176. 自然 | zìrán | Alam
+1177. 社会 | shèhuì | Masyarakat
+1178. 文化 | wénhuà | Kebudayaan
+1179. 历史 | lìshǐ | Sejarah
+1180. 传统 | chuántǒng | Tradisi
+1181. 风俗 | fēngsú | Adat istiadat
+1182. 习惯 | xíguàn | Kebiasaan
+1183. 制度 | zhìdù | Sistem / Aturan resmi
+1184. 政策 | zhèngcè | Kebijakan
+1185. 法律 | fǎlǜ | Hukum
+1186. 规则 | guīzé | Peraturan
+1187. 纪律 | jìlǜ | Disiplin
+1188. 秩序 | zhìxù | Ketertiban
+1189. 安全 | ānquán | Keamanan
+1190. 危险 | wēixiǎn | Bahaya
+1191. 事故 | shìgù | Kecelakaan
+1192. 灾害 | zāihài | Bencana
+1193. 危机 | wēijī | Krisis
+1194. 冲突 | chōngtū | Konflik
+1195. 矛盾 | máodùn | Kontradiksi / Konflik
+1196. 问题 | wèntí | Masalah / Pertanyaan
+1197. 困难 | kùnnan | Kesulitan
+1198. 障碍 | zhàng'ài | Halangan
+1199. 缺点 | quēdiǎn | Kelemahan
+1200. 优点 | yōudiǎn | Kelebihan
+1201. 特征 | tèzhēng | Karakteristik
+1202. 标志 | biāozhì | Tanda khas
+1203. 象征 | xiàngzhēng | Simbol
+1204. 形象 | xíngxiàng | Citra / Gambar
+1205. 印象 | yìnxiàng | Kesan
+1206. 感觉 | gǎnjué | Perasaan
+1207. 情绪 | qíngxù | Emosi
+1208. 态度 | tàidu | Sikap
+1209. 反应 | fǎnyìng | Reaksi
+1210. 反映 | fǎnyìng | Mencerminkan
+1211. 表达 | biǎodá | Mengekspresikan
+1212. 说明 | shuōmíng | Menjelaskan
+1213. 证明 | zhèngmíng | Membuktikan
+1214. 强调 | qiángdiào | Menekankan
+1215. 突出 | tūchū | Menonjolkan
+1216. 集中 | jízhōng | Memfokuskan
+1217. 分散 | fēnsàn | Memecah / Menyebar
+1218. 结合 | jiéhé | Menggabungkan
+1219. 分离 | fēnlí | Memisahkan
+1220. 包含 | bāohán | Mengandung / Memuat
+1221. 包括 | bāokuò | Termasuk
+1222. 排除 | páichú | Menyingkirkan
+1223. 消除 | xiāochú | Menghilangkan
+1224. 解决 | jiějué | Menyelesaikan
+1225. 处理 | chǔlǐ | Menangani
+1226. 控制 | kòngzhì | Mengendalikan
+1227. 调整 | tiáozhěng | Menyesuaikan
+1228. 改变 | gǎibiàn | Mengubah
+1229. 转换 | zhuǎnhuàn | Mengalihkan
+1230. 发展 | fāzhǎn | Berkembang
+1231. 进步 | jìnbù | Kemajuan
+1232. 提高 | tígāo | Meningkatkan
+1233. 降低 | jiàngdī | Menurunkan
+1234. 增加 | zēngjiā | Menambah
+1235. 减少 | jiǎnshǎo | Mengurangi
+1236. 扩大 | kuòdà | Memperluas
+1237. 缩小 | suōxiǎo | Memperkecil
+1238. 延长 | yáncháng | Memperpanjang
+1239. 缩短 | suōduǎn | Memperpendek
+1240. 加快 | jiākuài | Mempercepat
+1241. 放慢 | fàngmàn | Memperlambat
+1242. 保持 | bǎochí | Mempertahankan
+1243. 稳定 | wěndìng | Stabil
+1244. 波动 | bōdòng | Fluktuasi
+1245. 恢复 | huīfù | Pulih / Memulihkan
+1246. 重新 | chóngxīn | Ulang kembali
+1247. 继续 | jìxù | Melanjutkan
+1248. 中断 | zhōngduàn | Terputus
+1249. 停止 | tíngzhǐ | Berhenti
+1250. 放弃 | fàngqì | Menyerah
+1251. 坚持 | jiānchí | Bertahan / Gigih
+1252. 追求 | zhuīqiú | Mengejar
+1253. 争取 | zhēngqǔ | Berjuang mendapatkan
+1254. 获得 | huòdé | Mendapatkan
+1255. 失去 | shīqù | Kehilangan
+1256. 珍惜 | zhēnxī | Menghargai / Menjaga baik
+1257. 爱护 | àihù | Merawat dengan kasih
+1258. 保护 | bǎohù | Melindungi
+1259. 破坏 | pòhuài | Merusak
+1260. 建设 | jiànshè | Membangun
+1261. 创造 | chuàngzào | Menciptakan
+1262. 发明 | fāmíng | Menemukan (inovasi)
+1263. 发现 | fāxiàn | Menemukan (hal ada)
+1264. 探索 | tànsuǒ | Mengeksplorasi
+1265. 研究 | yánjiū | Meneliti
+1266. 分析 | fēnxī | Menganalisis
+1267. 综合 | zōnghé | Mengomposisikan / Sintesis
+1268. 比较 | bǐjiào | Membandingkan
+1269. 对比 | duìbǐ | Kontras / Membandingkan
+1270. 评估 | pínggū | Mengevaluasi
+1271. 估计 | gūjì | Mengira
+1272. 预测 | yùcè | Memprediksi
+1273. 判断 | pànduàn | Memutuskan / Menilai
+1274. 选择 | xuǎnzé | Memilih
+1275. 决定 | juédìng | Memutuskan
+1276. 确认 | quèrèn | Mengonfirmasi
+1277. 否定 | fǒudìng | Menyangkal
+1278. 肯定 | kěndìng | Mengakui / Pasti
+1279. 赞成 | zànchéng | Menyetujui
+1280. 反对 | fǎnduì | Menolak
+1281. 支持 | zhīchí | Mendukung
+1282. 鼓励 | gǔlì | Memotivasi
+1283. 批评 | pīpíng | Mengkritik
+1284. 表扬 | biǎoyáng | Memuji
+1285. 警告 | jǐnggào | Memperingatkan
+1286. 提醒 | tíxǐng | Mengingatkan
+1287. 建议 | jiànyì | Menyarankan
+1288. 要求 | yāoqiú | Meminta / Menuntut
+1289. 命令 | mìnglìng | Memerintahkan
+1290. 请求 | qǐngqiú | Memohon
+1291. 邀请 | yāoqǐng | Mengundang
+1292. 拒绝 | jùjué | Menolak
+1293. 接受 | jiēshòu | Menerima
+1294. 承认 | chéngrèn | Mengakui
+1295. 否认 | fǒurèn | Mengelak
+1296. 怀疑 | huáiyí | Meragukan
+1297. 相信 | xiāngxìn | Percaya
+1298. 信任 | xìnrèn | Mempercayai
+1299. 尊重 | zūnzhòng | Menghargai
+1300. 重视 | zhòngshì | Mementingkan
+1301. 忽视 | hūshì | Mengabaikan
+1302. 放弃 | fàngqì | Melepaskan
+1303. 逃避 | táobì | Menghindar
+1304. 面对 | miànduì | Menghadapi
+1305. 适应 | shìyìng | Beradaptasi
+1306. 习惯 | xíguàn | Terbiasa
+1307. 熟悉 | shúxī | Sangat paham
+1308. 了解 | liǎojiě | Mengerti
+1309. 掌握 | zhǎngwò | Menguasai
+1310. 运用 | yùnyòng | Menerapkan
+1311. 实行 | shíxíng | Melaksanakan
+1312. 落实 | luòshí | Merealisasikan
+1313. 完成 | wánchéng | Menyelesaikan
+1314. 实现 | shíxiàn | Mewujudkan
+1315. 达到 | dádào | Mencapai
+1316. 满足 | mǎnzú | Memenuhi / Puas
+1317. 适合 | shìhé | Sesuai
+1318. 符合 | fúhé | Memenuhi syarat
+1319. 协调 | xiétiáo | Menyelaraskan
+1320. 合作 | hézuò | Bekerja sama
+1321. 竞争 | jìngzhēng | Bersaingan
+1322. 交流 | jiāoliú | Bertukar pikiran
+1323. 沟通 | gōutōng | Berkomunikasi
+1324. 联系 | liánxì | Menghubungi
+1325. 表达 | biǎodá | Menyampaikan
+1326. 解释 | jiěshì | Menjelaskan
+1327. 讨论 | tǎolùn | Berdiskusi
+1328. 争论 | zhēnglùn | Berdebat
+1329. 协商 | xiéshāng | Bermusyawarah
+1330. 谈判 | tánpàn | Bernegosiasi
+1331. 妥协 | tuǒxié | Berkompromi
+1332. 让步 | ràngbù | Mengalah
+1333. 坚持 | jiānchí | Kekeuh / Pertahankan
+1334. 强调 | qiángdiào | Meniupkan penekanan
+1335. 重申 | chóngshēn | Menegaskan kembali
+1336. 补充 | bǔchōng | Menambahkan
+1337. 修正 | xiūzhèng | Merevisi
+1338. 完善 | wánshàn | Menyempurnakan
+1339. 丰富 | fēngfù | Memperkaya
+1340. 简化 | jiǎnhuà | Menyederhanakan
+1341. 优化 | yōuhuà | Mengoptimalkan
+1342. 强化 | qiánghuà | Memperkuat
+1343. 弱化 | ruòhuà | Memperlemah
+1344. 深化 | shēnhuà | Memperdalam
+1345. 细化 | xìhuà | Merincikan
+1346. 规范 | guīfàn | Mengatur standar
+1347. 统一 | tǒngyī | Menyatukan
+1348. 分开 | fēnkāi | Memisahkan
+1349. 独立 | dúlì | Mandiri
+1350. 依赖 | yīlài | Bergantung
+1351. 依靠 | yīkào | Bersandar pada
+1352. 协助 | xiézhù | Membantu
+1353. 支援 | zhīyuán | Menyokong
+1354. 服务 | fúwù | Melayani
+1355. 贡献 | gòngxiàn | Berkontribusi
+1356. 牺牲 | xīshēng | Berkorban
+1357. 付出 | fùchū | Mengeluarkan upaya
+1358. 收获 | shōuhuò | Memanen / Hasil
+1359. 积累 | jīlěi | Menimbun pengalaman
+1360. 沉淀 | chéndiàn | Mengendap / Belajar dalam
+1361. 总结 | zǒngjié | Merangkum
+1362. 反思 | fǎnsī | Merekleksi diri
+1363. 检讨 | jiǎntǎo | Mengintrospeksi kesalahan
+1364. 改进 | gǎijìn | Memperbaiki kinerja
+1365. 创新 | chuàngxīn | Berinovasi
+1366. 突破 | tūpò | Menerobos / Breakthrough
+1367. 跨越 | kuàyuè | Melompati / Melampaui
+1368. 领先 | lǐngxiān | Memimpin di depan
+1369. 落后 | luòhòu | Tertinggal
+1370. 淘汰 | táotài | Tereliminasi
+1371. 胜出 | shèngchū | Menang keluar
+1372. 失败 | shībài | Gagal total
+1373. 成功 | chénggōng | Sukses
+1374. 顺利 | shùnlì | Lancar jaya
+1375. 挫折 | cuòzhé | Kegagalan sementara
+1376. 困境 | kùnjìng | Situasi terjepit
+1377. 转机 | zhuǎnjī | Titik balik baik
+1378. 奇迹 | qíjì | Keajaiban
+1379. 幸运 | xìngyùn | Beruntung
+1380. 不幸 | búxìng | Malang
+1381. 遗憾 | yíhàn | Penyesalan mendalam
+1382. 痛苦 | tòngkǔ | Penderitaan
+1383. 快乐 | kuàilè | Kegembiraan
+1384. 幸福 | xìngfú | Kebahagiaan
+1385. 悲伤 | bēishāng | Kesedihan
+1386. 愤怒 | fènnù | Kemarahan
+1387. 恐惧 | kǒngjù | Ketakutan hebat
+1388. 焦虑 | jiāolǜ | Kecemasan
+1389. 抑郁 | yìyù | Depresi
+1390. 绝望 | juéwàng | Putus asa
+1391. 希望 | xīwàng | Harapan
+1392. 信心 | xìnxīn | Keyakinan diri
+1393. 勇气 | yǒngqì | Keberanian
+1394. 毅力 | yìlì | Ketabahan
+1395. 恒心 | héngxīn | Ketekunan
+1396. 诚意 | chéngyì | Ketulusan
+1397. 热情 | rèqíng | Antusiasme
+1398. 冷漠 | lěngmò | Acuh tak acuh
+1399. 傲慢 | àomàn | Sombong
+1400. 谦虚 | qiānxū | Rendah hati
+1401. 谨慎 | jǐnshèn | Berhati-hati
+1402. 鲁莽 | lǔmǎng | Ceroboh / Gegabah
+1403. 勇敢 | yǒnggǎn | Berani
+1404. 懦弱 | nuòruò | Penakut
+1405. 坚强 | jiānqiáng | Kuat mental
+1406. 软弱 | ruǎnruò | Lemah mental
+1407. 诚实 | chéngshí | Jujur
+1408. 虚伪 | xūwěi | Munafik
+1409. 善良 | shànliáng | Baik hati
+1410. 邪恶 | xié'è | Jahat
+1411. 宽容 | kuānróng | Pemaaf / Toleran
+1412. 狭隘 | xiá'ài | Pikiran sempit
+1413. 乐观 | lèguān | Optimis
+1414. 悲观 | bēiguān | Pesimis
+1415. 积极 | jījí | Aktif positif
+1416. 消极 | xiāojí | Pasif negatif
+1417. 主动 | zhǔdòng | Inisiatif
+1418. 被动 | bèidòng | Pasif
+1419. 灵活 | línghuó | Fleksibel
+1420. 刻板 | kèbǎn | Kaku
+1421. 幽默 | yōumò | Humor
+1422. 严肃 | yánsù | Serius / Tegas
+1423. 温柔 | wēnróu | Lembut
+1424. 粗暴 | cūbào | Kasar
+1425. 勤奋 | qínfèn | Rajin
+1426. 懒惰 | lǎnduò | Malas
+1427. 节俭 | jiéjiǎn | Hemat
+1428. 奢侈 | shēchǐ | Mewah / Boros
+1429. 慷慨 | kāngkǎi | Dermawan
+1430. 小气 | xiǎoqì | Pelit
+1431. 稳重 | wěnzhòng | Tenang dan matang
+1432. 轻浮 | qīngfú | Ceroboh / Genit
+1433. 敏捷 | mǐnjié | Cepat tanggap
+1434. 迟钝 | chídùn | Lamban
+1435. 聪明 | cōngmíng | Cerdas
+1436. 愚蠢 | yúchǔn | Konyol / Bodoh
+1437. 理智 | lǐzhì | Rasional
+1438. 冲动 | chōngdòng | Impulsif
+1439. 客观 | kèguān | Obyektif
+1440. 主观 | zhǔguān | Subyektif
+1441. 真实 | zhēnshí | Nyata / Autentik
+1442. 虚假 | xūjiǎ | Palsu
+1443. 准确 | zhǔnquè | Presisi
+1444. 模糊 | móhu | Kabur / Samar
+1445. 清楚 | qīngchu | Jelas
+1446. 混乱 | hùnluàn | Kacau
+1447. 整洁 | zhěngjié | Rapi
+1448. 脏乱 | zāngluàn | Kotor berantakan
+1449. 简单 | jiǎndān | Sederhana
+1450. 复杂 | fùzá | Kompleks
+1451. 容易 | róngyì | Gampang
+1452. 困难 | kùnnan | Susah
+1453. 方便 | fāngbiàn | Praktis
+1454. 繁琐 | fánsuǒ | Ribet
+1455. 迅速 | xùnsù | Kilat / Cepat
+1456. 缓慢 | huǎnmàn | Perlahan
+1457. 频繁 | pínfán | Sering sekali
+1458. 罕见 | hǎnjiàn | Langka
+1459. 普遍 | pǔbiàn | Umum
+1460. 特殊 | tèshū | Spesial / Khusus
+1461. 正常 | zhèngcháng | Wajar
+1462. 异常 | yìcháng | Aneh / Tidak normal
+1463. 稳定 | wěndìng | Mantap
+1464. 危险 | wēixiǎn | Berbahaya
+1465. 安全 | ānquán | Aman
+1466. 强烈 | qiángliè | Kuat tajam
+1467. 微弱 | wēiruò | Lemah samar
+1468. 巨大 | jùdà | Raksasa / Sangat besar
+1469. 微小 | wēixiǎo | Kecil mungil
+1470. 充分 | chōngfèn | Memadai
+1471. 不足 | bùzú | Kurang memadai
+1472. 丰富 | fēngfù | Melimpah
+1473. 贫乏 | pínfá | Miskin / Kurang
+1474. 完整 | wánzhěng | Lengkap utuh
+1475. 残缺 | cánquē | Cacat / Tidak lengkap
+1476. 深刻 | shēn kè | Mendalam
+1477. 肤浅 | fūqiǎn | Dangkal
+1478. 紧迫 | jǐnpò | Desak / Urgen
+1479. 宽裕 | kuānyù | Lapang / Cukup uang
+1480. 紧张 | jǐnzhāng | Tegang
+1481. 松弛 | sōngchí | Kendur / Rileks
+1482. 忙碌 | mánglù | Sibuk
+1483. 悠闲 | yōuxián | Santai bebas
+1484. 繁荣 | fánróng | Makmur
+1485. 萧条 | xiāotiáo | Lesu / Depresi ekonomi
+1486. 强壮 | qiángzhuàng | Kekar
+1487. 虚弱 | xūruò | Lemah fisik
+1488. 敏锐 | mǐnruì | Tajam penglihatan/pikir
+1489. 麻木 | mámù | Kebas / Mati rasa
+1490. 顺利 | shùnlì | Mulus
+1491. 坎坷 | kǎnkě | Berliku-liku
+1492. 精彩 | jīngcǎi | Sangat menarik
+1493. 平淡 | píngdàn | Tawar / Biasa saja
+1494. 充实 | chōngshí | Padat bermakna
+1495. 空虚 | kōngxū | Hampa
+1496. 忙碌 | mánglù | Padat aktivitas
+1497. 清闲 | qīngxián | Senggang
+1498. 优雅 | yōuyǎ | Anggun
+1499. 粗俗 | cūsú | Kasar dan norak
+1500. 高尚 | gāoshàng | Mulia
+
+==================================================
+SECTION 6: COMPREHENSIVE ADVANCED CORE (1501-2000)
+==================================================
+1501. 避免 | bìmiǎn | Menghindari
+1502. 阐述 | chǎnshù | Memaparkan
+1503. 促进 | cùjìn | Mendorong kemajuan
+1504. 诞生 | dànshēng | Terlahir
+1505. 导致 | dǎozhì | Menyebabkan (buruk)
+1506. 颠覆 | diānfù | Jungkir balik / Disruptif
+1507. 调和 | tiáohé | Menyelaraskan
+1508. 顶替 | dǐngtì | Menggantikan posisi
+1509. 制定 | zhìdìng | Merumuskan aturan
+1510. 履行 | lǚxíng | Memenuhi janji/tugas
+1511. 遭遇 | zāoyù | Mengalami (musibah)
+1512. 赞扬 | zànyáng | Memuji tinggi
+1513. 揭示 | jiēshì | Membongkar / Mengungkap
+1514. 纠正 | jiūzhèng | Memperbaiki kesalahan
+1515. 具化 | jùhuà | Mengkonkretkan
+1516. 具备 | jùbèi | Memiliki keahlian
+1517. 继承 | jìchéng | Mewarisi
+1518. 开辟 | kāipì | Membuka jalan baru
+1519. 考察 | kǎochá | Menginspeksi
+1520. 领悟 | lǐngwù | Memahami mendalam
+1521. 弥补 | míbǔ | Menutupi kekurangan
+1522. 排除 | páichú | Menyaring keluar
+1523. 期待 | qīdài | Menanti-nanti
+1524. 启发 | qǐfā | Menginspirasi
+1525. 倾听 | qīngtīng | Mendengarkan saksama
+1526. 取缔 | qǔdì | Melarang resmi
+1527. 散布 | sànbù | Menyebarkan isu
+1528. 升华 | shēnghuá | Mengsublimasi / Naik level
+1529. 抒发 | shūfā | Mengungkapkan perasaan
+1530. 顺应 | shùnyìng | Mengikuti arus
+1531. 撕毁 | sīhuǐ | Merobek dokumen
+1532. 搜索 | sōusuǒ | Memindai / Cari
+1533. 提倡 | tíchàng | Mempromosikan gagasan
+1534. 体现 | tǐxiàn | Mewujudkan bentuk
+1535. 调动 | diàodòng | Mengerahkan
+1536. 妥协 | tuǒxié | Mengalah kompromi
+1537. 挖掘 | wājué | Menggali potensi
+1538. 维持 | wéichí | Menjaga stabilitas
+1539. 伪造 | wěizào | Memalsukan
+1540. 吸引 | xīyǐn | Memikat
+1541. 消除 | xiāochú | Mengeliminasi
+1542. 协调 | xiétiáo | Mengkoordinasikan
+1543. 衍生 | yǎnshēng | Turunan / Derivatif
+1544. 演变 | yǎnbiàn | Berevolusi
+1545. 压制 | yāzhì | Menekan
+1546. 引导 | yǐndǎo | Membimbing
+1547. 引起 | yǐnqǐ | Memicu
+1548. 盈利 | yínglì | Meraih untung
+1549. 对应 | duìyìng | Korespondensi / Pasangan
+1550. 诱导 | yòudǎo | Membujuk
+1551. 预防 | yùfáng | Mencegah awal
+1552. 遭遇 | zāoyù | Terbentur kondisi
+1553. 震动 | zhèndòng | Mengguncang
+1554. 证明 | zhèngmíng | Menjadi bukti
+1555. 抑制 | yìzhì | Menahan diri
+1556. 遵循 | zūnxún | Mematuhi petunjuk
+1557. 尊重 | zūnzhòng | Menaruh hormat
+1558. 限制 | xiànzhì | Membatasi
+1559. 制定 | zhìdìng | Membentuk kebijakan
+1560. 属于 | shǔyú | Termasuk milik
+1561. 属于 | shǔyú | Merupakan bagian
+1562. 依然 | yīrán | Masih tetap
+1563. 甚至 | shènzhì | Bahkan sampai
+1564. 无论 | wúlùn | Apapun itu
+1565. 果然 | guǒrán | Benar saja (sesuai dugaan)
+1566. 竟然 | jìngrán | Di luar dugaan
+1567. 竟然 | jìngrán | Padahal ternyata
+1568. 逐渐 | zhújiàn | Perlahan-lahan
+1569. 逐步 | zhúbù | Step-by-step
+1570. 稍微 | shāowēi | Agak sedikit
+1571. 几乎 | jīhū | Nyaris
+1572. 简直 | jiǎnzhí | Benar-benar
+1573. 极其 | jíqí | Amat sangat
+1574. 格外 | géwài | Istimewa sekali
+1575. 相当 | xiāngdāng | Cukup lumayan
+1576. 依然 | yīrán | Tetap saja
+1577. 依旧 | yījiù | Masih seperti dulu
+1578. 必须 | bìxū | Harus pasti
+1579. 不必 | búbì | Tidak usah
+1580. 何必 | hébì | Buat apa (retoris)
+1581. 未必 | wèibì | Belum tentu
+1582. 务必 | wùbì | Wajib hukumnya
+1583. 宁可 | nìngkě | Lebih baik (daripada)
+1584. 宁愿 | nìngyuàn | Lebih sudi
+1585. 与其 | yǔqí | Daripada... (lebih baik)
+1586. 反而 | fǎn'ér | Malah justru
+1587. 反之 | fǎnzī | Sebaliknya
+1588. 从而 | cóng'ér | Sehingga dengan demikian
+1589. 进而 | jìn'ér | Lalu melangkah ke
+1590. 固然 | gùrán | Memang betul... (namun)
+1591. 既然 | jìrán | Mumpung / Karena sudah
+1592. 免得 | miǎnde | Supaya tidak
+1593. 省得 | shěngde | Agar hemat kerepotan
+1594. 以便 | yǐbiàn | Agar memudahkan
+1595. 以致 | yǐzhì | Akibatnya memicu
+1596. 哪怕 | nǎpà | Meskipun jikalau
+1597. 倘若 | tǎngruò | Seandainya jika
+1598. 要是 | yàoshi | Kalau
+1599. 假使 | jiǎshǐ | Pengandaian
+1600. 别说 | biéshuō | Jangankan
+1601. 连同 | liántóng | Beserta dengan
+1602. 极其 | jíqí | Ekstrem
+1603. 顶多 | dǐngduō | Paling banyak
+1604. 至少 | zhìshǎo | Paling sedikit
+1605. 起码 | qǐmǎ | Minimum
+1606. 无非 | wúfēi | Tidak lain hanya
+1607. 不外乎 | búwàihū | Berada di kisaran
+1608. 究竟 | jiūjìng | Sebenarnya akhir
+1609. 到底 | dàodǐ | Sampai tuntas
+1610. 尽量 | jǐnliàng | Sebisa mungkin
+1611. 尽力 | jìnlì | Segenap tenaga
+1612. 倾力 | qīnglì | Mengerahkan segalanya
+1613. 索性 | suǒxìng | Sekalian saja
+1614. 干脆 | gāncuì | Blak-blakan / Langsung saja
+1615. 随便 | suíbiàn | Bebas terserah
+1616. 随机 | suíjī | Acak / Random
+1617. 顺便 | shùnbiàn | Sambil lewat
+1618. 随时 | suíshí | Kapan saja
+1619. 随手 | suíshǒu | Sekalian tangan
+1620. 逐一 | zhúyī | Satu per satu
+1621. 依次 | yīcì | Berurutan
+1622. 纷纷 | fēnfēn | Berbondong-bondong
+1623. 陆续 | lùxù | Berurutan bergantian
+1624. 屡次 | lǚcì | Berulang kali
+1625. 一再 | yízài | Bertubi-tubi
+1626. 重新 | chóngxīn | Dari nol lagi
+1627. 再次 | zàicì | Sekali lagi
+1628. 偶尔 | ǒu'ěr | Kadang kala
+1629. 经常 | jīngcháng | Sering
+1630. 时常 | shícháng | Selalu ada waktu
+1631. 往往 | wǎngwǎng | Kerap kali
+1632. 总是 | zǒngshì | Selalu
+1633. 专门 | zhuānmén | Didesain khusus
+1634. 特意 | tèyì | Sengaja buat
+1635. 亲自 | qīnzì | Sendiri langsung
+1636. 擅自 | shànzì | Tanpa izin
+1637. 私自 | sīzì | Diam-diam sendiri
+1638. 相互 | xiānghù | Timbal balik
+1639. 彼此 | bǐcǐ | Antara satu sama lain
+1640. 各自 | gèzì | Masing-masing pihak
+1641. 统一 | tǒngyī | Seragam / Terpadu
+1642. 共同 | gòngtóng | Bersama
+1643. 单独 | dāndú | Sendirian
+1644. 独自 | dúzì | Soliter / Sendiri
+1645. 悄悄 | qiāoqiāo | Diam-diam lirih
+1646. 暗暗 | àn'àn | Dalam hati rahasia
+1647. 明明 | míngmíng | Jelas-jelas padahal
+1648. 偏偏 | piānpiān | Malah justru kebalikan
+1649. 恰好 | qiàhǎo | Pas kebetulan
+1650. 刚好 | gānghǎo | Tepat saat
+1651. 幸好 | xìnghǎo | Untung saja
+1652. 多亏 | duōkuī | Berkat bantuan
+1653. 动辄 | dòngzhé | Gampang sekali
+1654. 无意中 | wúyì zhōng | Tanpa disengaja
+1655. 不知不觉 | bùzhī bùjué | Tanpa disadari
+1656. 半路 | bànlù | Tengah jalan
+1657. 途中 | túzhōng | Di tengah perjalanan
+1658. 当场 | dāngchǎng | Di tempat kejadian
+1659. 当面 | dāngmiàn | Tatap muka
+1660. 现场 | xiànchǎng | Lokasi kejadian
+1661. 幕后 | mùhòu | Di balik layar
+1662. 前线 | qiánxiàn | Garis depan
+1663. 局部 | júbù | Lokal parsial
+1664. 整体 | zhěngtǐ | Utuh menyeluruh
+1665. 全局 | quánjú | Lanskap keseluruhan
+1666. 大局 | dàjú | Keadaan umum besar
+1667. 层面 | céngmiàn | Tataran / Level
+1668. 角度 | jiǎodù | Sudut pandang
+1669. 视角 | shìjiǎo | Perspektif
+1670. 方面 | fāngmiàn | Sisi / Aspek
+1671. 环节 | huánjié | Mata rantai
+1672. 细节 | xìjié | Rincian detail
+1673. 情节 | qíngjié | Alur cerita
+1674. 状态 | zhuàngtài | Kondisi saat ini
+1675. 姿态 | zītài | Sikap tubuh / Postur
+1676. 局势 | júshì | Situasi politik/ekonomi
+1677. 趋势 | qūshì | Tendensi tren
+1678. 动向 | dòngxiàng | Pergerakan tren
+1679. 迹象 | jìxiàng | Pertanda awal
+1680. 苗头 | miáotou | Tanda-tanda awal
+1681. 前景 | qiánjǐng | Prospek cerah
+1682. 出路 | chūlù | Jalan keluar
+1683. 捷径 | jiéjìng | Jalan pintas
+1684. 渊源 | yuānyuán | Asal-usul mendalam
+1685. 根源 | gēnyuán | Akar masalah
+1686. 诱因 | yòuyīn | Faktor pemicu
+1687. 导火索 | dǎohuǒsuǒ | Sumbu pemicu
+1688. 枢纽 | shūniǔ | Hub pusat
+1689. 支柱 | zhīzhù | Pilar utama
+1690. 屏障 | píngzhàng | Benteng pelindung
+1691. 堡垒 | bǎolěi | Benteng pertahanan
+1692. 摇篮 | yáolán | Ayunan / Tempat lahir
+1693. 归宿 | guīsù | Tempat peristirahatan
+1694. 契机 | qìjī | Momentum Emas
+1695. 瓶颈 | píngjǐng | Leher botol / Hambatan
+1696. 阻碍 | zǔ'ài | Rintangan
+1697. 隐患 | yǐnhuàn | Bahaya tersembunyi
+1698. 弊端 | bìduān | Keburukan sistem
+1699. 漏洞 | lòudòng | Celah / Kelemahan
+1700. 瑕疵 | xiácī | Cacat kecil
+1701. 差错 | chācuò | Kekeliruan
+1702. 失误 | shīwù | Blunder / Kesalahan
+1703. 过失 | guòshī | Kelalaian
+1704. 禁忌 | jìjì | Pantangan
+1705. 误区 | wùqū | Mitos / Kesalahpahaman
+1706. 沼泽 | zhǎozé | Rawa / Jebakan
+1707. 暗礁 | ànjiāo | Karang tersembunyi
+1708. 陷阱 | xiànjǐng | Jebakan terencana
+1709. 圈套 | quāntào | Perangkap
+1710. 阴谋 | yīnmóu | Konspirasi
+1711. 诡计 | guǐjì | Tipu daya
+1712. 谎言 | huǎngyán | Kebohongan
+1713. 假象 | jiǎxiàng | Ilusi palsu
+1714. 幻觉 | huànjué | Halusinasi
+1715. 奇迹 | qíjì | Keajaiban nyata
+1716. 传说 | chuánshuō | Legenda
+1717. 神话 | shénhuà | Mitos mitologi
+1718. 童话 | tónghuà | Dongeng anak
+1719. 寓言 | yùyán | Fabel difabel
+1720. 典故 | diǎngù | Kiasan klasik
+1721. 成语 | chéngyǔ | Peribahasa 4 karakter
+1722. 俗语 | súyǔ | Ungkapan populer
+1723. 谚语 | yànyǔ | Peribahasa bijak
+1724. 格言 | géyán | Kata mutiara
+1725. 座右铭 | zuòyòumíng | Slogan hidup
+1726. 总结 | zǒngjié | Rangkuman
+1727. 梗概 | gěnggài | Sinopsis singkat
+1728. 大纲 | dàgāng | Garis besar
+1729. 提纲 | tígāng | Outline ringkas
+1730. 导言 | dǎoyán | Kata pengantar
+1731. 序言 | xùyán | Preambul
+1732. 跋 | bá | Epilog akhir
+1733. 附录 | fùlù | Lampiran
+1734. 索引 | suǒyǐn | Indeks
+1735. 参考文献 | cānkǎo wènxiàn | Daftar pustaka
+1736. 篇章 | piānzhāng | Bab teks
+1737. 段落 | duànluò | Paragraf
+1738. 语句 | yǔjù | Frasa kalimat
+1739. 词汇 | cíhuì | Kosa kata kolektif
+1740. 语境 | yǔjìng | Konteks kalimat
+1741. 涵义 | hányì | Implikasi arti
+1742. 寓意 | yùyì | Pesan moral
+1743. 语气 | yǔqì | Nada bicara
+1744. 声调 | shēngdiào | Nada intonasi
+1745. 音节 | yīnjié | Suku kata
+1746. 拼音 | pīnyīn | Pinyin
+1747. 笔画 | bǐhuà | Goresan hanzi
+1748. 部首 | bùshǒu | Radikal hanzi
+1749. 偏旁 | piānpáng | Komponen hanzi
+1750. 汉字 | Hànzì | Karakter Han
+1751. 象形 | xiàngxíng | Karakter piktograf
+1752. 会意 | huìyì | Karakter ideograf
+1753. 形声 | xíngshēng | Karakter fonosemantik
+1754. 繁体字 | fántǐzì | Hanzi tradisional
+1755. 简体字 | jiǎntǐzì | Hanzi sederhana
+1756. 方言 | fāngyán | Dialek daerah
+1757. 粤语 | Yuèyǔ | Bahasa Kantonis
+1758. 闽南语 | Mǐnnǎnyǔ | Bahasa Hokkien
+1759. 客家话 | Kèjiāhuà | Bahasa Hakka
+1760. 官话 | Guānhuà | Mandarin Resmi
+1761. 翻译 | fānyì | Penerjemahan
+1762. 口译 | kǒuyì | Penerjemahan lisan
+1763. 笔译 | bǐyì | Penerjemahan tulisan
+1764. 直译 | zhíyì | Terjemahan harfiah
+1765. 意译 | yìyì | Terjemahan bebas
+1766. 母语 | mǔyǔ | Bahasa ibu
+1767. 外语 | wàiyǔ | Bahasa asing
+1768. 双语 | shuāngyǔ | Bilingual
+1769. 流利 | liúlì | Fasih
+1770. 生疏 | shēngshū | Kaku / Canggung
+1771. 熟练 | shúliàn | Mahir
+1772. 精通 | jīngtōng | Menguasai dalam
+1773. 门槛 | ménkǎn | Ambang batas
+1774. 途径 | tújìng | Jalur jalan
+1775. 技巧 | jìqiǎo | Trik keahlian
+1776. 窍门 | qiàomén | Rahasia sukses
+1777. 秘诀 | mìjué | Resep rahasia
+1778. 捷径 | jiéjìng | Jalan cepat
+1779. 摸索 | mōsuǒ | Raba-raba mencari
+1780. 尝试 | chángshì | Mencoba
+1781. 实践 | shíjiàn | Praktik nyata
+1782. 理论 | lǐlùn | Teori
+1783. 假说 | jiǎshuō | Hipotesis
+1784. 定理 | dìnglǐ | Teorema
+1785. 公式 | gōngshì | Rumus
+1786. 数据 | shùjù | Angka data
+1787. 图表 | túbiǎo | Grafik chart
+1788. 曲线 | qūxiàn | Kurva
+1789. 比例 | bǐlì | Proporsi rasio
+1790. 率 | lǜ | Persentase rate
+1791. 指数 | zhǐshù | Indeks angka
+1792. 系数 | xìshù | Koefisien
+1793. 变量 | biàngliàng | Variabel
+1794. 常量 | chángliàng | Konstanta
+1795. 概率 | gàilǜ | Probabilitas
+1796. 统计 | tǒngjì | Statistik
+1797. 样本 | yàngběn | Sampel
+1798. 问卷 | wènjuàn | Kuesioner
+1799. 访谈 | fǎngtán | Wawancara mendalam
+1800. 观察 | guānchá | Mengamati
+1801. 记录 | jìlù | Mencatat
+1802. 归纳 | guīnà | Induksi logis
+1803. 演绎 | yǎnyì | Deduksi logis
+1804. 推理 | tuīlǐ | Menalar
+1805. 论证 | lùnzhèng | Memargumentasikan
+1806. 驳斥 | bóchì | Sanggahan tegas
+1807. 立论 | lìlùn | Mengajukan argumen
+1808. 假想 | jiǎxiǎng | Mengimajinasikan
+1809. 推测 | tuīcè | Spekulasi
+1810. 设想 | shèxiǎng | Mengkonsepkan
+1811. 构思 | gòusī | Merekabentuk
+1812. 策划 | cèhuà | Merencanakan strategi
+1813. 筹备 | chóubèi | Persiapan awal
+1814. 部署 | bùshǔ | Menggelar pasukan/tim
+1815. 落实 | luòshí | Mengeksekusi
+1816. 跟踪 | gēnzōng | Melacak posisi
+1817. 监控 | jiānkòng | Memantau / CCTVs
+1818. 督促 | dūcù | Mendorong bertindak
+1819. 监督 | jiāndū | Mengawasi
+1820. 审查 | shěnchá | Memeriksa ketat
+1821. 校验 | jiàoyàn | Memverifikasi
+1822. 验收 | yànshōu | Serah terima resmi
+1823. 评估 | pínggū | Penilaian kualitas
+1824. 反馈 | fǎnkuì | Umpan balik
+1825. 改进 | gǎijìn | Penyempurnaan
+1826. 迭代 | diédài | Iterasi / Versi baru
+1827. 升级 | shēngjí | Upgrade
+1828. 更新 | gēngxīn | Update
+1829. 替换 | tìhuàn | Replace / Mengganti
+1830. 废除 | fèichú | Menghapus hukum
+1831. 终止 | zhōngzhǐ | Menghentikan kontrak
+1832. 续约 | xùyuē | Perpanjang kontrak
+1833. 签约 | qiānyuē | Tanda tangan kontrak
+1834. 履约 | lǚyuē | Memenuhi janji kontrak
+1835. 违约 | wéiyuē | Wanprestasi / Melanggar janji
+1836. 赔偿 | péicháng | Ganti rugi
+1837. 索赔 | suǒpéi | Klaim ganti rugi
+1838. 起诉 | qǐsù | Menuntut ke pengadilan
+1839. 判决 | pànjué | Putusan hakim
+1840. 仲裁 | zhòngcái | Arbitrase
+1841. 调解 | tiáojiě | Mediasi
+1842. 和解 | héjiě | Damai
+1843. 执照 | zhízhào | Izin usaha
+1844. 许可证 | xǔkězèng | Surat izin
+1845. 专利 | zhuānlì | Hak paten
+1846. 版权 | bǎnquán | Hak cipta
+1847. 商标 | shāngbiāo | Merek dagang
+1848. 品牌 | pǐnpái | Brand
+1849. 声誉 | shēngyù | Reputasi
+1850. 形象 | xíngxiàng | Citra perusahaan
+1851. 包装 | bāozhuāng | Kemasan
+1852. 宣传 | xuānchuán | Promosi / Propagasi
+1853. 推广 | tuīguǎng | Memperluas pasar
+1854. 营销 | yíngxiāo | Pemasaran
+1855. 销售 | xiāoshòu | Penjualan
+1856. 采购 | cǎigòu | Pengadaan (Procurement)
+1857. 供应 | gōngyìng | Pasokan
+1858. 链条 | liàntiáo | Rantai
+1859. 库存 | kùcún | Stok gudang
+1860. 滞销 | zhìxiāo | Tidak laku
+1861. 热销 | rèxiāo | Laku keras
+1862. 爆款 | bàokuǎn | Produk hit meledak
+1863. 订单 | dìngdān | Pesanan order
+1864. 预订 | yùdìng | Booking / Pre-order
+1865. 定金 | dìngjīn | Uang muka (DP)
+1866. 尾款 | wěikuǎn | Pelunasan sisa
+1867. 发票 | fāpiào | Faktur resmi
+1868. 收据 | shōujù | Kuitansi
+1869. 报销 | bàoxiāo | Klaim pengeluaran
+1870. 税收 | shuìshōu | Penerimaan pajak
+1871. 关税 | guānshuì | Bea cukai
+1872. 利率 | lìlǜ | Suku bunga
+1873. 汇率 | huìlǜ | Nilai tukar mata uang
+1874. 通胀 | tōngzhàng | Inflasi
+1875. 紧缩 | jǐnsuō | Deflasi / Ketat
+1876. 股市 | gǔshì | Pasar saham
+1877. 股票 | gǔpiào | Saham
+1878. 债券 | zhàiquàn | Obligasi
+1879. 基金 | jījīn | Reksa dana
+1880. 期货 | qīhuò | Kontrak berjangka
+1881. 杠杆 | gànggān | Leverage / Pengungkit
+1882. 泡沫 | pàomò | Gelembung ekonomi
+1883. 崩盘 | bēngpán | Pasar hancur (Crash)
+1884. 抄底 | chāodǐ | Beli di harga terendah
+1885. 套牢 | tàoláo | Terjebak investasi rugi
+1886. 割肉 | gēròu | Cut loss / Jual rugi
+1887. 止损 | zhǐsǔn | Stop loss
+1888. 止盈 | zhǐyíng | Take profit
+1889. 资产 | zīchǎn | Aset
+1890. 负债 | fùzhài | Liabilitas / Utang
+1891. 破产 | pòchǎn | Bangkrut
+1892. 清算 | qīngsuàn | Likuidasi
+1893. 重组 | chóngzǔ | Restrukturisasi
+1894. 并购 | bìnggòu | Merjer dan Akuisisi
+1895. 融资 | róngzī | Pendanaan
+1896. 众筹 | zhòngchóu | Crowdfunding
+1897. 孵化 | fūhuà | Inkubasi bisnis
+1898. 独角兽 | dújiǎoshòu | Perusahaan Unicorn
+1899. 创投 | chuàngtóu | Venture Capital
+1900. 天使投资 | tiānshǐ tóuzī | Angel Investor
+1901. 创业 | chuàngyè | Memulai bisnis
+1902. 就业 | jiùyè | Bekerja / Lapangan kerja
+1903. 失业 | shīyè | Menganggur
+1904. 跳槽 | tiàocáo | Pindah tempat kerja
+1905. 裁员 | cáiyuán | PHK (Pemutusan Hubungan Kerja)
+1906. 招聘 | zhāopìn | Rekrutmen karyawan
+1907. 应聘 | yìngpìn | Melamar pekerjaan
+1908. 履历 | lǚlì | Riwayat hidup
+1909. 简历 | jiǎnlì | Resume / CV
+1910. 面试 | miànshì | Wawancara kerja
+1911. 试用期 | shìyòngqī | Masa percobaan (probation)
+1912. 正式员工 | zhèngshì yuángōng | Karyawan tetap
+1913. 合同工 | hétónggōng | Karyawan kontrak
+1914. 兼职 | jiānzhí | Paruh waktu (part-time)
+1915. 全职 | quánzhí | Penuh waktu (full-time)
+1916. 远程办公 | yuǎnchéng bàngōng | Kerja remote / WFH
+1917. 弹性工作 | tánxìng gōngzuò | Jam kerja fleksibel
+1918. 打卡 | dǎkǎ | Absensi absen
+1919. 考勤 | kǎoqín | Presensi kehadiran
+1920. 绩效 | jìxiào | KPI / Performa kerja
+1921. 提成 | tíchéng | Komisi komisi
+1922. 津贴 | jīntiē | Tunjangan biaya
+1923. 补贴 | bǔtiē | Subsidized payment
+1924. 年终奖 | niánzhōngjiǎng | Bonus akhir tahun
+1925. 五险一金 | wǔxiǎn yìjīn | Asuransi sosial wajib Tiongkok
+1926. 公积金 | gōngjījīn | Dana perumahan
+1927. 退休 | tuìxiū | Pensiun
+1928. 养老金 | yǎnglǎojīn | Uang pensiun
+1929. 假期 | jiàqī | Hari libur
+1930. 年假 | niánjià | Cuti tahunan
+1931. 病假 | bìngjià | Cuti sakit
+1932. 事假 | shìjià | Cuti urusan pribadi
+1933. 产假 | chǎnjià | Cuti melahirkan
+1934. 调休 | tiáoxiū | Cuti pengganti
+1935. 出差 | chūchāi | Perjalanan bisnis
+1936. 公干 | gōnggān | Urusan dinas resmi
+1937. 报销 | bàoxiāo | Klaim biaya perjalanan
+1938. 宿费 | sùfèi | Biaya penginapan
+1939. 餐补 | cānbǔ | Tunjangan makan
+1940. 车补 | chēbǔ | Tunjangan transport
+1941. 团队 | tuánduì | Tim kerja
+1942. 聚餐 | jùcān | Makan bersama tim (Team dinner)
+1943. 团建 | tuánjiàn | Gathering tim (Team building)
+1944. 归属感 | guīsǔgǎn | Rasa memiliki
+1945. 凝聚力 | níngjùlì | Kohesivitas / Kekompakan
+1946. 执行力 | zhíxínglì | Kemampuan eksekusi
+1947. 领导力 | lǐngdǎolì | Kepemimpinan
+1948. 创造力 | chuàngzàolì | Kreativitas
+1949. 亲和力 | qīnhélì | Keramahan daya pikat
+1950. 向心力 | xiàngxīnlì | Daya tarik pusat
+1951. 生产力 | shēngchǎnlì | Produktivitas
+1952. 竞争力 | jìngzhēnglì | Daya saing
+1953. 软实力 | ruǎnshílì | Soft power
+1954. 硬实力 | yìngshílì | Hard power
+1955. 影响力 | yǐngxiǎnglì | Pengaruh daya
+1956. 号召力 | hàozhǎolì | Karisma ajakan
+1957. 潜实力 | qiánshílì | Kekuatan tersembunyi
+1958. 掌控力 | zhǎngkònglì | Daya kontrol
+1959. 洞察力 | dòngchálì | Daya wawasan tajam
+1960. 决断力 | juéduànlì | Ketegasan mengambil keputusan
+1961. 应变力 | yìngbiànlì | Kemampuan beradaptasi darurat
+1962. 抗压力 | kàngyālì | Ketahanan terhadap stres
+1963. 专注力 | zhuānzhùlì | Kemampuan fokus
+1964. 记忆力 | jìyìlì | Daya ingat
+1965. 想象力 | xiǎngxiànglì | Daya imajinasi
+1966. 观察力 | guānchálì | Daya pengamatan
+1967. 表达能力 | biǎodá nénglì | Kemampuan berekspresi
+1968. 沟通能力 | gōutōng nénglì | Kemampuan berkomunikasi
+1969. 组织能力 | zǔzhī nénglì | Kemampuan meorganisasi
+1970. 协调能力 | xiétiáo nénglì | Kemampuan koordinasi
+1971. 逻辑思维 | luóji sīwéi | Berpikir logis
+1972. 批判思维 | pīpàn sīwéi | Berpikir kritis
+1973. 逆向思维 | nìxiàng sīwéi | Berpikir terbalik
+1974. 发散思维 | fāsàn sīwéi | Berpikir divergen
+1975. 系统思维 | xìtǒng sīwéi | Berpikir sistemik
+1976. 终身学习 | zhōngshēn xuéxí | Belajar seumur hidup
+1977. 自我驱动 | zìwǒ qūdòng | Self-driven / Inisiatif mandiri
+1978. 自律 | zìlǜ | Disiplin diri
+1979. 自省 | zìxǐng | Introspeksi diri
+1980. 自信 | zìxìn | Percaya diri
+1981. 自尊 | zìzūn | Harga diri
+1982. 自立 | zìlì | Berdiri di kaki sendiri
+1983. 自强 | zìqiáng | Berjuang mandiri
+1984. 自爱 | zì'ài | Mencintai diri sendiri
+1985. 自满 | zìmǎn | Sombong diri
+1986. 自卑 | zìbēi | Merasa rendah diri
+1987. 自私 | zìsī | Egois
+1988. 无私 | wúsī | Tidak egois / Tulus
+1989. 包容 | bāoróng | Memiliki sifat pemaaf
+1990. 感恩 | gǎn'ēn | Bersyukur
+1991. 敬畏 | jìngwèi | Hormat dan kagum
+1992. 诚信 | chéngxìn | Integritas dan kejujuran
+1993. 友善 | yǒushàn | Keramahan
+1994. 和谐 | héxié | Keharmonisan
+1995. 平等 | píngděng | Kesetaraan
+1996. 公正 | gōngzhèng | Keadilan
+1997. 法治 | fǎzhì | Supremasi hukum
+1998. 爱国 | àiguó | Patriotisme
+1999. 敬业 | jìngyè | Dedikasi pada pekerjaan
+2000. 圆满 | yuánmǎn | Sempurna dan tuntas

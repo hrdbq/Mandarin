@@ -1,0 +1,98 @@
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MARK={'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
+function toneOf(s){for(const c of s.toLowerCase()){if(MARK[c])return MARK[c]}return 0}
+const py=p=>p.split(' ').map(s=>'<span class="t'+toneOf(s)+'">'+esc(s)+'</span>').join(' ');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const known=new Set(store.get('hsk.known',[]));
+const saveKnown=()=>store.set('hsk.known',Array.from(known));
+let size=store.get('hsk.size',8);if([4,6,8,10,12].indexOf(size)<0)size=8;
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const TTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+let zhVoice=null;
+function pickVoice(){if(!TTS)return;try{const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/^zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}catch(e){}}
+if(TTS){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function speak(text,cb){
+  if(!TTS){if(cb)cb();return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.8;if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u)}catch(e){if(cb)cb()}
+}
+const spkBtn=(t,x)=>TTS?'<button class="icon" data-act="say" data-t="'+esc(t)+'" aria-label="Dengarkan"'+(x||'')+'>'+SPK+'</button>':'';
+const chips=(cur,act,opts)=>'<div class="chips" role="group">'+opts.map(o=>'<button class="chip'+(cur===o[0]?' on':'')+'" data-act="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
+
+/* ---------- words ---------- */
+const TOPIC={sal:'Sapaan & sopan santun',org:'Orang & keluarga',tny:'Kata tanya & penunjuk',ang:'Angka & penggolong',wak:'Waktu',keg:'Kegiatan',mak:'Makanan & minuman',tmp:'Tempat & benda',skl:'Sekolah & pekerjaan',sif:'Sifat',alm:'Alam & cuaca',tbh:'Kata bantu & tata bahasa',lain:'Kosakata pilihan'};
+const TORD=Object.keys(TOPIC);
+const mk=a=>({hz:a[0],py:a[1],id:a[2],pos:a[3],tp:a[4],ex:a[5]?[a[5],a[6],a[7]]:null});
+function findEx(w){
+  if(w.ex)return w.ex;
+  for(const p of PAT){for(const e of p.ex){if(e[0].indexOf(w.hz)>=0)return e}}
+  for(const d of DLG){for(const l of d.b){if(l[1].indexOf(w.hz)>=0)return [l[1],l[2],l[3]]}}
+  return null;
+}
+const LVD={
+  1:{words:window.__W1.map(mk),full:true,target:300},
+  2:{words:VOCAB.filter(w=>w[3]===2).map(w=>mk([w[0],w[1],w[2],'','lain'])),full:false,target:500},
+  3:{words:VOCAB.filter(w=>w[3]===3).map(w=>mk([w[0],w[1],w[2],'','lain'])),full:false,target:1000}
+};
+const pkgCache={};
+function pkgs(L){
+  const key=L+'-'+size;if(pkgCache[key])return pkgCache[key];
+  const ws=LVD[L].words.map((w,i)=>({w,i})).sort((a,b)=>(TORD.indexOf(a.w.tp)-TORD.indexOf(b.w.tp))||(a.i-b.i)).map(x=>x.w);
+  const out=[];
+  for(let i=0;i<ws.length;i+=size){
+    const g=ws.slice(i,i+size),cnt={};g.forEach(w=>cnt[w.tp]=(cnt[w.tp]||0)+1);
+    const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+    out.push({n:out.length+1,words:g,topic:cnt[top]*2>=g.length?TOPIC[top]:'Campuran'});
+  }
+  return pkgCache[key]=out;
+}
+const knownCount=L=>LVD[L].words.filter(w=>known.has(w.hz)).length;
+const chars=ws=>{const seen=new Set(),o=[];ws.forEach(w=>{const cs=Array.from(w.hz),sy=w.py.split(' ');cs.forEach((c,k)=>{if(/[一-鿿]/.test(c)&&!seen.has(c)){seen.add(c);o.push({c,py:sy.length===cs.length?sy[k]:w.py,id:w.id,from:w.hz})}})});return o};
+const hlEx=(s,hz)=>{const e=esc(s),h=esc(hz);return e.split(h).join('<span class="hl">'+h+'</span>')};
+
+/* ---------- writing pad ---------- */
+const pad={list:[],i:0,ghost:true,strokes:[]};
+function padHtml(){
+  const cur=pad.list[pad.i];
+  return '<div class="picker" id="picker">'+pad.list.map((c,k)=>'<button class="'+(k===pad.i?'on':'')+'" data-act="padPick" data-v="'+k+'" aria-label="Karakter '+esc(c.c)+'">'+esc(c.c)+'</button>').join('')+'</div>'
+   +'<div class="pad field" id="pad"><div class="ghost'+(pad.ghost?'':' off')+'" id="ghost">'+esc(cur.c)+'</div><canvas id="cv" aria-label="Area menulis"></canvas></div>'
+   +'<div class="row split"><span class="note">Goresan: <b id="sc">0</b></span><div class="row">'+spkBtn(cur.from||cur.c)+'<button class="btn" data-act="padGhost" aria-pressed="'+pad.ghost+'">Bayangan: '+(pad.ghost?'nyala':'mati')+'</button><button class="btn" data-act="padUndo">Batalkan</button><button class="btn warn" data-act="padClear">Hapus</button></div></div>'
+   +'<div class="row"><span class="hz" style="font-size:2rem">'+esc(cur.c)+'</span><div><div class="pinyin">'+py(cur.py)+'</div><div class="muted">'+esc(cur.id)+'</div></div></div>';
+}
+function mountPad(){
+  const padEl=$('#pad'),cv=$('#cv');if(!padEl||!cv)return;
+  const s=padEl.clientWidth,d=window.devicePixelRatio||1;
+  cv.width=Math.round(s*d);cv.height=Math.round(s*d);
+  const g=$('#ghost');if(g)g.style.fontSize=(s*.74)+'px';
+  const ctx=cv.getContext('2d');
+  const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#000';
+  function redraw(){
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=Math.max(5,s*.035);
+    pad.strokes.forEach(st=>{
+      if(st.length===1){ctx.beginPath();ctx.arc(st[0][0]*s,st[0][1]*s,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();return}
+      ctx.beginPath();ctx.moveTo(st[0][0]*s,st[0][1]*s);for(let i=1;i<st.length;i++)ctx.lineTo(st[i][0]*s,st[i][1]*s);ctx.stroke();
+    });
+    const sc=$('#sc');if(sc)sc.textContent=pad.strokes.length;
+  }
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  let cur=null;
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];pad.strokes.push(cur);redraw()});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.push(pt(e));redraw()});
+  const end=()=>{cur=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  redraw();
+  const on=document.querySelector('#picker .on');if(on&&on.scrollIntoView){try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
+}
+
+/* ---------- mini quiz ---------- */
+const mq={key:'',qs:[],idx:0,score:0,ans:null,wrong:[],done:false};
+function mqStart(L,pk){
+  const pool=LVD[L].words,ws=shuffle(pk.words);
+  mq.qs=ws.map((w,k)=>{
+    const o=shuffle(pool.filter(x=>x.hz!==w.hz&&x.id!==w.id)).slice(0,3);
+    return {w,type:k%2?'id-hz':'hz-id',opts:shuffle([w].concat(o))};
+  });
+  mq.idx=0;mq.score=0;mq.ans=null;mq.wrong=[];mq.done=false;mq.key=L+'-'+pk.n+'-'+size;
+}
