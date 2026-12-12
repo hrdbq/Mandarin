@@ -201,6 +201,28 @@ function vProfile(){
     +chips(msize,'setMsize',[[5,'5 kata'],[10,'10 kata'],[15,'15 kata'],[20,'20 kata']])+'</div>'
     +'</section>';
 
+  h+='<section class="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)]">'
+    +'<h3 class="text-sm font-bold m-0">Cloud Sync (Supabase)</h3>';
+  if(typeof syncState!=='undefined'&&syncState.user){
+    h+='<p class="text-xs text-[var(--muted)] mt-1 mb-3">Terhubung sebagai <b class="text-[var(--ink)]">'+esc(syncState.user.email||'')+'</b>'+(syncState.lastSync?' · Terakhir sync '+esc(syncState.lastSync):'')+'. Progres otomatis tersinkron antar-perangkat.</p>'
+      +'<div class="flex flex-wrap gap-2">'
+      +'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--accent)] text-[var(--accent-ink)] border-0 cursor-pointer" data-act="sbSync"'+(syncState.busy?' disabled':'')+'>Sync Sekarang</button>'
+      +'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--line-strong)] bg-transparent text-[var(--ink)] cursor-pointer" data-act="sbLogout">Keluar</button>'
+      +'</div>';
+  }else{
+    h+='<p class="text-xs text-[var(--muted)] mt-1 mb-3">Masuk dengan akun untuk menyinkronkan kata hafalan &amp; flashcards otomatis antara laptop dan HP.</p>'
+      +'<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">'
+      +'<input id="sb-email" type="email" placeholder="Email" class="px-3 py-2 rounded-lg text-xs border border-[var(--line-strong)] bg-[var(--bg)] text-[var(--ink)]">'
+      +'<input id="sb-pass" type="password" placeholder="Password (opsional untuk Magic Link)" class="px-3 py-2 rounded-lg text-xs border border-[var(--line-strong)] bg-[var(--bg)] text-[var(--ink)]">'
+      +'</div><div class="flex flex-wrap gap-2">'
+      +'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--accent)] text-[var(--accent-ink)] border-0 cursor-pointer" data-act="sbLogin">Masuk</button>'
+      +'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--line-strong)] bg-transparent text-[var(--ink)] cursor-pointer" data-act="sbSignup">Daftar</button>'
+      +'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--line-strong)] bg-transparent text-[var(--ink)] cursor-pointer" data-act="sbMagic">Kirim Magic Link</button>'
+      +'</div>';
+  }
+  if(typeof syncState!=='undefined'&&syncState.msg)h+='<p class="text-xs text-[var(--muted)] mt-2 mb-0">'+esc(syncState.msg)+'</p>';
+  h+='</section>';
+
   h+='<section class="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">'
     +'<div><h3 class="text-sm font-bold m-0">Backup &amp; Pulihkan Progres</h3><p class="text-xs text-[var(--muted)] mt-1 mb-0">Simpan kata hafalan, daftar Hafalan pribadi, dan pengaturan ke file JSON agar aman saat ganti browser atau perangkat.</p></div>'
     +'<div class="flex flex-wrap items-center gap-2 shrink-0">'

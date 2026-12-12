@@ -61,6 +61,7 @@ def build(include_n: bool = False) -> Path:
     app2 = read_src("app2.js").replace("%%NADA%%", nada)
     app3 = read_src("app3.js")
     views_new = read_src("views_new.js")
+    sync_js = read_src("sync.js")
     css = build_css()
 
     side_nav = "".join(
@@ -83,6 +84,7 @@ def build(include_n: bool = False) -> Path:
         '<title>Belajar HSK</title>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">\n'
         '<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>\n'
+        '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>\n'
         f'<style>{css}</style>\n'
         '</head>\n'
         '<body>\n'
@@ -101,7 +103,7 @@ def build(include_n: bool = False) -> Path:
         '</div></div>'
         f'<nav class="bottom" aria-label="Menu utama"><div class="in">{bot_nav}</div></nav>\n'
         '<script>\n'
-        f"{vocab_chunks}(function(){{'use strict';\n{data_base}{pat}{app1}{app2}{views_new}{app3}}})();\n"
+        f"{vocab_chunks}(function(){{'use strict';\n{data_base}{pat}{app1}{app2}{views_new}{sync_js}{app3}}})();\n"
         '</script>\n'
         '</body>\n'
         '</html>\n'

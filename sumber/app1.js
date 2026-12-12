@@ -24,7 +24,7 @@ function hzTone(hz,pys,hlTarget){
   }).join('');
 }
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(k!=='hsk.lastSync'&&typeof schedulePush==='function')schedulePush()}};
 const known=new Set(store.get('hsk.known',[]));
 const saveKnown=()=>store.set('hsk.known',Array.from(known));
 let size=store.get('hsk.size',8);if([4,6,8,10,12].indexOf(size)<0)size=8;
