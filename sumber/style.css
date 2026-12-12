@@ -1,26 +1,29 @@
 
-/* Layout: a workbook. Top tab row, one column of content (max 760px). Every hanzi sits in a 田字格 field with faint cross and diagonal guides, like practice paper. */
+/* Layout: a workbook. Education palette (Graphite #1C1F3A, Notebook #FAF7F0, Chalk Green #1B5845, Highlighter #FFE45C, Ruby #B1223F, Periwinkle #C9CCFF). */
 :root{
-  --bg:#EDF2F0; --surface:#FFFFFF; --ink:#11201E; --muted:#556866; --line:#D2DCD9; --line-strong:#A8BAB6; --grid:#CFDBD8;
-  --accent:#0B6E63; --accent-ink:#FFFFFF; --accent-soft:#D9EEEA;
-  --good:#17794A; --good-soft:#DCF1E4; --bad:#B3321F; --bad-soft:#F8E1DC;
-  --t1:#C93A32; --t2:#A86300; --t3:#1B8A4F; --t4:#2F5FD0; --t0:#667774;
+  --bg:#FAF7F0; --surface:#FFFFFF; --ink:#1C1F3A; --muted:#4E5270; --line:#E2DEC9; --line-strong:#C5C0AA; --grid:#D9D5C3;
+  --accent:#1B5845; --accent-ink:#FAF7F0; --accent-soft:#E3EFEA;
+  --good:#1B5845; --good-soft:#E3EFEA; --bad:#B1223F; --bad-soft:#F9E6EA;
+  --hi:#FFE45C; --peri:#C9CCFF;
+  --t1:#B1223F; --t2:#9E6E00; --t3:#1B5845; --t4:#474E9C; --t0:#676B87;
   --f-hanzi:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
   --f-body:'Source Sans 3','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0D1514; --surface:#15211F; --ink:#E6EFED; --muted:#93A8A4; --line:#263634; --line-strong:#3E5652; --grid:#2A3E3B;
-    --accent:#3CC4AE; --accent-ink:#06201B; --accent-soft:#12332F;
-    --good:#4BCB88; --good-soft:#12301F; --bad:#FF8A78; --bad-soft:#3A1A15;
-    --t1:#FF7A70; --t2:#F0A93A; --t3:#4BCB88; --t4:#7BA2FF; --t0:#9BB0AC; color-scheme:dark;
+    --bg:#131528; --surface:#1C1F3A; --ink:#FAF7F0; --muted:#B4B7D1; --line:#2D3158; --line-strong:#43487A; --grid:#343966;
+    --accent:#47B894; --accent-ink:#131528; --accent-soft:#1D3B3D;
+    --good:#47B894; --good-soft:#183834; --bad:#FF738B; --bad-soft:#3B1A2B;
+    --hi:#FFE45C; --peri:#C9CCFF;
+    --t1:#FF738B; --t2:#FFE45C; --t3:#5CD1AA; --t4:#C9CCFF; --t0:#A4A8C4; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0D1514; --surface:#15211F; --ink:#E6EFED; --muted:#93A8A4; --line:#263634; --line-strong:#3E5652; --grid:#2A3E3B;
-  --accent:#3CC4AE; --accent-ink:#06201B; --accent-soft:#12332F;
-  --good:#4BCB88; --good-soft:#12301F; --bad:#FF8A78; --bad-soft:#3A1A15;
-  --t1:#FF7A70; --t2:#F0A93A; --t3:#4BCB88; --t4:#7BA2FF; --t0:#9BB0AC; color-scheme:dark;
+  --bg:#131528; --surface:#1C1F3A; --ink:#FAF7F0; --muted:#B4B7D1; --line:#2D3158; --line-strong:#43487A; --grid:#343966;
+  --accent:#47B894; --accent-ink:#131528; --accent-soft:#1D3B3D;
+  --good:#47B894; --good-soft:#183834; --bad:#FF738B; --bad-soft:#3B1A2B;
+  --hi:#FFE45C; --peri:#C9CCFF;
+  --t1:#FF738B; --t2:#FFE45C; --t3:#5CD1AA; --t4:#C9CCFF; --t0:#A4A8C4; color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
