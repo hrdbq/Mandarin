@@ -268,6 +268,7 @@ $('#view').addEventListener('change',e=>{
 });
 
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a)a(b,b.dataset.v)});
+$('#view').addEventListener('submit',e=>{if(e.target&&e.target.id==='auth-form'){e.preventDefault();if(typeof sbAuthAction==='function')sbAuthAction(loginTab)}});
 $('#view').addEventListener('input',e=>{if(e.target.id==='sear'){dl.q=e.target.value;const r=parse(),el=$('#dlist');if(el)el.innerHTML=dlistHtml(r.L||vocLv)}});
 render();
 

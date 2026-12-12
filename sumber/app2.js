@@ -20,6 +20,7 @@ function parse(){
   if((m=h.match(/^practice(?:-(kuis|nada|tulis))?$/)))return {g:'practice',nav:'practice',sub:m[1]||'kuis'};
   if(h==='progress')return {g:'progress',nav:'progress'};
   if(h==='profile')return {g:'profile',nav:'profile'};
+  if(h==='login')return {g:'login',nav:'profile'};
   if((m=h.match(/^hsk([1-4])(?:-(daftar|pola|p(\d+)))?$/)))return {g:'hsk'+m[1],nav:'learn',L:+m[1],sub:m[2]?(m[3]?'pkg':m[2]):'paket',n:m[3]?+m[3]:0};
   if((m=h.match(/^hafalan(?:-(kartu|tulis))?$/)))return {g:'hafalan',nav:'vocabulary',sub:m[1]||'daftar'};
   if((m=h.match(/^pengenalan(?:-(nada|pinyin|tulis))?$/)))return {g:'pengenalan',nav:'learn',sub:m[1]||'cara'};
@@ -34,12 +35,19 @@ function render(){
   else if(r.g==='practice')h=vPractice(r);
   else if(r.g==='progress')h=vProgress();
   else if(r.g==='profile')h=vProfile();
+  else if(r.g==='login')h=vLogin();
   else if(r.g==='pengenalan'){h=pengTabs(r.sub)+({cara:vCara,nada:vNada,pinyin:vPinyin,tulis:vTulisIntro}[r.sub])()}
   else if(r.g==='hafalan')h=vHafalan(r);
   else h=r.sub==='pkg'?vPkg(r):vLevel(r);
   $('#view').innerHTML=h;
   document.querySelectorAll('[data-r]').forEach(a=>{if(a.dataset.r===(r.nav||r.g))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#count').textContent=known.size+' kata hafal';
+  const ab=$('#auth-btn'),ab2=$('#auth-btn2');
+  const authHtml=(typeof syncState!=='undefined'&&syncState.user)
+    ?'<a href="#profile" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--good)] text-[var(--good)] no-underline whitespace-nowrap">Cloud Sync</a>'
+    :'<a href="#login" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--accent)] text-[var(--accent-ink)] no-underline whitespace-nowrap">Masuk</a>';
+  if(ab)ab.innerHTML=authHtml;
+  if(ab2)ab2.innerHTML=authHtml;
   document.title='Belajar HSK';
   if($('#pad'))mountPad();
   if($('#hw'))mountHW();
@@ -74,6 +82,8 @@ const ACT={
   sbMagic:()=>sbAuthAction('magic'),
   sbSync:()=>syncNow('merge'),
   sbLogout:()=>sbLogout(),
+  loginTab:(b,v)=>{loginTab=v;if(typeof syncState!=='undefined')syncState.msg='';render()},
+  togglePass:()=>{showPass=!showPass;render()},
   nqAns:(b,v)=>{if(nq.res)return;const n=+v;nq.total++;const ok=n===nq.cur[1];if(ok)nq.score++;nq.res={ok,pick:n};render()},
   nqNext:()=>{nqNew();render();speak(nq.cur[0])},
   nqRepeat:()=>speak(nq.cur[0]),

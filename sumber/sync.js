@@ -105,7 +105,7 @@ async function sbAuthAction(kind){
       if(pass.length<6)throw new Error('Password minimal 6 karakter.');
       const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:location.origin+location.pathname}});
       if(error)throw error;
-      if(data.session){syncState.user=data.user;await syncNow('merge');return}
+      if(data.session){syncState.user=data.user;await syncNow('merge');if(parse().g==='login')location.hash='#home';return}
       syncState.msg='Akun dibuat. Cek email '+email+' untuk konfirmasi (jika diminta), lalu Masuk.';
     }else{
       if(!pass)throw new Error('Masukkan password untuk login.');
@@ -114,6 +114,7 @@ async function sbAuthAction(kind){
       syncState.user=data.user;
       syncState.busy=false;
       await syncNow('merge');
+      if(parse().g==='login')location.hash='#home';
       return;
     }
   }catch(err){

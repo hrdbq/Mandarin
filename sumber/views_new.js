@@ -14,6 +14,46 @@ applyTheme(themePref);
 function totalAllWords(){return [1,2,3,4].reduce((s,L)=>s+LVD[L].words.length,0)}
 function totalKnownWords(){return [1,2,3,4].reduce((s,L)=>s+knownCount(L),0)}
 
+let loginTab='login',showPass=false;
+function vLogin(){
+  if(typeof syncState!=='undefined'&&syncState.user){
+    return '<div class="max-w-md mx-auto mt-6 p-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)]">'
+      +'<div class="text-xs font-bold uppercase tracking-wider text-[var(--good)]">Sudah Masuk</div>'
+      +'<h2 class="mt-1 mb-2">Akun Terhubung</h2>'
+      +'<p class="text-sm text-[var(--muted)] mb-4">Login sebagai <b class="text-[var(--ink)]">'+esc(syncState.user.email||'')+'</b>. Progres &amp; Hafalan otomatis tersinkron ke cloud.</p>'
+      +'<div class="flex flex-wrap gap-2">'
+      +'<a href="#home" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--accent)] text-[var(--accent-ink)] no-underline">Ke Home</a>'
+      +'<a href="#profile" class="px-4 py-2 rounded-lg text-sm font-semibold border border-[var(--line-strong)] text-[var(--ink)] no-underline">Pengaturan Sync</a>'
+      +'</div></div>';
+  }
+  const tabs=[['login','Masuk'],['signup','Daftar Akun'],['magic','Magic Link']];
+  return '<div class="max-w-md mx-auto mt-4 p-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)]">'
+    +'<div class="flex items-center gap-2.5 mb-4">'
+    +'<span class="w-10 h-10 rounded-xl grid place-items-center bg-[var(--accent-soft)] text-[var(--accent)] font-bold hz text-xl">汉</span>'
+    +'<div><h2 class="m-0 text-lg">Akun Belajar HSK</h2><p class="text-xs text-[var(--muted)] m-0">Sinkronkan hafalan &amp; flashcards di laptop dan HP</p></div></div>'
+    +'<div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--surface-alt)] mb-4">'
+    +tabs.map(t=>'<button type="button" class="py-1.5 rounded-lg text-xs font-semibold border-0 cursor-pointer '
+      +(loginTab===t[0]?'bg-[var(--surface)] text-[var(--ink)] shadow-xs':'bg-transparent text-[var(--muted)]')
+      +'" data-act="loginTab" data-v="'+t[0]+'">'+t[1]+'</button>').join('')
+    +'</div>'
+    +'<form id="auth-form" class="flex flex-col gap-3">'
+    +'<div><label for="sb-email" class="block text-xs font-semibold mb-1">Email</label>'
+    +'<input id="sb-email" type="email" required autocomplete="email" placeholder="nama@email.com" class="w-full px-3 py-2.5 rounded-xl text-sm border border-[var(--line-strong)] bg-[var(--bg)] text-[var(--ink)]"></div>'
+    +(loginTab!=='magic'
+      ?'<div><label for="sb-pass" class="block text-xs font-semibold mb-1">Password</label>'
+        +'<div class="relative"><input id="sb-pass" type="'+(showPass?'text':'password')+'" required autocomplete="'+(loginTab==='signup'?'new-password':'current-password')+'" placeholder="'+(loginTab==='signup'?'Minimal 6 karakter':'Masukkan password')+'" class="w-full px-3 py-2.5 pr-16 rounded-xl text-sm border border-[var(--line-strong)] bg-[var(--bg)] text-[var(--ink)]">'
+        +'<button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-semibold px-2 py-1 rounded-md border-0 bg-transparent text-[var(--muted)] cursor-pointer" data-act="togglePass">'+(showPass?'Tutup':'Lihat')+'</button></div></div>'
+      :'<p class="text-xs text-[var(--muted)] m-0">Kami akan mengirim link sekali klik ke emailmu untuk masuk tanpa password.</p>')
+    +(typeof syncState!=='undefined'&&syncState.msg?'<div class="p-2.5 rounded-lg text-xs bg-[var(--surface-alt)] text-[var(--ink)]">'+esc(syncState.msg)+'</div>':'')
+    +'<button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] border-0 cursor-pointer mt-1"'+(typeof syncState!=='undefined'&&syncState.busy?' disabled':'')+'>'
+    +(typeof syncState!=='undefined'&&syncState.busy?'Memproses...':(loginTab==='login'?'Masuk':loginTab==='signup'?'Daftar Sekarang':'Kirim Magic Link'))+'</button>'
+    +'</form>'
+    +'<div class="mt-4 pt-3 border-t border-[var(--line)] flex justify-between items-center text-xs">'
+    +'<a href="#home" class="text-[var(--muted)] no-underline hover:text-[var(--ink)]">← Lanjut tanpa login</a>'
+    +'<span class="text-[var(--muted)]">Data lokal tetap tersimpan</span>'
+    +'</div></div>';
+}
+
 function vHome(){
   const tot=totalAllWords(),kn=totalKnownWords(),pct=tot?Math.round(kn/tot*100):0;
   let h='<section class="pagehead"><h1 class="hz" style="font-size:clamp(1.9rem,6vw,2.6rem)">汉语 Belajar HSK</h1>'
