@@ -45,7 +45,14 @@ function vBeranda(){
   h+='<a class="hubc" href="#pengenalan"><span class="g">始</span><div><h3>Pengenalan</h3><p>Cara belajar, nada, pinyin, dan dasar menulis Hanzi.</p></div></a>';
   h+='<a class="hubc" href="#hafalan"><span class="g">记</span><div><h3>Hafalan</h3><p>Kata hafalanmu sendiri: tambah, latihan menulis, dan flashcard.</p><p>'+mine.length+' kata</p></div></a>';
   [1,2,3,4].forEach(L=>{const t=LVD[L].words.length,k=knownCount(L);h+='<a class="hubc" href="#hsk'+L+'"><span class="g">'+['一','二','三','四'][L-1]+'</span><div><h3>HSK '+L+'</h3><p>'+lvTitle(L)+'</p><p>'+k+' / '+t+' kata hafal · '+Math.ceil(t/size)+' paket</p></div></a>'});
-  return h+'</div><p class="banner"><b>Soal standar.</b> HSK sedang berganti dari standar lama (150 / 300 / 600 kata) ke standar baru (300 / 500 / 1.000 kata kumulatif untuk level 1 sampai 3). HSK 1 sampai 3 di sini memakai daftar baru dari ringkasan Outline Resmi Desember 2025. HSK 4 memakai 1.584 entri dari file daftar kata yang kamu kirim.</p>';
+  return h+'</div><p class="banner"><b>Soal standar.</b> HSK sedang berganti dari standar lama (150 / 300 / 600 kata) ke standar baru (300 / 500 / 1.000 kata kumulatif untuk level 1 sampai 3). HSK 1 sampai 3 di sini memakai daftar baru dari ringkasan Outline Resmi Desember 2025. HSK 4 memakai 2.084 entri dari daftar kata inti dan tambahan resmi.</p>'
+    +'<section class="mt-5 p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">'
+    +'<div><h3 class="text-sm font-bold m-0">Backup &amp; Pulihkan Progres</h3><p class="text-xs text-[var(--muted)] mt-1 mb-0">Simpan kata hafalan, daftar Hafalan pribadi, dan pengaturan ke file JSON agar aman saat ganti browser atau perangkat.</p></div>'
+    +'<div class="flex flex-wrap items-center gap-2 shrink-0">'
+    +'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--line-strong)] bg-transparent text-[var(--ink)] cursor-pointer hover:bg-[var(--accent-soft)]" data-act="expProg">Export JSON</button>'
+    +'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--accent)] text-[var(--accent-ink)] border-0 cursor-pointer hover:opacity-90" data-act="impProg">Import JSON</button>'
+    +'<input type="file" id="impfile" accept=".json,application/json" class="hidden">'
+    +'</div></section><p id="backup-msg" class="text-xs text-[var(--muted)] mt-2 min-h-[1em]"></p>';
 }
 function vCara(){
   let h='<section class="pagehead"><div class="crumb"><span>Pengenalan</span></div><h2>Cara belajar</h2><p class="lead">Urutan yang disarankan, lalu gambaran tiga level.</p></section>';

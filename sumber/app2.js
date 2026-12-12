@@ -53,7 +53,41 @@ const ACT={
   mqRestart:()=>{const r=parse();mqStart(r.L,curPk());render()},
   nqAns:(b,v)=>{if(nq.res)return;const n=+v;nq.total++;const ok=n===nq.cur[1];if(ok)nq.score++;nq.res={ok,pick:n};render()},
   nqNext:()=>{nqNew();render();speak(nq.cur[0])},
-  nqRepeat:()=>speak(nq.cur[0])
+  nqRepeat:()=>speak(nq.cur[0]),
+  expProg:()=>{
+    const keys=['hsk.known','hsk.size','hsk.mine','hsk.mine.v','hsk.msize','hsk.chars','hsk.exs'];
+    const data={};
+    keys.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v)});
+    const blob=new Blob([JSON.stringify({app:'belajar-hsk',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='belajar-hsk-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    const m=$('#backup-msg');if(m)m.textContent='File backup berhasil diunduh ('+Object.keys(data).length+' data tersimpan).';
+  },
+  impProg:()=>{
+    const inp=$('#impfile');if(!inp)return;
+    inp.onchange=()=>{
+      const f=inp.files&&inp.files[0];if(!f)return;
+      const rd=new FileReader();
+      rd.onload=()=>{
+        try{
+          const parsed=JSON.parse(String(rd.result||''));
+          const payload=parsed&&parsed.data&&typeof parsed.data==='object'?parsed.data:parsed;
+          const allowed=['hsk.known','hsk.size','hsk.mine','hsk.mine.v','hsk.msize','hsk.chars','hsk.exs'];
+          let count=0;
+          allowed.forEach(k=>{if(k in payload){localStorage.setItem(k,JSON.stringify(payload[k]));count++}});
+          if(!count)throw new Error('Tidak ada data HSK yang valid di file ini.');
+          alert('Berhasil memulihkan '+count+' data progres. Halaman akan dimuat ulang.');
+          location.reload();
+        }catch(err){
+          const m=$('#backup-msg');if(m)m.textContent='Gagal import: '+(err&&err.message?err.message:'format JSON tidak valid.');
+        }
+      };
+      rd.readAsText(f);
+      inp.value='';
+    };
+    inp.click();
+  }
 };
 
 /* ---------- hafalan: kata yang kamu masukkan sendiri ---------- */
