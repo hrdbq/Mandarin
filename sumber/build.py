@@ -18,13 +18,12 @@ DATA_FILES = [
 ]
 
 NAV = [
-    ("beranda", "始", "Beranda", ""),
-    ("pengenalan", "引", "Pengenalan", "nada, pinyin, tulis"),
-    ("hsk1", "一", "HSK 1", "300 kata"),
-    ("hsk2", "二", "HSK 2", "200 entri"),
-    ("hsk3", "三", "HSK 3", "500 entri"),
-    ("hsk4", "四", "HSK 4", "2.084 entri"),
-    ("hafalan", "记", "Hafalan", "kata saya"),
+    ("home", "家", "Home", "Dashboard belajar harian"),
+    ("learn", "学", "Learn", "Materi dan learning path"),
+    ("vocabulary", "词", "Vocabulary", "Kosakata dan flashcards"),
+    ("practice", "练", "Practice", "Latihan dan evaluasi"),
+    ("progress", "进", "Progress", "Statistik dan perkembangan"),
+    ("profile", "设", "Profile", "Pengaturan dan preferensi"),
 ]
 
 
@@ -61,6 +60,7 @@ def build(include_n: bool = False) -> Path:
     nada = read_src("nada.js")
     app2 = read_src("app2.js").replace("%%NADA%%", nada)
     app3 = read_src("app3.js")
+    views_new = read_src("views_new.js")
     css = build_css()
 
     side_nav = "".join(
@@ -71,7 +71,6 @@ def build(include_n: bool = False) -> Path:
     bot_nav = "".join(
         f'<a href="#{h}" data-r="{h}"><span class="g" aria-hidden="true">{g}</span>{t}</a>'
         for h, g, t, s in NAV
-        if h != "beranda"
     )
 
     html = (
@@ -88,20 +87,20 @@ def build(include_n: bool = False) -> Path:
         '<body>\n'
         '<div class="app">'
         '<aside class="side">'
-        '<a class="brand" href="#beranda"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>'
+        '<a class="brand" href="#home"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>'
         f'<nav aria-label="Menu utama">{side_nav}</nav>'
         '<span class="count" id="count2"></span>'
         '</aside>'
         '<div style="min-width:0">'
         '<header class="top"><div class="wrap bar">'
-        '<a class="brand" href="#beranda"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>'
+        '<a class="brand" href="#home"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>'
         '<span class="count" id="count"></span>'
         '</div></header>'
         '<main class="wrap" id="view"></main>'
         '</div></div>'
         f'<nav class="bottom" aria-label="Menu utama"><div class="in">{bot_nav}</div></nav>\n'
         '<script>\n'
-        f"{vocab_chunks}(function(){{'use strict';\n{data_base}{pat}{app1}{app2}{app3}}})();\n"
+        f"{vocab_chunks}(function(){{'use strict';\n{data_base}{pat}{app1}{app2}{views_new}{app3}}})();\n"
         '</script>\n'
         '</body>\n'
         '</html>\n'

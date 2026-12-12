@@ -14,20 +14,31 @@ const toneChips=p=>p.split(' ').map(s=>{const t=toneOf(s);return '<span class="t
 %%NADA%%/* ---------- router ---------- */
 function parse(){
   const h=(location.hash||'').replace('#','');let m;
-  if((m=h.match(/^hsk([1-4])(?:-(daftar|pola|p(\d+)))?$/)))return {g:'hsk'+m[1],L:+m[1],sub:m[2]?(m[3]?'pkg':m[2]):'paket',n:m[3]?+m[3]:0};
-  if((m=h.match(/^hafalan(?:-(kartu|tulis))?$/)))return {g:'hafalan',sub:m[1]||'daftar'};
-  if((m=h.match(/^pengenalan(?:-(nada|pinyin|tulis))?$/)))return {g:'pengenalan',sub:m[1]||'cara'};
-  return {g:'beranda'};
+  if(!h||h==='home'||h==='beranda')return {g:'home',nav:'home'};
+  if(h==='learn')return {g:'learn',nav:'learn'};
+  if((m=h.match(/^vocabulary(?:-(daftar|hafalan|flashcards))?$/)))return {g:'vocabulary',nav:'vocabulary',sub:m[1]||'daftar'};
+  if((m=h.match(/^practice(?:-(kuis|nada|tulis))?$/)))return {g:'practice',nav:'practice',sub:m[1]||'kuis'};
+  if(h==='progress')return {g:'progress',nav:'progress'};
+  if(h==='profile')return {g:'profile',nav:'profile'};
+  if((m=h.match(/^hsk([1-4])(?:-(daftar|pola|p(\d+)))?$/)))return {g:'hsk'+m[1],nav:'learn',L:+m[1],sub:m[2]?(m[3]?'pkg':m[2]):'paket',n:m[3]?+m[3]:0};
+  if((m=h.match(/^hafalan(?:-(kartu|tulis))?$/)))return {g:'hafalan',nav:'vocabulary',sub:m[1]||'daftar'};
+  if((m=h.match(/^pengenalan(?:-(nada|pinyin|tulis))?$/)))return {g:'pengenalan',nav:'learn',sub:m[1]||'cara'};
+  return {g:'home',nav:'home'};
 }
 function pengTabs(cur){return '<nav class="subtabs" aria-label="Pengenalan">'+[['','Cara belajar','cara'],['-nada','Nada','nada'],['-pinyin','Pinyin','pinyin'],['-tulis','Tulis Hanzi','tulis']].map(t=>'<a href="#pengenalan'+t[0]+'"'+(cur===t[2]?' aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav>'}
 function render(){
   const r=parse();let h;
-  if(r.g==='beranda')h=vBeranda();
+  if(r.g==='home')h=vHome();
+  else if(r.g==='learn')h=vLearn();
+  else if(r.g==='vocabulary')h=vVocabulary(r);
+  else if(r.g==='practice')h=vPractice(r);
+  else if(r.g==='progress')h=vProgress();
+  else if(r.g==='profile')h=vProfile();
   else if(r.g==='pengenalan'){h=pengTabs(r.sub)+({cara:vCara,nada:vNada,pinyin:vPinyin,tulis:vTulisIntro}[r.sub])()}
   else if(r.g==='hafalan')h=vHafalan(r);
   else h=r.sub==='pkg'?vPkg(r):vLevel(r);
   $('#view').innerHTML=h;
-  document.querySelectorAll('[data-r]').forEach(a=>{if(a.dataset.r===r.g)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-r]').forEach(a=>{if(a.dataset.r===(r.nav||r.g))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#count').textContent=known.size+' kata hafal';
   document.title='Belajar HSK';
   if($('#pad'))mountPad();
@@ -50,7 +61,13 @@ const ACT={
   padClear:()=>{pad.strokes=[];render()},
   mqAns:(b,v)=>{if(mq.ans!==null)return;const q=mq.qs[mq.idx];mq.ans=+v;if(q.opts[mq.ans].hz===q.w.hz){mq.score++;known.add(q.w.k)}else{mq.wrong.push(q.w);known.delete(q.w.k)}saveKnown();render()},
   mqNext:()=>{mq.idx++;mq.ans=null;if(mq.idx>=mq.qs.length)mq.done=true;render()},
-  mqRestart:()=>{const r=parse();mqStart(r.L,curPk());render()},
+  mqRestart:()=>{const r=parse();if(r.g==='practice')startPracQuiz(pracLv,true);else mqStart(r.L,curPk());render()},
+  vocLv:(b,v)=>{vocLv=+v;store.set('hsk.voclv',vocLv);dl.q='';dl.tp='';render()},
+  pracLv:(b,v)=>{pracLv=+v;store.set('hsk.praclv',pracLv);startPracQuiz(pracLv,true);render()},
+  pracNew:()=>{startPracQuiz(pracLv,false);render()},
+  pracWMode:(b,v)=>{pracWriteMode=v;render()},
+  setTheme:(b,v)=>{applyTheme(v);render()},
+  setMsize:(b,v)=>{setMsize(+v)},
   nqAns:(b,v)=>{if(nq.res)return;const n=+v;nq.total++;const ok=n===nq.cur[1];if(ok)nq.score++;nq.res={ok,pick:n};render()},
   nqNext:()=>{nqNew();render();speak(nq.cur[0])},
   nqRepeat:()=>speak(nq.cur[0]),

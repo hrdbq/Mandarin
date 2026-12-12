@@ -96,5 +96,5 @@ function mqStart(L,pk){
     const o=shuffle(pool.filter(x=>x.hz!==w.hz&&x.id!==w.id)).slice(0,3);
     return {w,type:k%2?'id-hz':'hz-id',opts:shuffle([w].concat(o))};
   });
-  mq.idx=0;mq.score=0;mq.ans=null;mq.wrong=[];mq.done=false;mq.key=L+'-'+pk.n+'-'+size;
+  mq.idx=0;mq.score=0;mq.ans=null;mq.wrong=[];mq.done=false;mq.L=L;mq.key=L+'-'+(pk.n||'p')+'-'+size;
 }
