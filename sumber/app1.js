@@ -22,19 +22,21 @@ const spkBtn=(t,x)=>TTS?'<button class="icon" data-act="say" data-t="'+esc(t)+'"
 const chips=(cur,act,opts)=>'<div class="chips" role="group">'+opts.map(o=>'<button class="chip'+(cur===o[0]?' on':'')+'" data-act="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
 
 /* ---------- words ---------- */
-const TOPIC={sal:'Sapaan & sopan santun',org:'Orang & keluarga',tny:'Kata tanya & penunjuk',ang:'Angka & penggolong',wak:'Waktu',keg:'Kegiatan',mak:'Makanan & minuman',tmp:'Tempat & benda',skl:'Sekolah & pekerjaan',sif:'Sifat',alm:'Alam & cuaca',tbh:'Kata bantu & tata bahasa',lain:'Kosakata pilihan'};
+const TOPIC={sal:'Sapaan & sopan santun',org:'Orang & keluarga',tny:'Kata tanya & penunjuk',ang:'Angka & penggolong',wak:'Waktu',keg:'Kegiatan',mak:'Makanan & minuman',tmp:'Tempat & benda',skl:'Sekolah & pekerjaan',sif:'Sifat',alm:'Alam & cuaca',tbh:'Kata bantu & tata bahasa',ark:'Arah & posisi',wrn:'Warna & pakaian',tub:'Tubuh & kesehatan',olh:'Olahraga & hobi',trn:'Transportasi',lain:'Kosakata pilihan'};
 const TORD=Object.keys(TOPIC);
-const mk=a=>({hz:a[0],py:a[1],id:a[2],pos:a[3],tp:a[4],ex:a[5]?[a[5],a[6],a[7]]:null});
+const mk=(a,L)=>({hz:a[0],k:L>=3?a[0]+'@'+L:a[0],py:a[1],id:a[2],pos:a[3],tp:a[4],ex:a[5]?[a[5],a[6],a[7]]:null});
 function findEx(w){
   if(w.ex)return w.ex;
   for(const p of PAT){for(const e of p.ex){if(e[0].indexOf(w.hz)>=0)return e}}
   for(const d of DLG){for(const l of d.b){if(l[1].indexOf(w.hz)>=0)return [l[1],l[2],l[3]]}}
   return null;
 }
+const uq=ws=>{const c={};ws.forEach(w=>{c[w.k]=(c[w.k]||0)+1;if(c[w.k]>1)w.k+='#'+c[w.k]});return ws};
 const LVD={
-  1:{words:window.__W1.map(mk),full:true,target:300},
-  2:{words:VOCAB.filter(w=>w[3]===2).map(w=>mk([w[0],w[1],w[2],'','lain'])),full:false,target:500},
-  3:{words:VOCAB.filter(w=>w[3]===3).map(w=>mk([w[0],w[1],w[2],'','lain'])),full:false,target:1000}
+  1:{words:window.__W1.map(a=>mk(a,1)),full:true,target:300,cum:300},
+  2:{words:uq(window.__W2.map(a=>mk(a,2))),full:true,target:200,cum:500},
+  3:{words:uq(window.__W3.map(a=>mk(a,3))),full:true,target:500,cum:1000},
+  4:{words:window.__W4.map(a=>mk(a,4)),full:false,own:true,target:2084,cum:2000}
 };
 const pkgCache={};
 function pkgs(L){
@@ -48,7 +50,7 @@ function pkgs(L){
   }
   return pkgCache[key]=out;
 }
-const knownCount=L=>LVD[L].words.filter(w=>known.has(w.hz)).length;
+const knownCount=L=>LVD[L].words.filter(w=>known.has(w.k)).length;
 const chars=ws=>{const seen=new Set(),o=[];ws.forEach(w=>{const cs=Array.from(w.hz),sy=w.py.split(' ');cs.forEach((c,k)=>{if(/[一-鿿]/.test(c)&&!seen.has(c)){seen.add(c);o.push({c,py:sy.length===cs.length?sy[k]:w.py,id:w.id,from:w.hz})}})});return o};
 const hlEx=(s,hz)=>{const e=esc(s),h=esc(hz);return e.split(h).join('<span class="hl">'+h+'</span>')};
 

@@ -81,5 +81,6 @@ window.__W3=(window.__W3||[]).concat([
 ['蛋糕','dàn gāo','kue','kata benda','mak','生日的时候我们吃蛋糕。','Shēng rì de shí hou wǒ men chī dàn gāo.','Saat ulang tahun kami makan kue.'],
 ['当然','dāng rán','tentu saja','kata keterangan','tbh','当然可以。','Dāng rán kě yǐ.','Tentu boleh.'],
 ['到处','dào chù','di mana-mana','kata keterangan','tbh','到处都是人。','Dào chù dōu shì rén.','Di mana-mana ada orang.'],
-['得','dé / děi','memperoleh; harus','kata kerja','keg','你得多休息。','Nǐ děi duō xiū xi.','Kamu harus lebih banyak istirahat.']
+['得','dé','memperoleh, mendapat','kata kerja','keg','他得了第一名。','Tā dé le dì yī míng.','Dia meraih juara pertama.'],
+['得','děi','harus','kata kerja bantu','tbh','你得多休息。','Nǐ děi duō xiū xi.','Kamu harus lebih banyak istirahat.']
 ]);

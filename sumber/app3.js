@@ -1,14 +1,3 @@
-
-/* ---------- hafalan: kata yang kamu masukkan sendiri ---------- */
-let mine=store.get('hsk.mine',[]);if(!Array.isArray(mine))mine=[];
-const saveMine=()=>store.set('hsk.mine',mine);
-const mui={q:'',sel:0,del:'',hw:'',sug:[]};
-const fc={sig:'',q:[],flip:false,mode:'hz',ok:0,miss:0,total:0,done:false};
-const HANRE=/[一-鿿]/;
-const mkey=w=>'m:'+w.hz+'|'+w.py;
-const hasMine=w=>mine.some(m=>m.k===mkey(w));
-const spy=s=>String(s).toLowerCase().replace(/u:/g,'v').normalize('NFD').replace(/u\u0308/g,'v').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
-let ALLW=null;
 function allWords(){
   if(ALLW)return ALLW;
   ALLW=[];const seen=new Set();
@@ -30,6 +19,7 @@ function suggHtml(){
   const q=mui.q.trim();
   if(!q){mui.sug=[];return '<p class="muted note">Ketik hanzi (misalnya 学习) atau pinyin (misalnya xuexi atau xué xí). Tanda nada boleh dikosongkan.</p>'}
   const r=msearch(q);mui.sug=r;let h='';
+  if(r.length&&hasMine(r[0].w))h+='<p class="note dupn" role="status"><b>'+esc(r[0].w.hz)+'</b> sudah ada di daftarmu, jadi tidak ditambahkan lagi.</p>';
   if(r.length)h+='<div class="sugl">'+r.map((x,i)=>{const have=hasMine(x.w);return '<button class="sug'+(have?' have':'')+'" data-act="mAdd" data-v="'+i+'"'+(have?' disabled':'')+'><span class="hz">'+esc(x.w.hz)+'</span><span><b class="pinyin">'+py(x.w.py)+'</b><br><span class="muted">'+esc(x.w.id)+'</span></span><span class="sg">'+(have?'Sudah ada':'Tambah')+'</span></button>'}).join('')+'</div>';
   if(HANRE.test(q)){
     const hz=hanOnly(q);
@@ -39,17 +29,30 @@ function suggHtml(){
 }
 function addMine(m){
   if(mine.some(x=>x.k===m.k))return;
-  mine.unshift(m);saveMine();mui.q='';render();
+  mine.push(m);saveMine();mui.q='';render();autoGen(m);
   const i=$('#addq');if(i)i.focus();
 }
 function hafTabs(cur){return '<nav class="subtabs" aria-label="Hafalan">'+[['','Daftar','daftar'],['-kartu','Flashcard','kartu'],['-tulis','Tulis','tulis']].map(t=>'<a href="#hafalan'+t[0]+'"'+(cur===t[2]?' aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav>'}
 function vHafalan(r){
   return '<section class="pagehead"><h2>Hafalan</h2><p class="muted">Masukkan sendiri kata yang sudah kamu hafal. Tiap kata otomatis menjadi flashcard dan bisa dipakai untuk latihan menulis hanzi.</p></section>'+hafTabs(r.sub)+(r.sub==='daftar'?vMineList():r.sub==='kartu'?vFlash():vMineWrite());
 }
+function mcardHtml(m,i){
+  const inner='<span class="mno">'+(i+1)+'</span><span class="hz">'+esc(m.hz)+'</span><span class="pinyin">'+py(m.py||'')+'</span><span class="muted">'+esc(m.id||'')+'</span>';
+  if(!mui.ord)return '<a class="mcard" href="#hafalan-tulis" data-act="mOpen" data-v="'+i+'">'+inner+'</a>';
+  let opts='';for(let g=0;g<grpN();g++)opts+='<option value="'+g+'"'+(g===grpOf(i)?' selected':'')+'>Hari '+(g+1)+'</option>';
+  return '<div class="mcard ord">'+inner+'<div class="row mctl"><button class="btn" data-act="mMove" data-v="'+i+'|-1" aria-label="Geser '+esc(m.hz)+' ke atas"'+(i===0?' disabled':'')+'>↑</button><button class="btn" data-act="mMove" data-v="'+i+'|1" aria-label="Geser '+esc(m.hz)+' ke bawah"'+(i===mine.length-1?' disabled':'')+'>↓</button><select class="msel" data-i="'+i+'" aria-label="Pindahkan '+esc(m.hz)+' ke hari">'+opts+'</select></div></div>';
+}
 function vMineList(){
   let h='<div class="addbox"><label class="lbl" for="addq">Tambah kata</label><input id="addq" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik hanzi atau pinyin" value="'+esc(mui.q)+'"><div id="sugg">'+suggHtml()+'</div></div>';
   if(!mine.length)return h+'<div class="empty">Belum ada kata. Ketik hanzi atau pinyin di atas, lalu pilih kata yang muncul.</div>';
-  return h+'<div class="row split"><b>'+mine.length+' kata</b><span class="muted note">Klik kata untuk latihan menulis</span></div><div class="mgrid">'+mine.map((m,i)=>'<a class="mcard" href="#hafalan-tulis" data-act="mOpen" data-v="'+i+'"><span class="hz">'+esc(m.hz)+'</span><span class="pinyin">'+py(m.py||'')+'</span><span class="muted">'+esc(m.id||'')+'</span></a>').join('')+'</div>';
+  h+='<div class="msetup"><div class="row split"><b>'+mine.length+' kata dalam '+grpN()+' hari</b><button class="btn'+(mui.ord?' primary':'')+'" data-act="mOrd" aria-pressed="'+!!mui.ord+'">'+(mui.ord?'Selesai mengatur':'Atur urutan')+'</button></div>';
+  h+='<div class="row"><span class="muted note">Kata per hari</span>'+chips(msize,'mSize',[5,10,15,20].map(n=>[n,String(n)]))+'<label class="muted note">Lainnya <input id="msz" class="sear" type="number" min="1" max="50" value="'+msize+'" aria-label="Jumlah kata per hari" style="width:4.5rem"></label></div>';
+  h+='<p class="muted note">Kata baru masuk di akhir. '+(mui.ord?'Geser kata dengan tombol panah, atau pilih hari tujuannya. Kata di batas hari akan ikut bergeser ke hari sebelah.':'Klik kata untuk latihan menulis.')+'</p></div>';
+  for(let g=0;g<grpN();g++){
+    const a=g*msize,b=Math.min(mine.length,a+msize);
+    h+='<section class="mgroup"><div class="row split"><h3>Hari '+(g+1)+' <span class="muted note">kata '+(a+1)+'–'+b+'</span></h3><div class="row"><a class="btn" href="#hafalan-kartu" data-act="mGrpCard" data-v="'+g+'">Flashcard</a><a class="btn" href="#hafalan-tulis" data-act="mOpen" data-v="'+a+'">Tulis</a></div></div><div class="mgrid">'+mine.slice(a,b).map((m,j)=>mcardHtml(m,a+j)).join('')+'</div></section>';
+  }
+  return h;
 }
 function vMineWrite(){
   if(!mine.length)return '<div class="empty">Belum ada kata. Tambahkan dulu di <a href="#hafalan">Daftar</a>.</div>';
@@ -57,12 +60,17 @@ function vMineWrite(){
   const m=mine[mui.sel],key='m-'+m.k;
   if(pad.src!==key){pad.src=key;pad.list=chars([{hz:m.hz,py:m.py||'',id:m.id||''}]);pad.i=0;pad.strokes=[]}
   if(!pad.list.length)return '<div class="empty">Kata ini tidak berisi hanzi.</div>';
-  let h='<div class="wpick" role="group" aria-label="Pilih kata">'+mine.map((x,i)=>'<button class="'+(i===mui.sel?'on':'')+'" data-act="mSel" data-v="'+i+'" aria-label="Kata '+esc(x.hz)+'">'+esc(x.hz)+'</button>').join('')+'</div>';
-  h+='<div class="row split"><div><span class="hz" style="font-size:1.6rem">'+esc(m.hz)+'</span> <span class="pinyin">'+py(m.py||'')+'</span><div class="muted">'+esc(m.id||'')+'</div></div><div class="row"><button class="btn" data-act="mStep" data-v="-1" aria-label="Kata sebelumnya">Sebelumnya</button><button class="btn" data-act="mStep" data-v="1" aria-label="Kata berikutnya">Berikutnya</button></div></div>';
+  const gi=grpOf(mui.sel),ga=gi*msize,gb=Math.min(mine.length,ga+msize);
+  let gopts='';for(let g=0;g<grpN();g++)gopts+='<option value="'+g+'"'+(g===gi?' selected':'')+'>Hari '+(g+1)+'</option>';
+  let h='<div class="row"><label class="muted note" for="tgrp">Hari</label><select id="tgrp" class="msel">'+gopts+'</select><span class="muted note">kata '+(ga+1)+'–'+gb+' dari '+mine.length+'</span></div>';
+  h+='<div class="wpick" role="group" aria-label="Pilih kata">'+mine.slice(ga,gb).map((x,j)=>{const i=ga+j;return '<button class="'+(i===mui.sel?'on':'')+'" data-act="mSel" data-v="'+i+'" aria-label="Kata '+esc(x.hz)+'">'+esc(x.hz)+'</button>'}).join('')+'</div>';
+  h+='<div class="row split"><div><span class="hz" style="font-size:1.6rem">'+hzSp(m.hz,m.py,'')+'</span> <span class="pinyin">'+py(m.py||'')+'</span><div class="muted">'+esc(m.id||'')+'</div></div><div class="row"><button class="btn" data-act="mStep" data-v="-1" aria-label="Kata sebelumnya">Sebelumnya</button><button class="btn" data-act="mStep" data-v="1" aria-label="Kata berikutnya">Berikutnya</button></div></div>';
   h+=padHtml();
   h+='<div class="row"><button class="btn'+(mui.hw==='anim'?' primary':'')+'" data-act="mHw" data-v="anim">Lihat urutan goresan</button><button class="btn'+(mui.hw==='quiz'?' primary':'')+'" data-act="mHw" data-v="quiz">Tes urutan goresan</button>'+(mui.hw?'<button class="btn" data-act="mHw" data-v="">Tutup</button>':'')+'</div>';
   if(mui.hw)h+='<div class="hwbox"><div id="hw" class="hwc"></div><p class="note" id="hwmsg">Memuat urutan goresan…</p></div>';
-  if(m.ex)h+='<div class="use"><div class="ex" style="border:0;padding:0"><div class="txt"><div class="hz">'+hlEx(m.ex[0],m.hz)+'</div><div class="pinyin">'+py(m.ex[1])+'</div><div class="muted">'+esc(m.ex[2])+'</div></div>'+spkBtn(m.ex[0])+'</div></div>';
+  if(m.ex)h+='<div class="use"><div class="ex" style="border:0;padding:0"><div class="txt"><div class="hz">'+hzSp(m.ex[0],m.ex[1],m.hz)+'</div><div class="pinyin">'+py(m.ex[1])+'</div><div class="muted">'+esc(m.ex[2])+'</div></div>'+spkBtn(m.ex[0])+'</div></div>';
+  h+='<section class="exs"><h3>Contoh kalimat HSK 1–6</h3><div id="exbox">'+exsHtml(m)+'</div></section>';
+  h+='<div id="chp">'+chpHtml()+'</div>';
   h+=mui.del===m.k?'<div class="row"><span>Hapus '+esc(m.hz)+' dari daftar hafalan?</span><button class="btn warn" data-act="mDelYes">Ya, hapus</button><button class="btn" data-act="mDelNo">Batal</button></div>':'<div class="row"><button class="btn" data-act="mDel">Hapus dari daftar</button></div>';
   return h;
 }
@@ -95,12 +103,15 @@ function mountHW(){
   });
 }
 function fcStart(sig){
-  fc.sig=sig;fc.q=shuffle(mine.map(m=>m.k));fc.flip=false;fc.ok=0;fc.miss=0;fc.total=mine.length;fc.done=false;
+  const dk=deckOf();fc.sig=sig;fc.q=shuffle(dk.map(m=>m.k));fc.flip=false;fc.ok=0;fc.miss=0;fc.total=dk.length;fc.done=false;
 }
 function vFlash(){
   if(!mine.length)return '<div class="empty">Belum ada kartu. Tambahkan kata di <a href="#hafalan">Daftar</a>, dan kartunya otomatis muncul di sini.</div>';
-  const sig=mine.map(m=>m.k).join(',');if(fc.sig!==sig)fcStart(sig);
-  let h=chips(fc.mode,'fcMode',[['hz','Depan: hanzi'],['id','Depan: arti']]);
+  if(mui.grp>=grpN())mui.grp=-1;
+  const sig=mui.grp+':'+deckOf().map(m=>m.k).join(',');if(fc.sig!==sig)fcStart(sig);
+  let fopts='<option value="-1"'+(mui.grp<0?' selected':'')+'>Semua kata ('+mine.length+')</option>';
+  for(let g=0;g<grpN();g++)fopts+='<option value="'+g+'"'+(g===mui.grp?' selected':'')+'>Hari '+(g+1)+' (kata '+(g*msize+1)+'–'+Math.min(mine.length,(g+1)*msize)+')</option>';
+  let h='<div class="row"><label class="muted note" for="fgrp">Kartu dari</label><select id="fgrp" class="msel">'+fopts+'</select></div>'+chips(fc.mode,'fcMode',[['hz','Depan: hanzi'],['id','Depan: arti']]);
   if(fc.done)return h+'<div class="qbox"><div class="score">'+fc.total+' kartu selesai</div><p class="muted">'+(fc.miss?'Kamu sempat lupa '+fc.miss+' kali dan mengulangnya sampai ingat.':'Semua kartu langsung kamu ingat.')+'</p><div class="row"><button class="btn primary" data-act="fcAgain">Ulangi dari awal</button></div></div>';
   const m=mine.find(x=>x.k===fc.q[0]);
   const front=fc.mode==='hz'?'<span class="fh">'+esc(m.hz)+'</span>':'<span class="fi">'+esc(m.id||'(arti belum diisi)')+'</span>';
@@ -109,27 +120,154 @@ function vFlash(){
   h+='<div class="row">'+spkBtn(m.hz)+(fc.flip?'<button class="btn warn" data-act="fcLupa">Lupa</button><button class="btn primary" data-act="fcIngat">Ingat</button>':'<button class="btn primary" data-act="fcFlip">Balik kartu</button>')+'</div>';
   return h;
 }
+
+/* ---------- contoh kalimat HSK 1-6 (lewat Claude) dan arti per hanzi ---------- */
+let exs=store.get('hsk.exs',{});if(!exs||typeof exs!=='object')exs={};
+let chd=store.get('hsk.chars',{});if(!chd||typeof chd!=='object')chd={};
+const gen={avail:undefined,st:{},stop:false,chain:Promise.resolve()};
+let chinfo=null,SMP;
+async function getSample(){
+  if(SMP!==undefined)return SMP;
+  try{SMP=(window.claude&&typeof window.claude.use==='function')?await window.claude.use('sample'):null}catch(e){SMP=null}
+  gen.avail=!!SMP;return SMP;
+}
+const syl=t=>String(t).replace(/[.,?!;:，。？！、]/g,' ').split(/\s+/).filter(Boolean);
+function hzSp(hz,pys,target){
+  const cs=Array.from(hz),sy=pys?syl(pys):[],han=cs.filter(c=>HANRE.test(c)).length,ok=sy.length===han;
+  const hit=new Array(cs.length).fill(false);
+  if(target){const t=Array.from(target);for(let i=0;i+t.length<=cs.length;i++){let m=true;for(let j=0;j<t.length;j++)if(cs[i+j]!==t[j]){m=false;break}if(m){for(let j=0;j<t.length;j++)hit[i+j]=true;i+=t.length-1}}}
+  let k=0;
+  return cs.map((c,i)=>{if(!HANRE.test(c))return esc(c);const sy1=ok?sy[k]:'';k++;return '<button class="hzc'+(hit[i]?' t':'')+'" data-act="hzInfo" data-v="'+esc(c+'|'+sy1)+'" aria-label="Arti hanzi '+esc(c)+'">'+esc(c)+'</button>'}).join('');
+}
+let CHL=null;
+function charInfo(c){
+  if(!CHL){CHL={};[1,2,3,4].forEach(L=>LVD[L].words.forEach(w=>{if(Array.from(w.hz).length===1&&!CHL[w.hz])CHL[w.hz]={py:w.py,id:w.id}}))}
+  return CHL[c]||chd[c]||null;
+}
+function chpHtml(){
+  if(!chinfo)return '';
+  const c=chinfo.c,inf=charInfo(c),s=chinfo.s||(inf&&inf.py)||'';
+  const w=mine[mui.sel],part=w&&w.hz.indexOf(c)>=0?w:null;
+  const others=allWords().filter(x=>Array.from(x.w.hz).length>1&&x.w.hz.indexOf(c)>=0&&(!part||x.w.hz!==part.hz)).slice(0,6);
+  let h='<div class="chpanel" role="dialog" aria-label="Arti hanzi '+esc(c)+'"><button class="icon chx" data-act="hzClose" aria-label="Tutup">×</button><div class="chrow"><span class="hz chbig">'+esc(c)+'</span><div><div class="pinyin">'+(s?py(s):'')+'</div><div>'+(inf?esc(inf.id):'<span class="muted">Arti hanzi ini sendiri belum ada di daftar.</span>')+'</div></div>'+spkBtn(c)+'</div>';
+  if(!inf&&gen.avail&&!gen.denied)h+='<div class="row"><button class="btn" data-act="hzAsk"'+(chinfo.busy?' disabled':'')+'>'+(chinfo.busy?'Mencari arti…':'Cari arti dengan Claude')+'</button></div>';
+  if(chinfo.err)h+='<p class="note muted">'+esc(chinfo.err)+'</p>';
+  if(part)h+='<p class="note"><b>Dalam kata '+esc(part.hz)+'</b>'+(part.py?' ('+esc(part.py)+')':'')+': '+esc(part.id||'')+'</p>';
+  if(others.length)h+='<div class="note muted">Kata lain dengan '+esc(c)+'</div><div class="chws">'+others.map(x=>'<span class="chw"><span class="hz">'+esc(x.w.hz)+'</span> <span class="muted">'+esc(x.w.id.split(/[;,]/)[0])+'</span></span>').join('')+'</div>';
+  return h+'</div>';
+}
+const setChp=()=>{const el=$('#chp');if(el)el.innerHTML=chpHtml()};
+function exsHtml(m){
+  const list=exs[m.k],st=gen.st[m.k];
+  let h='';
+  if(list&&list.length)h+='<div class="exl">'+list.map(e=>'<div class="exr"><span class="lvb">HSK '+e.lv+'</span><div class="txt"><div class="hz">'+hzSp(e.hz,e.py,m.hz)+'</div><div class="pinyin">'+py(e.py)+'</div><div class="muted">'+esc(e.id)+'</div></div>'+spkBtn(e.hz)+'</div>').join('')+'</div><p class="note muted">Klik hanzi mana pun untuk melihat artinya. Kalimat ditulis oleh Claude dan belum dicek penutur asli.</p>';
+  if(st==='run')return h+'<p class="note">Claude sedang menulis contoh kalimat. Biasanya perlu setengah menit.</p>';
+  if(st&&st.indexOf('err:')===0){
+    const code=st.slice(4);
+    h+='<p class="note muted">'+(code==='not_granted'?'Izin untuk memakai Claude ditolak, jadi contoh kalimat tidak bisa dibuat.':code==='rate_limited'?'Terlalu banyak permintaan. Coba lagi sebentar lagi.':code==='bad'?'Hasil dari Claude kurang rapi. Coba buat ulang.':'Contoh kalimat belum berhasil dibuat.')+'</p>';
+  }
+  if(gen.avail===false)return h+(list?'':'<p class="note muted">Contoh kalimat HSK 1–6 hanya bisa dibuat saat halaman dibuka di Claude.</p>');
+  if(gen.denied&&!list)return h;
+  return h+'<div class="row"><button class="btn'+(list?'':' primary')+'" data-act="exGen">'+(list?'Buat ulang contoh':'Buat contoh kalimat HSK 1–6')+'</button></div>';
+}
+function refreshEx(k){const w=mine[mui.sel];const el=$('#exbox');if(el&&w&&w.k===k)el.innerHTML=exsHtml(w)}
+function exPrompt(m){
+  return 'Kamu membantu pelajar Indonesia belajar bahasa Mandarin.\nKata target: "'+m.hz+'" (pinyin: '+(m.py||'belum diisi')+'; arti: '+(m.id||'belum diisi')+').\n\n'
+  +'Tulis 6 kalimat contoh yang memuat kata target persis seperti tertulis, satu untuk tiap level HSK 1 sampai 6. Makin tinggi levelnya, kalimat makin panjang dan tata bahasa serta kosakatanya makin maju (HSK 1 sangat sederhana, HSK 6 kompleks dan agak formal). Kosakata selain kata target sebaiknya tidak melebihi level kalimatnya. Jika kata target sendiri tergolong sulit, tetap buat kalimat level rendah sesederhana mungkin.\n'
+  +'Aturan pinyin kalimat: huruf pertama kapital, tiap suku kata dipisah spasi, tanda nada ditulis, tanda baca ASCII menempel pada suku kata sebelumnya, dan jumlah suku kata sama dengan jumlah hanzi. Terjemahan dalam Bahasa Indonesia yang wajar.\n'
+  +'Lalu daftar semua hanzi unik yang muncul pada kata target dan keenam kalimat: pinyin satu suku kata dan arti Bahasa Indonesia singkat dari hanzi itu sendiri sebagai karakter.\n'
+  +'Balas HANYA dengan JSON, tanpa teks lain, bentuknya: {"sentences":[{"lv":1,"hz":"...","py":"...","id":"..."}],"chars":[{"c":"学","py":"xué","id":"belajar"}]}';
+}
+function exClean(m,d){
+  const out=[];
+  (d&&Array.isArray(d.sentences)?d.sentences:[]).forEach(e=>{
+    if(!e||typeof e.hz!=='string'||typeof e.py!=='string'||typeof e.id!=='string')return;
+    const lv=Math.round(+e.lv);if(!(lv>=1&&lv<=6))return;
+    if(e.hz.indexOf(m.hz)<0)return;
+    const han=Array.from(e.hz).filter(c=>HANRE.test(c)).length;
+    if(syl(e.py).length!==han)return;
+    if(out.some(o=>o.lv===lv))return;
+    out.push({lv,hz:e.hz,py:e.py.trim(),id:e.id.trim()});
+  });
+  out.sort((a,b)=>a.lv-b.lv);
+  return out;
+}
+async function genEx(m){
+  const smp=await getSample();
+  if(!smp){gen.avail=false;refreshEx(m.k);return}
+  gen.st[m.k]='run';refreshEx(m.k);
+  try{
+    const d=await smp.json(exPrompt(m),{modelTier:'default'});
+    const list=exClean(m,d);
+    if(list.length<3)throw {code:'bad'};
+    exs[m.k]=list;store.set('hsk.exs',exs);
+    (d.chars||[]).forEach(x=>{if(x&&typeof x.c==='string'&&Array.from(x.c).length===1&&HANRE.test(x.c)&&typeof x.id==='string'&&x.id&&!charInfo(x.c))chd[x.c]={py:String(x.py||''),id:x.id}});
+    store.set('hsk.chars',chd);
+    delete gen.st[m.k];
+  }catch(e){
+    const code=(e&&e.code)||'x';
+    gen.st[m.k]='err:'+code;
+    if(code==='not_granted')gen.denied=true;
+  }
+  refreshEx(m.k);
+}
+function autoGen(m){
+  if(gen.denied||gen.avail===false||exs[m.k])return;
+  gen.chain=gen.chain.then(()=>(gen.denied||exs[m.k])?null:genEx(m)).catch(()=>{});
+}
+setTimeout(()=>{getSample().then(()=>{const el=$('#exbox'),w=mine[mui.sel];if(el&&w)el.innerHTML=exsHtml(w)})},0);
+function setMsize(n){n=Math.round(n);if(!(n>=1&&n<=50))return render();msize=n;store.set('hsk.msize',n);mui.grp=-1;if(mui.sel>=mine.length)mui.sel=0;render()}
+function moveToDay(i,d){reorder(()=>{const it=mine.splice(i,1)[0];mine.splice(Math.min((d+1)*msize-1,mine.length),0,it)});render()}
 Object.assign(ACT,{
-  mAdd:(b,v)=>{const x=mui.sug[+v];if(x)addMine({k:mkey(x.w),hz:x.w.hz,py:x.w.py,id:x.w.id,ex:x.w.ex,L:x.L});if(x){known.add(x.w.k);saveKnown();$('#count').textContent=known.size+' kata hafal'}},
+  mAdd:(b,v)=>{const x=mui.sug[+v];if(!x)return;known.add(x.w.k);saveKnown();addMine({k:mkey(x.w),hz:x.w.hz,py:x.w.py,id:x.w.id,ex:x.w.ex,L:x.L})},
   mAddC:()=>{const hz=hanOnly(mui.q);if(!hz)return;const p=($('#cpy')||{value:''}).value.trim(),i=($('#cid')||{value:''}).value.trim();addMine({k:'u:'+hz,hz,py:p,id:i,ex:null,L:0})},
-  mOpen:(b,v)=>{mui.sel=+v;mui.del='';mui.hw=''},
-  mSel:(b,v)=>{mui.sel=+v;mui.del='';mui.hw='';render()},
-  mStep:(b,v)=>{mui.sel=(mui.sel+ +v+mine.length)%mine.length;mui.del='';mui.hw='';render()},
+  mOrd:()=>{mui.ord=!mui.ord;render()},
+  mSize:(b,v)=>{setMsize(+v)},
+  mMove:(b,v)=>{const [i,d]=v.split('|').map(Number),j=i+d;if(j<0||j>=mine.length)return;reorder(()=>{const t=mine[i];mine[i]=mine[j];mine[j]=t});render()},
+  mGrpCard:(b,v)=>{mui.grp=+v},
+  mOpen:(b,v)=>{chinfo=null;mui.sel=+v;mui.del='';mui.hw=''},
+  mSel:(b,v)=>{chinfo=null;mui.sel=+v;mui.del='';mui.hw='';render()},
+  mStep:(b,v)=>{chinfo=null;mui.sel=(mui.sel+ +v+mine.length)%mine.length;mui.del='';mui.hw='';render()},
   mHw:(b,v)=>{mui.hw=v;render()},
   mDel:()=>{mui.del=mine[mui.sel].k;render()},
   mDelNo:()=>{mui.del='';render()},
-  mDelYes:()=>{mine.splice(mui.sel,1);saveMine();mui.del='';mui.hw='';pad.src='';if(mui.sel>=mine.length)mui.sel=Math.max(0,mine.length-1);render()},
+  mDelYes:()=>{const dm=mine[mui.sel];if(dm){delete exs[dm.k];store.set('hsk.exs',exs)}mine.splice(mui.sel,1);saveMine();chinfo=null;mui.del='';mui.hw='';pad.src='';if(mui.sel>=mine.length)mui.sel=Math.max(0,mine.length-1);render()},
   fcMode:(b,v)=>{fc.mode=v;fc.flip=false;render()},
   fcFlip:()=>{fc.flip=!fc.flip;render()},
   fcIngat:()=>{fc.q.shift();fc.ok++;fc.flip=false;if(!fc.q.length)fc.done=true;render()},
   fcLupa:()=>{fc.q.push(fc.q.shift());fc.miss++;fc.flip=false;render()},
-  fcAgain:()=>{fcStart(fc.sig);render()}
+  fcAgain:()=>{fcStart(fc.sig);render()},
+  hzInfo:(b,v)=>{const i=v.indexOf('|');chinfo={c:v.slice(0,i),s:v.slice(i+1)};setChp()},
+  hzClose:()=>{chinfo=null;setChp()},
+  hzAsk:async()=>{
+    if(!chinfo||chinfo.busy)return;const c=chinfo.c;chinfo.busy=true;chinfo.err='';setChp();
+    try{
+      const smp=await getSample();if(!smp)throw {code:'na'};
+      const d=await smp.json('Beri pinyin (satu suku kata, pembacaan paling umum) dan arti singkat Bahasa Indonesia dari hanzi tunggal "'+c+'" sebagai karakter. Balas HANYA JSON: {"py":"...","id":"..."}',{modelTier:'quick'});
+      if(d&&typeof d.id==='string'&&d.id){chd[c]={py:String(d.py||''),id:d.id};store.set('hsk.chars',chd)}else throw {code:'bad'};
+      if(chinfo&&chinfo.c===c)chinfo.busy=false;
+    }catch(e){if(chinfo&&chinfo.c===c){chinfo.busy=false;chinfo.err=(e&&e.code==='not_granted')?'Izin untuk memakai Claude ditolak.':'Arti belum berhasil dicari.'}}
+    setChp();
+  },
+  exGen:()=>{const m=mine[mui.sel];if(!m)return;delete gen.st[m.k];gen.chain=gen.chain.then(()=>genEx(m)).catch(()=>{});refreshEx(m.k);gen.st[m.k]='run';refreshEx(m.k)}
 });
 $('#view').addEventListener('input',e=>{if(e.target.id==='addq'){mui.q=e.target.value;const el=$('#sugg');if(el)el.innerHTML=suggHtml()}});
 $('#view').addEventListener('keydown',e=>{
   if(e.target.id==='addq'&&e.key==='Enter'&&!e.isComposing){
     e.preventDefault();
-    const x=mui.sug.find(s=>!hasMine(s.w));
-    if(x)ACT.mAdd(null,String(mui.sug.indexOf(x)));
+    const x=mui.sug[0];
+    if(x&&!hasMine(x.w))ACT.mAdd(null,'0');
   }
 });
+$('#view').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.classList.contains('msel')&&t.dataset.i!==undefined)moveToDay(+t.dataset.i,+t.value);
+  else if(t.id==='msz')setMsize(+t.value);
+  else if(t.id==='fgrp'){mui.grp=+t.value;render()}
+  else if(t.id==='tgrp'){chinfo=null;mui.sel=Math.min(+t.value*msize,mine.length-1);mui.del='';mui.hw='';render()}
+});
+
+$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a)a(b,b.dataset.v)});
+$('#view').addEventListener('input',e=>{if(e.target.id==='sear'){dl.q=e.target.value;const r=parse(),el=$('#dlist');if(el)el.innerHTML=dlistHtml(r.L)}});
+render();
+

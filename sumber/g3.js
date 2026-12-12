@@ -67,7 +67,7 @@ window.__W4=(window.__W4||[]).concat([
 ['伞','sǎn','payung','','tmp','外面下雨，带把伞吧。','Wài miàn xià yǔ, dài bǎ sǎn ba.','Di luar hujan, bawalah payung.'],
 ['上网','shàng wǎng','berselancar di internet','','keg','我每天上网看新闻。','Wǒ měi tiān shàng wǎng kàn xīn wén.','Setiap hari saya membaca berita di internet.'],
 ['生气','shēng qì','marah','','keg','他生气地走了。','Tā shēng qì de zǒu le.','Dia pergi dengan marah.'],
-['声音','shēng yīn','suara','','tbh','请小声一点儿，别影响别人。','Qǐng xiǎo shēng yì diǎnr, bié yǐng xiǎng bié ren.','Tolong pelankan suara, jangan mengganggu orang lain.'],
+['声音','shēng yīn','suara','','tbh','你的声音很好听。','Nǐ de shēng yīn hěn hǎo tīng.','Suaramu enak didengar.'],
 ['世界','shì jiè','dunia','','tmp','世界很大，我想去看看。','Shì jiè hěn dà, wǒ xiǎng qù kàn kan.','Dunia ini luas, saya ingin melihatnya.'],
 ['瘦','shòu','kurus','','sif','她比以前瘦多了。','Tā bǐ yǐ qián shòu duō le.','Dia jauh lebih kurus dari dulu.'],
 ['舒服','shū fu','nyaman','','sif','这张床很舒服。','Zhè zhāng chuáng hěn shū fu.','Tempat tidur ini nyaman.'],

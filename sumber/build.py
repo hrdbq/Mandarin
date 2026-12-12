@@ -1,25 +1,97 @@
-import re
-old = open('/home/claude/belajar-hsk.html', encoding='utf-8').read()
-css = re.search(r'<style>(.*?)</style>', old, re.S).group(1)
-js = re.search(r'<script>(.*)</script>', old, re.S).group(1)
-data = js[js.index('const VOCAB='):js.index('const CHARS=')]
-nada = js[js.index('function tonePath'):js.index('/* ---------- router')]
-extra = open('extra.css', encoding='utf-8').read()
-files = ['d1', 'd2', 'd3', 'e1', 'e2', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'g1', 'g2', 'g3', 'h1', 'h2', 'g4', 'g5']
-d = ''.join(open(f + '.js', encoding='utf-8').read() for f in files)
-app = open('app1.js', encoding='utf-8').read() + open('app2.js', encoding='utf-8').read().replace('%%NADA%%', nada)
-head = '''<title>Belajar HSK</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-<style>''' + css + extra + '''</style>
-'''
-nav = [('beranda', '始', 'Beranda', ''), ('pengenalan', '引', 'Pengenalan', 'nada, pinyin, tulis'),
-       ('hsk1', '一', 'HSK 1', '300 kata'), ('hsk2', '二', 'HSK 2', '198 entri'),
-       ('hsk3', '三', 'HSK 3', '499 entri'), ('hsk4', '四', 'HSK 4', '487 entri')]
-side = ''.join('<a href="#%s" data-r="%s"><span class="g" aria-hidden="true">%s</span><span>%s<small>%s</small></span></a>' % (h, h, g, t, s) for h, g, t, s in nav)
-bot = ''.join('<a href="#%s" data-r="%s"><span class="g" aria-hidden="true">%s</span>%s</a>' % (h, h, g, t) for h, g, t, s in [n for n in nav if n[0] != 'beranda'])
-body = '''<div class="app"><aside class="side"><a class="brand" href="#beranda"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a><nav aria-label="Menu utama">''' + side + '''</nav><span class="count" id="count2"></span></aside><div style="min-width:0"><header class="top"><div class="wrap bar"><a class="brand" href="#beranda"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a><span class="count" id="count"></span></div></header><main class="wrap" id="view"></main></div></div><nav class="bottom" aria-label="Menu utama"><div class="in">''' + bot + '''</div></nav>
-'''
-script = '<script>' + d + "(function(){'use strict';\n" + data + app + '\n})();</script>'
-open('/home/claude/belajar-hsk-v2.html', 'w', encoding='utf-8').write(head + body + script)
-open('/tmp/claude-0/-home-claude/b95c5460-81ae-5f0e-bd6d-c6b581adb005/scratchpad/v2.js', 'w', encoding='utf-8').write(d + "(function(){'use strict';\n" + data + app + '\n})();')
+"""Build script for Belajar HSK single-file index.html."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = Path(__file__).resolve().parent
+
+DATA_FILES = [
+    "d1", "d2", "d3",
+    "e1", "e2",
+    "f1", "f2", "f3", "f4", "f5", "f6",
+    "g1", "g2", "g3", "h1", "h2", "g4", "g5",
+    "i1", "i2", "i3", "i4",
+    "x1", "x2", "x3", "x4", "x5", "x6", "x7",
+    "n1", "n2", "n3", "n4",
+]
+
+NAV = [
+    ("beranda", "始", "Beranda", ""),
+    ("pengenalan", "引", "Pengenalan", "nada, pinyin, tulis"),
+    ("hsk1", "一", "HSK 1", "300 kata"),
+    ("hsk2", "二", "HSK 2", "200 entri"),
+    ("hsk3", "三", "HSK 3", "500 entri"),
+    ("hsk4", "四", "HSK 4", "2.084 entri"),
+    ("hafalan", "记", "Hafalan", "kata saya"),
+]
+
+
+def read_src(name: str) -> str:
+    return (SRC / name).read_text(encoding="utf-8")
+
+
+def build(include_n: bool = False) -> Path:
+    files = list(DATA_FILES)
+    if include_n:
+        files.extend(["n1", "n2", "n3", "n4"])
+
+    vocab_chunks = "".join(read_src(f"{f}.js") for f in files)
+    data_base = read_src("data_base.js")
+    pat = read_src("pat.js")
+    app1 = read_src("app1.js")
+    nada = read_src("nada.js")
+    app2 = read_src("app2.js").replace("%%NADA%%", nada)
+    app3 = read_src("app3.js")
+    css = read_src("style.css")
+
+    side_nav = "".join(
+        f'<a href="#{h}" data-r="{h}"><span class="g" aria-hidden="true">{g}</span>'
+        f'<span>{t}<small>{s}</small></span></a>'
+        for h, g, t, s in NAV
+    )
+    bot_nav = "".join(
+        f'<a href="#{h}" data-r="{h}"><span class="g" aria-hidden="true">{g}</span>{t}</a>'
+        for h, g, t, s in NAV
+        if h != "beranda"
+    )
+
+    html = (
+        '<!doctype html>\n'
+        '<html lang="id">\n'
+        '<head>\n'
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+        '<meta name="claude:viewport-fit-sides" content="cover">\n'
+        '<title>Belajar HSK</title>\n'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">\n'
+        f'<style>{css}</style>\n'
+        '</head>\n'
+        '<body>\n'
+        '<div class="app">'
+        '<aside class="side">'
+        '<a class="brand" href="#beranda"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>'
+        f'<nav aria-label="Menu utama">{side_nav}</nav>'
+        '<span class="count" id="count2"></span>'
+        '</aside>'
+        '<div style="min-width:0">'
+        '<header class="top"><div class="wrap bar">'
+        '<a class="brand" href="#beranda"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>'
+        '<span class="count" id="count"></span>'
+        '</div></header>'
+        '<main class="wrap" id="view"></main>'
+        '</div></div>'
+        f'<nav class="bottom" aria-label="Menu utama"><div class="in">{bot_nav}</div></nav>\n'
+        '<script>\n'
+        f"{vocab_chunks}(function(){{'use strict';\n{data_base}{pat}{app1}{app2}{app3}}})();\n"
+        '</script>\n'
+        '</body>\n'
+        '</html>\n'
+    )
+
+    out_path = ROOT / "index.html"
+    out_path.write_text(html, encoding="utf-8", newline="\n")
+    return out_path
+
+
+if __name__ == "__main__":
+    out = build()
+    print(f"Built {out} ({out.stat().st_size} bytes)")
