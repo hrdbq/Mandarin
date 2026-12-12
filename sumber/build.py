@@ -1,4 +1,7 @@
 """Build script for Belajar HSK single-file index.html."""
+import os
+import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +32,23 @@ def read_src(name: str) -> str:
     return (SRC / name).read_text(encoding="utf-8")
 
 
+def build_css() -> str:
+    tw_bin = ROOT / "node_modules" / ".bin" / ("tailwindcss.cmd" if os.name == "nt" else "tailwindcss")
+    if not tw_bin.exists():
+        raise FileNotFoundError(f"Tailwind CLI not found at {tw_bin}. Run 'npm install' first.")
+    with tempfile.NamedTemporaryFile(suffix=".css", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+    try:
+        subprocess.run(
+            [str(tw_bin), "-i", str(SRC / "tailwind.css"), "-o", str(tmp_path), "--minify"],
+            cwd=str(ROOT),
+            check=True,
+        )
+        return tmp_path.read_text(encoding="utf-8")
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
 def build(include_n: bool = False) -> Path:
     files = list(DATA_FILES)
     if include_n:
@@ -41,7 +61,7 @@ def build(include_n: bool = False) -> Path:
     nada = read_src("nada.js")
     app2 = read_src("app2.js").replace("%%NADA%%", nada)
     app3 = read_src("app3.js")
-    css = read_src("style.css")
+    css = build_css()
 
     side_nav = "".join(
         f'<a href="#{h}" data-r="{h}"><span class="g" aria-hidden="true">{g}</span>'

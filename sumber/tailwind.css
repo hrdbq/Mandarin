@@ -1,0 +1,7 @@
+@import "./style.css" layer(components);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./app1.js";
+@source "./app2.js";
+@source "./app3.js";
+@source "./build.py";

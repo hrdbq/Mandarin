@@ -1,0 +1,13 @@
+{
+  "name": "belajar-hsk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi belajar Mandarin HSK 1-4 dan Hafalan",
+  "scripts": {
+    "build": "python sumber/build.py"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}
