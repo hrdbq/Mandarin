@@ -2,9 +2,9 @@
 const SB_URL='https://qjpkxvaeagkfbxbjbduw.supabase.co';
 const SB_KEY='sb_publishable_l2SXqHQHFpz9U6L9WP2trA_raddbIjO';
 const SYNC_KEYS=['hsk.known','hsk.size','hsk.mine','hsk.mine.v','hsk.msize','hsk.chars','hsk.exs','hsk.theme'];
-const sb=(window.supabase&&typeof window.supabase.createClient==='function')?window.supabase.createClient(SB_URL,SB_KEY):null;
-const syncState={user:null,busy:false,msg:'',lastSync:store.get('hsk.lastSync','')};
-let pushTimer=null,syncPaused=false;
+var sb=(window.supabase&&typeof window.supabase.createClient==='function')?window.supabase.createClient(SB_URL,SB_KEY):null;
+var syncState={user:null,busy:false,msg:'',lastSync:store.get('hsk.lastSync','')};
+var pushTimer=null,syncPaused=false;
 
 function collectLocalData(){
   const out={};
@@ -85,7 +85,7 @@ async function syncNow(mode){
 }
 
 function schedulePush(){
-  if(syncPaused||!sb||!syncState.user)return;
+  if(syncPaused||typeof sb==='undefined'||!sb||typeof syncState==='undefined'||!syncState.user)return;
   clearTimeout(pushTimer);
   pushTimer=setTimeout(()=>syncNow('push'),1200);
 }

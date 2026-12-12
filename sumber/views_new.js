@@ -3,13 +3,13 @@ let vocLv=+store.get('hsk.voclv',1);if(!(vocLv>=1&&vocLv<=4))vocLv=1;
 let pracLv=+store.get('hsk.praclv',1);if(!(pracLv>=1&&pracLv<=4))pracLv=1;
 let pracWriteMode='mine';
 let themePref=store.get('hsk.theme','system');
-function applyTheme(t){
+function applyTheme(t,noSave){
   themePref=t||'system';
-  store.set('hsk.theme',themePref);
+  if(!noSave)store.set('hsk.theme',themePref);
   if(themePref==='light'||themePref==='dark')document.documentElement.setAttribute('data-theme',themePref);
   else document.documentElement.removeAttribute('data-theme');
 }
-applyTheme(themePref);
+applyTheme(themePref,true);
 
 function totalAllWords(){return [1,2,3,4].reduce((s,L)=>s+LVD[L].words.length,0)}
 function totalKnownWords(){return [1,2,3,4].reduce((s,L)=>s+knownCount(L),0)}
