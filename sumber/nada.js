@@ -63,7 +63,7 @@ function vCara(){
   return h;
 }
 function vPinyin(){
-  const tile=a=>'<div class="itile"><span class="a">'+a[0]+'</span><span class="hz">'+a[1]+'</span><span class="pinyin">'+py(a[2])+'</span><small>'+esc(a[3])+'</small>'+spkBtn(a[1],' style="width:32px;height:32px"')+'</div>';
+  const tile=a=>'<div class="itile"><span class="a">'+a[0]+'</span><span class="hz">'+hzTone(a[1],a[2])+'</span><span class="pinyin">'+py(a[2])+'</span><small>'+esc(a[3])+'</small>'+spkBtn(a[1],' style="width:32px;height:32px"')+'</div>';
   return '<section class="pagehead"><div class="crumb"><span>Pengenalan</span></div><h2>Pinyin</h2><p class="lead">Pinyin adalah tulisan latin untuk bunyi Mandarin. Ketuk speaker untuk mendengar contoh kata. Padanan bunyi di bawah hanya perkiraan, jadi andalkan telinga.</p></section><h3>Inisial (konsonan awal)</h3><div class="itiles" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">'+INIT.map(tile).join('')+'</div><h3>Final (bunyi akhir)</h3><div class="itiles" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">'+FIN.map(tile).join('')+'</div><p class="note">Pasangan yang paling sering tertukar: b/p, d/t, g/k (tanpa vs dengan hembusan), j/q/x (lidah rata) dan zh/ch/sh (lidah melengkung).</p>';
 }
 function vTulisIntro(){
@@ -90,15 +90,15 @@ function dlistHtml(L){
   const q=dl.q.trim().toLowerCase();
   const ws=LVD[L].words.filter(w=>(!dl.tp||w.tp===dl.tp)&&(!q||w.hz.indexOf(q)>=0||w.py.toLowerCase().replace(/ /g,'').indexOf(q.replace(/ /g,''))>=0||w.id.toLowerCase().indexOf(q)>=0));
   if(!ws.length)return '<div class="empty">Tidak ada kata yang cocok.</div>';
-  return '<p class="note">'+ws.length+' kata</p>'+ws.map(w=>{const e=findEx(w);return '<details class="drow"><summary><span class="hz">'+esc(w.hz)+'</span><span><b class="pinyin">'+py(w.py)+'</b><br><span class="muted">'+esc(w.id)+'</span></span><span class="kdot'+(known.has(w.k)?' on':'')+'" title="'+(known.has(w.k)?'Hafal':'Belum hafal')+'"></span></summary><div class="ex2"><div class="meta">'+(w.pos?'<span class="pos">'+esc(w.pos)+'</span>':'')+'<span class="pos">'+TOPIC[w.tp]+'</span>'+spkBtn(w.hz,' style="width:32px;height:32px"')+'</div>'+(e?'<div class="hz" style="font-size:1.25rem">'+hlEx(e[0],w.hz)+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div>':'<div class="muted">Contoh kalimat belum tersedia.</div>')+'</div></details>'}).join('');
+  return '<p class="note">'+ws.length+' kata</p>'+ws.map(w=>{const e=findEx(w);return '<details class="drow"><summary><span class="hz">'+hzTone(w.hz,w.py)+'</span><span><b class="pinyin">'+py(w.py)+'</b><br><span class="muted">'+esc(w.id)+'</span></span><span class="kdot'+(known.has(w.k)?' on':'')+'" title="'+(known.has(w.k)?'Hafal':'Belum hafal')+'"></span></summary><div class="ex2"><div class="meta">'+(w.pos?'<span class="pos">'+esc(w.pos)+'</span>':'')+'<span class="pos">'+TOPIC[w.tp]+'</span>'+spkBtn(w.hz,' style="width:32px;height:32px"')+'</div>'+(e?'<div class="hz" style="font-size:1.25rem">'+hzTone(e[0],e[1],w.hz)+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div>':'<div class="muted">Contoh kalimat belum tersedia.</div>')+'</div></details>'}).join('');
 }
 function patHtml(L){
   const list=PAT.filter(p=>p.lv===L);
   if(!list.length)return '<div class="empty">Pola kalimat untuk HSK '+L+' belum tersedia.</div>';
-  return '<div class="wlist2">'+list.map((p,k)=>'<details class="pat"'+(k===0?' open':'')+'><summary><span class="lvtag">HSK '+p.lv+'</span><span>'+esc(p.judul)+'</span></summary><div class="body"><div class="formula">'+esc(p.rumus)+'</div><p>'+esc(p.info)+'</p>'+p.ex.map(e=>'<div class="ex"><div class="txt"><div class="hz">'+esc(e[0])+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div></div>'+spkBtn(e[0])+'</div>').join('')+'</div></details>').join('')+'</div>';
+  return '<div class="wlist2">'+list.map((p,k)=>'<details class="pat"'+(k===0?' open':'')+'><summary><span class="lvtag">HSK '+p.lv+'</span><span>'+esc(p.judul)+'</span></summary><div class="body"><div class="formula">'+esc(p.rumus)+'</div><p>'+esc(p.info)+'</p>'+p.ex.map(e=>'<div class="ex"><div class="txt"><div class="hz">'+hzTone(e[0],e[1])+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div></div>'+spkBtn(e[0])+'</div>').join('')+'</div></details>').join('')+'</div>';
 }
 function wordRow(w){
-  return '<div class="wrow"><div class="field tile"><div class="hz'+hzc(w.hz)+'">'+esc(w.hz)+'</div></div><div style="min-width:0"><div class="pinyin">'+py(w.py)+'</div><div class="meta"><span>'+esc(w.id)+'</span>'+(w.pos?'<span class="pos">'+esc(w.pos)+'</span>':'')+'<span>'+toneChips(w.py)+'</span></div></div>'+spkBtn(w.hz)+'</div>';
+  return '<div class="wrow"><div class="field tile"><div class="hz'+hzc(w.hz)+'">'+hzTone(w.hz,w.py)+'</div></div><div style="min-width:0"><div class="pinyin">'+py(w.py)+'</div><div class="meta"><span>'+esc(w.id)+'</span>'+(w.pos?'<span class="pos">'+esc(w.pos)+'</span>':'')+'<span>'+toneChips(w.py)+'</span></div></div>'+spkBtn(w.hz)+'</div>';
 }
 function vPkg(r){
   const L=r.L,P=pkgs(L),pk=P[r.n-1];
@@ -109,13 +109,13 @@ function vPkg(r){
   if(st===0){
     h+='<p class="lead">Perhatikan bentuk, bunyi, dan nada. Warna pinyin menunjukkan nada: merah nada 1, kuning nada 2, hijau nada 3, biru nada 4.</p><div class="wlist2">'+pk.words.map(wordRow).join('')+'</div>';
   }else if(st===1){
-    h+='<p class="lead">Dengarkan, lalu ucapkan keras-keras sebanyak tiga kali. Ulangi kalimat contohnya juga.</p>'+(TTS?'<div class="row"><button class="btn primary" data-act="playpk">Putar semua kata</button></div>':'<div class="empty">Browser ini tidak menyediakan suara. Pakai pinyin dan baca sendiri.</div>')+'<div class="wlist2">'+pk.words.map(w=>{const e=findEx(w);return '<div class="wrow"><div class="field tile"><div class="hz'+hzc(w.hz)+'">'+esc(w.hz)+'</div></div><div style="min-width:0"><div class="pinyin">'+py(w.py)+'</div>'+(e?'<div class="muted">'+esc(e[0])+'</div>':'')+'</div><div class="row">'+spkBtn(w.hz)+(e?spkBtn(e[0],' style="background:var(--accent-soft)"'):'')+'</div></div>'}).join('')+'</div>';
+    h+='<p class="lead">Dengarkan, lalu ucapkan keras-keras sebanyak tiga kali. Ulangi kalimat contohnya juga.</p>'+(TTS?'<div class="row"><button class="btn primary" data-act="playpk">Putar semua kata</button></div>':'<div class="empty">Browser ini tidak menyediakan suara. Pakai pinyin dan baca sendiri.</div>')+'<div class="wlist2">'+pk.words.map(w=>{const e=findEx(w);return '<div class="wrow"><div class="field tile"><div class="hz'+hzc(w.hz)+'">'+hzTone(w.hz,w.py)+'</div></div><div style="min-width:0"><div class="pinyin">'+py(w.py)+'</div>'+(e?'<div class="muted">'+hzTone(e[0],e[1])+'</div>':'')+'</div><div class="row">'+spkBtn(w.hz)+(e?spkBtn(e[0],' style="background:var(--accent-soft)"'):'')+'</div></div>'}).join('')+'</div>';
   }else if(st===2){
     const cs=chars(pk.words);
     if(pad.src!==key){pad.list=cs;pad.i=0;pad.strokes=[];pad.src=key}
     h+='<p class="lead">Tulis di atas bayangan, goresan demi goresan, dengan jari atau stylus. Matikan bayangan untuk menguji ingatanmu. Urutan goresan ada di Pengenalan, tab Tulis Hanzi.</p>'+(cs.length?padHtml():'<div class="empty">Tidak ada karakter.</div>');
   }else if(st===3){
-    h+='<p class="lead">Lihat kata dalam kalimat. Bagian yang disorot adalah kata di paket ini.</p><div class="wlist2">'+pk.words.map(w=>{const e=findEx(w);return '<div class="use"><div class="head"><span class="hz">'+esc(w.hz)+'</span><span class="pinyin">'+py(w.py)+'</span><span class="muted">'+esc(w.id)+'</span></div>'+(e?'<div class="ex" style="border:0;padding:0"><div class="txt"><div class="hz" style="font-size:1.35rem">'+hlEx(e[0],w.hz)+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div></div>'+spkBtn(e[0])+'</div>':'<div class="muted">Contoh kalimat belum tersedia.</div>')+'</div>'}).join('')+'</div><p class="note">Pola kalimat lengkap ada di <a href="#hsk'+L+'-pola">tab Pola kalimat HSK '+L+'</a>.</p>';
+    h+='<p class="lead">Lihat kata dalam kalimat. Bagian yang disorot adalah kata di paket ini.</p><div class="wlist2">'+pk.words.map(w=>{const e=findEx(w);return '<div class="use"><div class="head"><span class="hz">'+hzTone(w.hz,w.py)+'</span><span class="pinyin">'+py(w.py)+'</span><span class="muted">'+esc(w.id)+'</span></div>'+(e?'<div class="ex" style="border:0;padding:0"><div class="txt"><div class="hz" style="font-size:1.35rem">'+hzTone(e[0],e[1],w.hz)+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div></div>'+spkBtn(e[0])+'</div>':'<div class="muted">Contoh kalimat belum tersedia.</div>')+'</div>'}).join('')+'</div><p class="note">Pola kalimat lengkap ada di <a href="#hsk'+L+'-pola">tab Pola kalimat HSK '+L+'</a>.</p>';
   }else{
     if(mq.key!==key)mqStart(L,pk);
     h+=vMq(L,pk,P.length);
@@ -133,7 +133,7 @@ function vMq(L,pk,total){
   let h='<div><div class="meter-l"><span>Soal '+(mq.idx+1)+' dari '+mq.qs.length+'</span><span>Benar '+mq.score+'</span></div><div class="meter"><i style="width:'+Math.round(mq.idx/mq.qs.length*100)+'%"></i></div></div><div class="qbox">'+(hzq?'<div class="qid">'+esc(w.id)+'</div><p class="muted">Pilih Hanzi yang tepat</p>':'<div class="qhz">'+esc(w.hz)+'</div><p class="muted">Apa artinya?</p>')+'</div><div class="opts">';
   q.opts.forEach((o,k)=>{let c='';if(mq.ans!==null){if(o.hz===w.hz)c=' ok';else if(k===mq.ans)c=' no'}h+='<button class="opt'+(hzq?' hzopt':'')+c+'" data-act="mqAns" data-v="'+k+'"'+(mq.ans!==null?' disabled':'')+'>'+esc(hzq?o.hz:o.id)+'</button>'});
   h+='</div>';
-  if(mq.ans!==null){const ok=q.opts[mq.ans].hz===w.hz;h+='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Benar':'Belum tepat')+'</b><span><span class="hz" style="font-size:1.3rem">'+esc(w.hz)+'</span> · <span class="pinyin">'+py(w.py)+'</span> · '+esc(w.id)+'</span></div><div class="row"><button class="btn primary" data-act="mqNext">'+(mq.idx+1<mq.qs.length?'Soal berikutnya':'Lihat hasil')+'</button>'+spkBtn(w.hz)+'</div>'}
+  if(mq.ans!==null){const ok=q.opts[mq.ans].hz===w.hz;h+='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Benar':'Belum tepat')+'</b><span><span class="hz" style="font-size:1.3rem">'+hzTone(w.hz,w.py)+'</span> · <span class="pinyin">'+py(w.py)+'</span> · '+esc(w.id)+'</span></div><div class="row"><button class="btn primary" data-act="mqNext">'+(mq.idx+1<mq.qs.length?'Soal berikutnya':'Lihat hasil')+'</button>'+spkBtn(w.hz)+'</div>'}
   return h;
 }
 

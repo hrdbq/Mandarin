@@ -37,7 +37,7 @@ function vHafalan(r){
   return '<section class="pagehead"><h2>Hafalan</h2><p class="muted">Masukkan sendiri kata yang sudah kamu hafal. Tiap kata otomatis menjadi flashcard dan bisa dipakai untuk latihan menulis hanzi.</p></section>'+hafTabs(r.sub)+(r.sub==='daftar'?vMineList():r.sub==='kartu'?vFlash():vMineWrite());
 }
 function mcardHtml(m,i){
-  const inner='<span class="mno">'+(i+1)+'</span><span class="hz">'+esc(m.hz)+'</span><span class="pinyin">'+py(m.py||'')+'</span><span class="muted">'+esc(m.id||'')+'</span>';
+  const inner='<span class="mno">'+(i+1)+'</span><span class="hz">'+hzTone(m.hz,m.py)+'</span><span class="pinyin">'+py(m.py||'')+'</span><span class="muted">'+esc(m.id||'')+'</span>';
   if(!mui.ord)return '<a class="mcard" href="#hafalan-tulis" data-act="mOpen" data-v="'+i+'">'+inner+'</a>';
   let opts='';for(let g=0;g<grpN();g++)opts+='<option value="'+g+'"'+(g===grpOf(i)?' selected':'')+'>Hari '+(g+1)+'</option>';
   return '<div class="mcard ord">'+inner+'<div class="row mctl"><button class="btn" data-act="mMove" data-v="'+i+'|-1" aria-label="Geser '+esc(m.hz)+' ke atas"'+(i===0?' disabled':'')+'>↑</button><button class="btn" data-act="mMove" data-v="'+i+'|1" aria-label="Geser '+esc(m.hz)+' ke bawah"'+(i===mine.length-1?' disabled':'')+'>↓</button><select class="msel" data-i="'+i+'" aria-label="Pindahkan '+esc(m.hz)+' ke hari">'+opts+'</select></div></div>';
@@ -137,7 +137,7 @@ function hzSp(hz,pys,target){
   const hit=new Array(cs.length).fill(false);
   if(target){const t=Array.from(target);for(let i=0;i+t.length<=cs.length;i++){let m=true;for(let j=0;j<t.length;j++)if(cs[i+j]!==t[j]){m=false;break}if(m){for(let j=0;j<t.length;j++)hit[i+j]=true;i+=t.length-1}}}
   let k=0;
-  return cs.map((c,i)=>{if(!HANRE.test(c))return esc(c);const sy1=ok?sy[k]:'';k++;return '<button class="hzc'+(hit[i]?' t':'')+'" data-act="hzInfo" data-v="'+esc(c+'|'+sy1)+'" aria-label="Arti hanzi '+esc(c)+'">'+esc(c)+'</button>'}).join('');
+  return cs.map((c,i)=>{if(!HANRE.test(c))return esc(c);const sy1=ok?sy[k]:'';k++;return '<button class="hzc'+(hit[i]?' t':'')+(ok?' t'+toneOf(sy1):'')+'" data-act="hzInfo" data-v="'+esc(c+'|'+sy1)+'" aria-label="Arti hanzi '+esc(c)+'">'+esc(c)+'</button>'}).join('');
 }
 let CHL=null;
 function charInfo(c){

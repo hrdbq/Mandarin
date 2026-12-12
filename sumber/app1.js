@@ -4,6 +4,25 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const MARK={'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
 function toneOf(s){for(const c of s.toLowerCase()){if(MARK[c])return MARK[c]}return 0}
 const py=p=>p.split(' ').map(s=>'<span class="t'+toneOf(s)+'">'+esc(s)+'</span>').join(' ');
+const HAN_C=/[\u4e00-\u9fff]/;
+function hzTone(hz,pys,hlTarget){
+  const cs=Array.from(String(hz||''));
+  const sy=String(pys||'').replace(/[.,?!;:，。？！、""''（）()]/g,' ').trim().split(/\s+/).filter(Boolean);
+  const hanN=cs.filter(c=>HAN_C.test(c)).length;
+  const match=hanN>0&&sy.length===hanN;
+  const hit=new Array(cs.length).fill(false);
+  if(hlTarget){const t=Array.from(String(hlTarget));for(let i=0;i+t.length<=cs.length;i++){let m=true;for(let j=0;j<t.length;j++)if(cs[i+j]!==t[j]){m=false;break}if(m){for(let j=0;j<t.length;j++)hit[i+j]=true;i+=t.length-1}}}
+  let k=0;
+  return cs.map((c,i)=>{
+    let out=esc(c);
+    if(HAN_C.test(c)){
+      const t=match?toneOf(sy[k]):(sy.length===1?toneOf(sy[0]):-1);
+      k++;
+      if(t>=0)out='<span class="t'+t+'">'+out+'</span>';
+    }
+    return hit[i]?'<span class="hl">'+out+'</span>':out;
+  }).join('');
+}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const known=new Set(store.get('hsk.known',[]));
@@ -61,7 +80,7 @@ function padHtml(){
   return '<div class="picker" id="picker">'+pad.list.map((c,k)=>'<button class="'+(k===pad.i?'on':'')+'" data-act="padPick" data-v="'+k+'" aria-label="Karakter '+esc(c.c)+'">'+esc(c.c)+'</button>').join('')+'</div>'
    +'<div class="pad field" id="pad"><div class="ghost'+(pad.ghost?'':' off')+'" id="ghost">'+esc(cur.c)+'</div><canvas id="cv" aria-label="Area menulis"></canvas></div>'
    +'<div class="row split"><span class="note">Goresan: <b id="sc">0</b></span><div class="row">'+spkBtn(cur.from||cur.c)+'<button class="btn" data-act="padGhost" aria-pressed="'+pad.ghost+'">Bayangan: '+(pad.ghost?'nyala':'mati')+'</button><button class="btn" data-act="padUndo">Batalkan</button><button class="btn warn" data-act="padClear">Hapus</button></div></div>'
-   +'<div class="row"><span class="hz" style="font-size:2rem">'+esc(cur.c)+'</span><div><div class="pinyin">'+py(cur.py)+'</div><div class="muted">'+esc(cur.id)+'</div></div></div>';
+   +'<div class="row"><span class="hz" style="font-size:2rem">'+hzTone(cur.c,cur.py)+'</span><div><div class="pinyin">'+py(cur.py)+'</div><div class="muted">'+esc(cur.id)+'</div></div></div>';
 }
 function mountPad(){
   const padEl=$('#pad'),cv=$('#cv');if(!padEl||!cv)return;
