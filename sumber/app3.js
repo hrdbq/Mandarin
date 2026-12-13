@@ -102,21 +102,56 @@ function mountHW(){
     }catch(e){msg.textContent='Animasi urutan goresan tidak bisa dijalankan di sini.'}
   });
 }
+let fcSrc=store.get('hsk.fcsrc','mine'),fcNonce=0,fcDeck=[];
+function fcResolveDeck(){
+  if(fcSrc==='mine')return mine;
+  if(fcSrc.indexOf('lv:')===0){
+    const L=+fcSrc.slice(3);
+    return shuffle(LVD[L].words).slice(0,20).map(w=>({k:w.k,hz:w.hz,py:w.py,id:w.id,ex:w.ex}));
+  }
+  if(fcSrc.indexOf('tp:')===0){
+    const tp=fcSrc.slice(3);
+    const pool=[1,2,3,4].flatMap(L=>LVD[L].words.filter(w=>w.tp===tp));
+    return shuffle(pool).slice(0,20).map(w=>({k:w.k,hz:w.hz,py:w.py,id:w.id,ex:w.ex}));
+  }
+  return mine;
+}
 function fcStart(sig){
-  const dk=deckOf();fc.sig=sig;fc.q=shuffle(dk.map(m=>m.k));fc.flip=false;fc.ok=0;fc.miss=0;fc.total=dk.length;fc.done=false;
+  if(fcSrc==='mine'){
+    if(mui.grp>=grpN())mui.grp=-1;
+    fcDeck=deckOf();
+  }else{
+    fcDeck=fcResolveDeck();
+  }
+  fc.sig=sig;fc.q=shuffle(fcDeck.map(m=>m.k));fc.flip=false;fc.ok=0;fc.miss=0;fc.total=fcDeck.length;fc.done=false;
 }
 function vFlash(){
-  if(!mine.length)return '<div class="empty">Belum ada kartu. Tambahkan kata di <a href="#hafalan">Daftar</a>, dan kartunya otomatis muncul di sini.</div>';
-  if(mui.grp>=grpN())mui.grp=-1;
-  const sig=mui.grp+':'+deckOf().map(m=>m.k).join(',');if(fc.sig!==sig)fcStart(sig);
-  let fopts='<option value="-1"'+(mui.grp<0?' selected':'')+'>Semua kata ('+mine.length+')</option>';
-  for(let g=0;g<grpN();g++)fopts+='<option value="'+g+'"'+(g===mui.grp?' selected':'')+'>Hari '+(g+1)+' (kata '+(g*msize+1)+'–'+Math.min(mine.length,(g+1)*msize)+')</option>';
-  let h='<div class="row"><label class="muted note" for="fgrp">Kartu dari</label><select id="fgrp" class="msel">'+fopts+'</select></div>'+chips(fc.mode,'fcMode',[['hz','Depan: hanzi'],['id','Depan: arti']]);
-  if(fc.done)return h+'<div class="qbox"><div class="score">'+fc.total+' kartu selesai</div><p class="muted">'+(fc.miss?'Kamu sempat lupa '+fc.miss+' kali dan mengulangnya sampai ingat.':'Semua kartu langsung kamu ingat.')+'</p><div class="row"><button class="btn primary" data-act="fcAgain">Ulangi dari awal</button></div></div>';
-  const m=mine.find(x=>x.k===fc.q[0]);
+  if(fcSrc==='mine'&&!mine.length)fcSrc='tp:mak';
+  let sopts='<option value="mine"'+(fcSrc==='mine'?' selected':'')+'>Hafalan Saya ('+mine.length+')</option>'
+    +'<optgroup label="Berdasarkan Level">'
+    +[1,2,3,4].map(L=>'<option value="lv:'+L+'"'+(fcSrc==='lv:'+L?' selected':'')+'>HSK '+L+' (20 kartu acak)</option>').join('')
+    +'</optgroup><optgroup label="Berdasarkan Tema (HSK 1–4)">'
+    +TORD.map(k=>'<option value="tp:'+k+'"'+(fcSrc==='tp:'+k?' selected':'')+'>Tema: '+TOPIC[k]+'</option>').join('')
+    +'</optgroup>';
+  let h='<div class="flex flex-wrap items-center gap-2 mb-2"><label class="muted note" for="fcsrc">Sumber kartu</label><select id="fcsrc" class="msel">'+sopts+'</select>';
+  if(fcSrc!=='mine')h+='<button type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--line-strong)] bg-transparent text-[var(--ink)] cursor-pointer" data-act="fcShuffle">Acak 20 kartu baru</button>';
+  h+='</div>';
+  if(fcSrc==='mine'){
+    if(!mine.length)return h+'<div class="empty">Belum ada kartu di Hafalan Saya. Pilih sumber Level/Tema di atas, atau tambahkan kata di Hafalan Saya.</div>';
+    if(mui.grp>=grpN())mui.grp=-1;
+    let fopts='<option value="-1"'+(mui.grp<0?' selected':'')+'>Semua kata ('+mine.length+')</option>';
+    for(let g=0;g<grpN();g++)fopts+='<option value="'+g+'"'+(g===mui.grp?' selected':'')+'>Hari '+(g+1)+' (kata '+(g*msize+1)+'–'+Math.min(mine.length,(g+1)*msize)+')</option>';
+    h+='<div class="row"><label class="muted note" for="fgrp">Grup</label><select id="fgrp" class="msel">'+fopts+'</select></div>';
+  }
+  const sig=fcSrc==='mine'?('mine:'+mui.grp+':'+deckOf().map(m=>m.k).join(',')):(fcSrc+':'+fcNonce);
+  if(fc.sig!==sig)fcStart(sig);
+  h+=chips(fc.mode,'fcMode',[['hz','Depan: hanzi'],['id','Depan: arti']]);
+  if(!fcDeck.length)return h+'<div class="empty">Tidak ada kartu pada pilihan ini.</div>';
+  if(fc.done)return h+'<div class="qbox"><div class="score">'+fc.total+' kartu selesai</div><p class="muted">'+(fc.miss?'Kamu sempat lupa '+fc.miss+' kali dan mengulangnya sampai ingat.':'Semua kartu langsung kamu ingat.')+'</p><div class="row"><button class="btn primary" data-act="fcAgain">Ulangi dari awal</button>'+(fcSrc!=='mine'?'<button class="btn" data-act="fcShuffle">Acak 20 kartu baru</button>':'')+'</div></div>';
+  const m=fcDeck.find(x=>x.k===fc.q[0])||fcDeck[0];
   const front=fc.mode==='hz'?'<span class="fh">'+esc(m.hz)+'</span>':'<span class="fi">'+esc(m.id||'(arti belum diisi)')+'</span>';
   const back=fc.mode==='hz'?'<span class="pinyin fp">'+py(m.py||'')+'</span><span class="fi">'+esc(m.id||'(arti belum diisi)')+'</span>':'<span class="fh">'+esc(m.hz)+'</span><span class="pinyin fp">'+py(m.py||'')+'</span>';
-  h+='<p class="note">Sisa '+fc.q.length+' dari '+fc.total+' kartu</p><button class="fcard" data-act="fcFlip" aria-label="Balik kartu">'+(fc.flip?back:front)+(fc.flip&&m.ex?'<span class="muted fe">'+esc(m.ex[0])+'</span>':'')+'<span class="muted note">'+(fc.flip?'Jawaban':'Ketuk untuk membalik')+'</span></button>';
+  h+='<p class="note">Sisa '+fc.q.length+' dari '+fc.total+' kartu</p><button class="fcard" data-act="fcFlip" aria-label="Balik kartu">'+(fc.flip?back:front)+(fc.flip&&m.ex?'<span class="muted fe">'+hzTone(m.ex[0],m.ex[1])+'</span>':'')+'<span class="muted note">'+(fc.flip?'Jawaban':'Ketuk untuk membalik')+'</span></button>';
   h+='<div class="row">'+spkBtn(m.hz)+(fc.flip?'<button class="btn warn" data-act="fcLupa">Lupa</button><button class="btn primary" data-act="fcIngat">Ingat</button>':'<button class="btn primary" data-act="fcFlip">Balik kartu</button>')+'</div>';
   return h;
 }
@@ -237,6 +272,7 @@ Object.assign(ACT,{
   fcIngat:()=>{fc.q.shift();fc.ok++;fc.flip=false;if(!fc.q.length)fc.done=true;render()},
   fcLupa:()=>{fc.q.push(fc.q.shift());fc.miss++;fc.flip=false;render()},
   fcAgain:()=>{fcStart(fc.sig);render()},
+  fcShuffle:()=>{fcNonce++;render()},
   hzInfo:(b,v)=>{const i=v.indexOf('|');chinfo={c:v.slice(0,i),s:v.slice(i+1)};setChp()},
   hzClose:()=>{chinfo=null;setChp()},
   hzAsk:async()=>{
@@ -264,11 +300,12 @@ $('#view').addEventListener('change',e=>{
   if(t.classList.contains('msel')&&t.dataset.i!==undefined)moveToDay(+t.dataset.i,+t.value);
   else if(t.id==='msz')setMsize(+t.value);
   else if(t.id==='fgrp'){mui.grp=+t.value;render()}
+  else if(t.id==='fcsrc'){fcSrc=t.value;store.set('hsk.fcsrc',fcSrc);fcNonce++;render()}
   else if(t.id==='tgrp'){chinfo=null;mui.sel=Math.min(+t.value*msize,mine.length-1);mui.del='';mui.hw='';render()}
 });
 
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a)a(b,b.dataset.v)});
 $('#view').addEventListener('submit',e=>{if(e.target&&e.target.id==='auth-form'){e.preventDefault();if(typeof sbAuthAction==='function')sbAuthAction(loginTab)}});
-$('#view').addEventListener('input',e=>{if(e.target.id==='sear'){dl.q=e.target.value;const r=parse(),el=$('#dlist');if(el)el.innerHTML=dlistHtml(r.L||vocLv)}});
+$('#view').addEventListener('input',e=>{if(e.target.id==='sear'){dl.q=e.target.value;vocShowAll=false;const r=parse(),el=$('#dlist');if(el)el.innerHTML=r.g==='vocabulary'?vocListHtml(vocLv):dlistHtml(r.L||vocLv)}});
 render();
 

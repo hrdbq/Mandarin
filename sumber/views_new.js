@@ -1,5 +1,6 @@
 /* ---------- 6-section app views (Home, Learn, Vocabulary, Practice, Progress, Profile) ---------- */
-let vocLv=+store.get('hsk.voclv',1);if(!(vocLv>=1&&vocLv<=4))vocLv=1;
+let vocLv=+store.get('hsk.voclv',0);if(!(vocLv>=0&&vocLv<=4))vocLv=0;
+let vocShowAll=false;
 let pracLv=+store.get('hsk.praclv',1);if(!(pracLv>=1&&pracLv<=4))pracLv=1;
 let pracWriteMode='mine';
 let themePref=store.get('hsk.theme','system');
@@ -129,24 +130,58 @@ function vocTabs(cur){
     +[['','Daftar HSK 1–4','daftar'],['-hafalan','Hafalan Saya','hafalan'],['-flashcards','Flashcards','flashcards']]
     .map(t=>'<a href="#vocabulary'+t[0]+'"'+(cur===t[2]?' aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav>';
 }
+function vocListHtml(L){
+  const q=dl.q.trim().toLowerCase(),qn=q.replace(/ /g,'');
+  const levels=L===0?[1,2,3,4]:[L];
+  const items=[];
+  levels.forEach(lv=>LVD[lv].words.forEach(w=>{
+    if(dl.tp&&w.tp!==dl.tp)return;
+    if(q&&w.hz.indexOf(q)<0&&w.py.toLowerCase().replace(/ /g,'').indexOf(qn)<0&&w.id.toLowerCase().indexOf(q)<0)return;
+    items.push({w,L:lv});
+  }));
+  if(!items.length)return '<div class="empty">Tidak ada kata yang cocok.</div>';
+  const limit=(!vocShowAll&&!q&&!dl.tp&&items.length>100)?100:items.length;
+  const shown=items.slice(0,limit);
+  let h='<p class="note">'+items.length.toLocaleString('id-ID')+' kata'+(limit<items.length?' (menampilkan '+limit+' pertama)':'')+'</p>';
+  h+=shown.map(({w,L:lv})=>{
+    const e=findEx(w),isk=known.has(w.k),ism=hasMine(w);
+    return '<details class="drow"><summary><span class="hz">'+hzTone(w.hz,w.py)+'</span>'
+      +'<span><b class="pinyin">'+py(w.py)+'</b>'+(L===0?' <span class="pos" style="font-size:.72rem;padding:1px 6px">HSK '+lv+'</span>':'')+'<br><span class="muted">'+esc(w.id)+'</span></span>'
+      +'<span class="kdot'+(isk?' on':'')+'" title="'+(isk?'Hafal':'Belum hafal')+'"></span></summary>'
+      +'<div class="ex2"><div class="meta">'+(w.pos?'<span class="pos">'+esc(w.pos)+'</span>':'')+'<span class="pos">'+TOPIC[w.tp]+'</span>'+spkBtn(w.hz,' style="width:32px;height:32px"')+'</div>'
+      +(e?'<div class="hz" style="font-size:1.25rem">'+hzTone(e[0],e[1],w.hz)+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div>':'<div class="muted">Contoh kalimat belum tersedia.</div>')
+      +'<div class="flex flex-wrap gap-2 mt-2.5 pt-2 border-t border-[var(--line)]">'
+      +'<button type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border '+(isk?'bg-[var(--good-soft)] text-[var(--good)] border-[var(--good)]':'bg-transparent text-[var(--ink)] border-[var(--line-strong)]')+'" data-act="togKnown" data-v="'+esc(w.k)+'">'+(isk?'✓ Sudah Hafal':'Tandai Hafal')+'</button>'
+      +'<button type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border '+(ism?'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]':'bg-transparent text-[var(--ink)] border-[var(--line-strong)]')+'" data-act="togMineVoc" data-v="'+esc(w.hz+'|'+w.py)+'">'+(ism?'✓ Di Hafalan Saya':'+ Hafalan Saya')+'</button>'
+      +'</div></div></details>';
+  }).join('');
+  if(limit<items.length){
+    h+='<div class="mt-3 text-center"><button type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink)] cursor-pointer" data-act="vocMore">Tampilkan semua ('+items.length.toLocaleString('id-ID')+' kata)</button></div>';
+  }
+  return h;
+}
 function vVocabulary(r){
   const sub=r.sub||'daftar';
   let h='<section class="pagehead"><h2>Vocabulary · Kosakata &amp; Flashcards</h2>'
-    +'<p class="muted">Jelajahi seluruh kosakata HSK 1–4, kelola daftar Hafalan pribadi, atau berlatih dengan flashcard.</p></section>'+vocTabs(sub);
+    +'<p class="muted">Jelajahi seluruh kosakata HSK 1–4 berdasarkan level atau tema, simpan ke Hafalan, dan latih dengan flashcard.</p></section>'+vocTabs(sub);
   if(sub==='hafalan')return h+vMineList();
   if(sub==='flashcards')return h+vFlash();
+  const lvlPool=vocLv===0?[1,2,3,4].flatMap(L=>LVD[L].words):LVD[vocLv].words;
   h+='<div class="flex flex-wrap items-center justify-between gap-2 mb-3">'
     +'<div class="flex flex-wrap gap-1.5">'
+    +'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border '
+      +(vocLv===0?'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]':'bg-[var(--surface)] text-[var(--ink)] border-[var(--line-strong)]')
+      +'" data-act="vocLv" data-v="0">Semua ('+totalAllWords().toLocaleString('id-ID')+')</button>'
     +[1,2,3,4].map(L=>'<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border '
       +(vocLv===L?'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]':'bg-[var(--surface)] text-[var(--ink)] border-[var(--line-strong)]')
       +'" data-act="vocLv" data-v="'+L+'">HSK '+L+' ('+LVD[L].words.length+')</button>').join('')
     +'</div>'
-    +'<a href="#hsk'+vocLv+'-daftar" class="text-xs text-[var(--accent)] no-underline">Buka di halaman HSK '+vocLv+' →</a>'
+    +(vocLv>0?'<a href="#hsk'+vocLv+'-daftar" class="text-xs text-[var(--accent)] no-underline">Buka di halaman HSK '+vocLv+' →</a>':'')
     +'</div>';
-  h+='<div class="searchrow"><input id="sear" type="search" placeholder="Cari hanzi, pinyin, atau arti di HSK '+vocLv+'..." value="'+esc(dl.q)+'"></div>';
-  h+='<div class="chips" style="margin-bottom:14px"><button type="button" class="chip'+(dl.tp===''?' on':'')+'" data-act="dlTp" data-v="">Semua</button>'
-    +TORD.filter(k=>LVD[vocLv].words.some(w=>w.tp===k)).map(k=>'<button type="button" class="chip'+(dl.tp===k?' on':'')+'" data-act="dlTp" data-v="'+k+'">'+TOPIC[k]+'</button>').join('')
-    +'</div><div id="dlist">'+dlistHtml(vocLv)+'</div>';
+  h+='<div class="searchrow"><input id="sear" type="search" placeholder="Cari hanzi, pinyin, atau arti'+(vocLv===0?' di HSK 1–4':' di HSK '+vocLv)+'..." value="'+esc(dl.q)+'"></div>';
+  h+='<div class="chips" style="margin-bottom:14px"><button type="button" class="chip'+(dl.tp===''?' on':'')+'" data-act="dlTp" data-v="">Semua Tema</button>'
+    +TORD.filter(k=>lvlPool.some(w=>w.tp===k)).map(k=>'<button type="button" class="chip'+(dl.tp===k?' on':'')+'" data-act="dlTp" data-v="'+k+'">'+TOPIC[k]+'</button>').join('')
+    +'</div><div id="dlist">'+vocListHtml(vocLv)+'</div>';
   return h;
 }
 
