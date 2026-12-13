@@ -3,7 +3,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MARK={'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
 function toneOf(s){for(const c of s.toLowerCase()){if(MARK[c])return MARK[c]}return 0}
-const py=p=>p.split(' ').map(s=>'<span class="t'+toneOf(s)+'">'+esc(s)+'</span>').join(' ');
+const py=p=>String(p||'').split(' ').map(s=>{
+  const t=toneOf(s);
+  if(!t)return '<span class="t0">'+esc(s)+'</span>';
+  const m=s.match(/^(.*?)([.,?!;:，。？！、""''（）()]*)$/);
+  return '<span class="t'+t+'">'+esc(m[1])+'<sup class="tn">'+t+'</sup>'+esc(m[2])+'</span>';
+}).join(' ');
 const HAN_C=/[\u4e00-\u9fff]/;
 function hzTone(hz,pys,hlTarget){
   const cs=Array.from(String(hz||''));
