@@ -52,12 +52,6 @@ function render(){
   $('#view').innerHTML=h;
   document.querySelectorAll('[data-r]').forEach(a=>{if(a.dataset.r===(r.nav||r.g))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#count').textContent=known.size+' kata hafal';
-  const ab=$('#auth-btn'),ab2=$('#auth-btn2');
-  const authHtml=(typeof syncState!=='undefined'&&syncState.user)
-    ?'<a href="#profile" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--good)] text-[var(--good)] no-underline whitespace-nowrap">Cloud Sync</a>'
-    :'<a href="#login" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--accent)] text-[var(--accent-ink)] no-underline whitespace-nowrap">Masuk</a>';
-  if(ab)ab.innerHTML=authHtml;
-  if(ab2)ab2.innerHTML=authHtml;
   document.title='Belajar HSK';
   if($('#pad'))mountPad();
   if($('#hw'))mountHW();
