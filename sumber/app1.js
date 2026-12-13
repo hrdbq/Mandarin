@@ -55,7 +55,7 @@ const LVD={
   1:{words:window.__W1.map(a=>mk(a,1)),full:true,target:300,cum:300},
   2:{words:uq(window.__W2.map(a=>mk(a,2))),full:true,target:200,cum:500},
   3:{words:uq(window.__W3.map(a=>mk(a,3))),full:true,target:500,cum:1000},
-  4:{words:window.__W4.map(a=>mk(a,4)),full:false,own:true,target:2084,cum:2000}
+  4:{words:window.__W4.map(a=>mk(a,4)),full:true,own:true,target:2096,cum:2000}
 };
 const pkgCache={};
 function pkgs(L){

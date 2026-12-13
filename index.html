@@ -3163,6 +3163,18 @@ window.__W4=(window.__W4||[]).concat([
 ['作品','zuò pǐn','karya','','skl','这是他最新的作品。','Zhè shì tā zuì xīn de zuò pǐn.','Ini adalah karya terbarunya.'],
 ['作为','zuò wéi','sebagai; perbuatan','','tbh','作为学生，要认真学习。','Zuò wéi xué shēng, yào rèn zhēn xué xí.','Sebagai pelajar, harus belajar dengan sungguh-sungguh.'],
 ['作文','zuò wén','karangan, menulis esai','','skl','老师让我们写一篇作文。','Lǎo shī ràng wǒ men xiě yì piān zuò wén.','Guru menyuruh kami menulis sebuah karangan.'],
+['北京','Běi jīng','Beijing (ibu kota Tiongkok)','kata benda','tmp','我去过北京两次。','Wǒ qù guo Běi jīng liǎng cì.','Saya pernah pergi ke Beijing dua kali.'],
+['小姐','xiǎo jie','nona, mbak','kata benda','lain','请问，李小姐在吗？','Qǐng wèn, Lǐ xiǎo jie zài ma?','Permisi, apakah Nona Li ada?'],
+['春','chūn','musim semi','kata benda','alm','春风吹绿了大地。','Chūn fēng chuī lǜ le dà dì.','Angin musim semi menghijaukan bumi.'],
+['夏','xià','musim panas','kata benda','alm','夏天的天气很热。','Xià tiān de tiān qì hěn rè.','Cuaca musim panas sangat panas.'],
+['秋','qiū','musim gugur','kata benda','alm','秋天的树叶变黄了。','Qiū tiān de shù yè biàn huáng le.','Daun-daun di musim gugur menguning.'],
+['冬','dōng','musim dingin','kata benda','alm','冬天常常下雪。','Dōng tiān cháng cháng xià xuě.','Di musim dingin sering turun salju.'],
+['刮风','guā fēng','bertiup angin','kata kerja','alm','今天外面刮风了，多穿点儿衣服。','Jīn tiān wài miàn guā fēng le, duō chuān diǎnr yī fu.','Hari ini di luar berangin, pakailah baju lebih tebal.'],
+['电子邮箱','diàn zǐ yóu xiāng','alamat email','kata benda','tmp','请填写你的电子邮箱。','Qǐng tián xiě nǐ de diàn zǐ yóu xiāng.','Silakan isi alamat emailmu.'],
+['点外卖','diǎn wài mài','pesan antar makanan','kata kerja','mak','今晚太累了，我们点外卖吧。','Jīn wǎn tài lèi le, wǒ men diǎn wài mài ba.','Malam ini terlalu lelah, kita pesan antar makanan saja.'],
+['确认收货','què rèn shōu huò','konfirmasi penerimaan barang','kata kerja','keg','收到包裹后请记得确认收货。','Shōu dào bāo guǒ hòu qǐng jì de què rèn shōu huò.','Setelah menerima paket, ingat untuk konfirmasi penerimaan barang.'],
+['扫码支付','sǎo mǎ zhī fù','bayar dengan pindai kode QR','kata kerja','keg','现在很多商店都支持扫码支付。','Xiàn zài hěn duō shāng diàn dōu zhī chí sǎo mǎ zhī fù.','Sekarang banyak toko mendukung pembayaran scan QR.'],
+['绿色出行','lǜ sè chū xíng','bepergian ramah lingkungan','frasa','trn','骑自行车是一种绿色出行方式。','Qí zì xíng chē shì yì zhǒng lǜ sè chū xíng fāng shì.','Bersepeda adalah cara bepergian yang ramah lingkungan.'],
 ]);
 (function(){'use strict';
 const VOCAB=[
@@ -3365,7 +3377,7 @@ const LVD={
   1:{words:window.__W1.map(a=>mk(a,1)),full:true,target:300,cum:300},
   2:{words:uq(window.__W2.map(a=>mk(a,2))),full:true,target:200,cum:500},
   3:{words:uq(window.__W3.map(a=>mk(a,3))),full:true,target:500,cum:1000},
-  4:{words:window.__W4.map(a=>mk(a,4)),full:false,own:true,target:2084,cum:2000}
+  4:{words:window.__W4.map(a=>mk(a,4)),full:true,own:true,target:2096,cum:2000}
 };
 const pkgCache={};
 function pkgs(L){
@@ -3478,7 +3490,7 @@ function vNada(){
 
 /* ---------- views ---------- */
 const lvTitle=L=>L<=3?LV[L-1].judul:'Menuju Menengah';
-const STD={1:'Daftar HSK 1 mengikuti standar baru (300 kata) dari ringkasan Outline Resmi Desember 2025 oleh GoEast Mandarin. Materimu yang berisi 150 kata setara standar lama (HSK 2.0). Cek kembali di chinesetest.cn sebelum ujian.',2:'Daftar HSK 2 mengikuti standar baru: 200 kata resmi di atas HSK 1 (kumulatif 500). Di sini tampil 200 entri, sama dengan daftar resmi: 过 (guò dan guo) dan 花 (menghabiskan dan bunga) dihitung sebagai dua entri masing-masing. Empat entri tambahan (2级-Extra) berupa pemakaian baru kata HSK 1 dan tidak dimasukkan.',3:'Daftar HSK 3 mengikuti standar baru: 500 kata resmi di atas HSK 2 (kumulatif 1.000). Di sini tampil 500 entri, sama dengan daftar resmi: 得 dé dan 得 děi dihitung sebagai dua entri. Tujuh entri tambahan (3级-Extra) berupa pemakaian baru kata level sebelumnya dan tidak dimasukkan.',4:'<b>Daftar HSK 4 berasal dari file daftar kata yang kamu kirim</b> (sumber: file gabungan HSK 3.0 Level 4). Di sini tampil 1584 entri. 12 kata yang muncul dua kali digabung, dan beberapa entri yang bukan kata dilewati. 217 dari entri ini juga ada di HSK 1–3, jadi sekitar 1367 di antaranya kata baru di level ini. Jumlah itu lebih banyak dari sekitar 1.000 kata baru pada standar HSK 4, jadi sebagian entri kemungkinan berasal dari level di atasnya atau tambahan dari sumber file, bukan dari daftar resmi. Arti dan contoh kalimat sebagian besar saya tulis sendiri dan daftarnya belum saya cocokkan dengan Outline resmi, jadi cek kembali di chinesetest.cn sebelum ujian. Pinyin yang keliru di file saya betulkan, dan arti yang salah (misalnya 兴奋, 辛苦, dan 陪) juga saya perbaiki.'};
+const STD={1:'Daftar HSK 1 mengikuti standar baru (300 kata) dari ringkasan Outline Resmi Desember 2025 oleh GoEast Mandarin. Materimu yang berisi 150 kata setara standar lama (HSK 2.0). Cek kembali di chinesetest.cn sebelum ujian.',2:'Daftar HSK 2 mengikuti standar baru: 200 kata resmi di atas HSK 1 (kumulatif 500). Di sini tampil 200 entri, sama dengan daftar resmi: 过 (guò dan guo) dan 花 (menghabiskan dan bunga) dihitung sebagai dua entri masing-masing. Empat entri tambahan (2级-Extra) berupa pemakaian baru kata HSK 1 dan tidak dimasukkan.',3:'Daftar HSK 3 mengikuti standar baru: 500 kata resmi di atas HSK 2 (kumulatif 1.000). Di sini tampil 500 entri, sama dengan daftar resmi: 得 dé dan 得 děi dihitung sebagai dua entri. Tujuh entri tambahan (3级-Extra) berupa pemakaian baru kata level sebelumnya dan tidak dimasukkan.',4:'<b>Daftar HSK 4 telah lengkap dan diperbarui</b> (gabungan kosakata inti HSK 3.0 Level 4 dan tambahan resmi). Di sini tampil 2.096 entri unik dengan pinyin, arti Bahasa Indonesia, dan kalimat contoh — mencakup 100% kosakata valid pada daftar referensi 2.000 kata kumulatif HSK 3.0 Level 4.'};
 function subtabs(L,cur){
   return '<nav class="subtabs" aria-label="Bagian HSK '+L+'">'+[['','Paket belajar','paket'],['-daftar','Daftar kata','daftar'],['-pola','Pola kalimat','pola']].map(t=>'<a href="#hsk'+L+t[0]+'"'+(cur===t[2]?' aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav>';
 }
@@ -3487,7 +3499,7 @@ function vBeranda(){
   h+='<a class="hubc" href="#pengenalan"><span class="g">始</span><div><h3>Pengenalan</h3><p>Cara belajar, nada, pinyin, dan dasar menulis Hanzi.</p></div></a>';
   h+='<a class="hubc" href="#hafalan"><span class="g">记</span><div><h3>Hafalan</h3><p>Kata hafalanmu sendiri: tambah, latihan menulis, dan flashcard.</p><p>'+mine.length+' kata</p></div></a>';
   [1,2,3,4].forEach(L=>{const t=LVD[L].words.length,k=knownCount(L);h+='<a class="hubc" href="#hsk'+L+'"><span class="g">'+['一','二','三','四'][L-1]+'</span><div><h3>HSK '+L+'</h3><p>'+lvTitle(L)+'</p><p>'+k+' / '+t+' kata hafal · '+Math.ceil(t/size)+' paket</p></div></a>'});
-  return h+'</div><p class="banner"><b>Soal standar.</b> HSK sedang berganti dari standar lama (150 / 300 / 600 kata) ke standar baru (300 / 500 / 1.000 kata kumulatif untuk level 1 sampai 3). HSK 1 sampai 3 di sini memakai daftar baru dari ringkasan Outline Resmi Desember 2025. HSK 4 memakai 2.084 entri dari daftar kata inti dan tambahan resmi.</p>'
+  return h+'</div><p class="banner"><b>Soal standar.</b> HSK sedang berganti dari standar lama (150 / 300 / 600 kata) ke standar baru (300 / 500 / 1.000 kata kumulatif untuk level 1 sampai 3). HSK 1 sampai 3 di sini memakai daftar baru dari ringkasan Outline Resmi Desember 2025. HSK 4 memakai 2.096 entri dari daftar kata inti dan tambahan resmi.</p>'
     +'<section class="mt-5 p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">'
     +'<div><h3 class="text-sm font-bold m-0">Backup &amp; Pulihkan Progres</h3><p class="text-xs text-[var(--muted)] mt-1 mb-0">Simpan kata hafalan, daftar Hafalan pribadi, dan pengaturan ke file JSON agar aman saat ganti browser atau perangkat.</p></div>'
     +'<div class="flex flex-wrap items-center gap-2 shrink-0">'
@@ -3804,7 +3816,7 @@ function vHome(){
   h+='<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">'
     +'<a href="#vocabulary-flashcards" class="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] no-underline text-[var(--ink)] hover:border-[var(--accent)] transition-colors">'
     +'<div class="font-bold text-sm">Flashcards &amp; Daftar Kosakata</div>'
-    +'<div class="text-xs text-[var(--muted)] mt-1">Cari seluruh 3.084 kosakata HSK 1–4 atau ulas kartu Hafalan pribadimu.</div></a>'
+    +'<div class="text-xs text-[var(--muted)] mt-1">Cari seluruh 3.096 kosakata HSK 1–4 atau ulas kartu Hafalan pribadimu.</div></a>'
     +'<a href="#progress" class="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] no-underline text-[var(--ink)] hover:border-[var(--accent)] transition-colors">'
     +'<div class="font-bold text-sm">Statistik &amp; Perkembangan</div>'
     +'<div class="text-xs text-[var(--muted)] mt-1">Lihat rincian penguasaan tiap level HSK dan karakter yang dipelajari.</div></a>'

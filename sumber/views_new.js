@@ -85,7 +85,7 @@ function vHome(){
   h+='<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">'
     +'<a href="#vocabulary-flashcards" class="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] no-underline text-[var(--ink)] hover:border-[var(--accent)] transition-colors">'
     +'<div class="font-bold text-sm">Flashcards &amp; Daftar Kosakata</div>'
-    +'<div class="text-xs text-[var(--muted)] mt-1">Cari seluruh 3.084 kosakata HSK 1–4 atau ulas kartu Hafalan pribadimu.</div></a>'
+    +'<div class="text-xs text-[var(--muted)] mt-1">Cari seluruh 3.096 kosakata HSK 1–4 atau ulas kartu Hafalan pribadimu.</div></a>'
     +'<a href="#progress" class="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] no-underline text-[var(--ink)] hover:border-[var(--accent)] transition-colors">'
     +'<div class="font-bold text-sm">Statistik &amp; Perkembangan</div>'
     +'<div class="text-xs text-[var(--muted)] mt-1">Lihat rincian penguasaan tiap level HSK dan karakter yang dipelajari.</div></a>'
