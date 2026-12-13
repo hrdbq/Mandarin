@@ -127,7 +127,8 @@ function vPkg(r){
 function vMq(L,pk,total){
   if(mq.done){
     const pct=Math.round(mq.score/mq.qs.length*100);
-    return '<div class="qbox"><div class="score">'+mq.score+' / '+mq.qs.length+'</div><p class="muted">'+pct+'% benar. Kata yang benar ditandai hafal.</p></div>'+(mq.wrong.length?'<h3>Perlu diulang</h3><div class="wlist2">'+mq.wrong.map(wordRow).join('')+'</div>':'')+'<div class="row"><button class="btn primary" data-act="mqRestart">Ulangi latihan</button>'+(pk.n<total?'<a class="btn" href="#hsk'+L+'-p'+(pk.n+1)+'">Paket berikutnya</a>':'<a class="btn" href="#hsk'+L+'">Semua paket</a>')+'</div>';
+    const nextBtn=pk?(pk.n<total?'<a class="btn" href="#hsk'+L+'-p'+(pk.n+1)+'">Paket berikutnya</a>':'<a class="btn" href="#hsk'+L+'">Semua paket</a>'):'<button class="btn" data-act="pracNew">Acak soal baru</button>';
+    return '<div class="qbox"><div class="score">'+mq.score+' / '+mq.qs.length+'</div><p class="muted">'+pct+'% benar. Kata yang benar ditandai hafal.</p></div>'+(mq.wrong.length?'<h3>Perlu diulang</h3><div class="wlist2">'+mq.wrong.map(wordRow).join('')+'</div>':'')+'<div class="row"><button class="btn primary" data-act="mqRestart">Ulangi latihan</button>'+nextBtn+'</div>';
   }
   const q=mq.qs[mq.idx],w=q.w,hzq=q.type==='id-hz';
   let h='<div><div class="meter-l"><span>Soal '+(mq.idx+1)+' dari '+mq.qs.length+'</span><span>Benar '+mq.score+'</span></div><div class="meter"><i style="width:'+Math.round(mq.idx/mq.qs.length*100)+'%"></i></div></div><div class="qbox">'+(hzq?'<div class="qid">'+esc(w.id)+'</div><p class="muted">Pilih Hanzi yang tepat</p>':'<div class="qhz">'+esc(w.hz)+'</div><p class="muted">Apa artinya?</p>')+'</div><div class="opts">';
