@@ -145,7 +145,7 @@ function vVocabulary(r){
     +'</div>';
   h+='<div class="searchrow"><input id="sear" type="search" placeholder="Cari hanzi, pinyin, atau arti di HSK '+vocLv+'..." value="'+esc(dl.q)+'"></div>';
   h+='<div class="chips" style="margin-bottom:14px"><button type="button" class="chip'+(dl.tp===''?' on':'')+'" data-act="dlTp" data-v="">Semua</button>'
-    +TORD.filter(k=>LVD[vocLv].words.some(w=>w.tp===k)).map(k=>'<button type="button" class="chip'+(dl.tp===k?' on':'')+'" data-act="dlTp" data-v="'+k+'">'+TOPICS[k]+'</button>').join('')
+    +TORD.filter(k=>LVD[vocLv].words.some(w=>w.tp===k)).map(k=>'<button type="button" class="chip'+(dl.tp===k?' on':'')+'" data-act="dlTp" data-v="'+k+'">'+TOPIC[k]+'</button>').join('')
     +'</div><div id="dlist">'+dlistHtml(vocLv)+'</div>';
   return h;
 }
@@ -192,7 +192,7 @@ function vPractice(r){
 
 function vProgress(){
   const tot=totalAllWords(),kn=totalKnownWords(),pct=tot?Math.round(kn/tot*100):0;
-  const chCount=Object.keys(CH||{}).length;
+  const chCount=Object.keys(chd||{}).length;
   let h='<section class="pagehead"><h2>Progress · Statistik &amp; Perkembangan</h2>'
     +'<p class="lead">Pantau pencapaian hafalan kosakata di seluruh level HSK 1–4 dan latihan pribadimu.</p></section>';
 
