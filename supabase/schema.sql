@@ -8,6 +8,9 @@ create table if not exists public.user_progress (
 
 alter table public.user_progress enable row level security;
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.user_progress to authenticated;
+
 drop policy if exists "Users can view own progress" on public.user_progress;
 create policy "Users can view own progress"
   on public.user_progress for select
