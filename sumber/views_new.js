@@ -27,7 +27,7 @@ function vLogin(){
       +'</div></div>';
   }
   const tabs=[['login','Masuk'],['signup','Daftar Akun'],['magic','Magic Link']];
-  return '<div class="max-w-md mx-auto mt-4 p-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)]">'
+  return '<div class="w-full max-w-md mx-auto p-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)]">'
     +'<div class="flex items-center gap-2.5 mb-4">'
     +'<span class="w-10 h-10 rounded-xl grid place-items-center bg-[var(--accent-soft)] text-[var(--accent)] font-bold hz text-xl">汉</span>'
     +'<div><h2 class="m-0 text-lg">Akun Belajar HSK</h2><p class="text-xs text-[var(--muted)] m-0">Sinkronkan hafalan &amp; flashcards di laptop dan HP</p></div></div>'
@@ -48,9 +48,9 @@ function vLogin(){
     +'<button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] border-0 cursor-pointer mt-1"'+(typeof syncState!=='undefined'&&syncState.busy?' disabled':'')+'>'
     +(typeof syncState!=='undefined'&&syncState.busy?'Memproses...':(loginTab==='login'?'Masuk':loginTab==='signup'?'Daftar Sekarang':'Kirim Magic Link'))+'</button>'
     +'</form>'
-    +'<div class="mt-4 pt-3 border-t border-[var(--line)] flex justify-between items-center text-xs">'
-    +'<a href="#home" class="text-[var(--muted)] no-underline hover:text-[var(--ink)]">← Lanjut tanpa login</a>'
-    +'<span class="text-[var(--muted)]">Data lokal tetap tersimpan</span>'
+    +'<div class="mt-4 pt-3 border-t border-[var(--line)] flex justify-between items-center text-xs text-[var(--muted)]">'
+    +'<span>Belajar HSK · HSK 1–4</span>'
+    +'<span>Cloud Sync Supabase</span>'
     +'</div></div>';
 }
 

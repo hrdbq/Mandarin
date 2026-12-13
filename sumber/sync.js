@@ -3,7 +3,7 @@ const SB_URL='https://qjpkxvaeagkfbxbjbduw.supabase.co';
 const SB_KEY='sb_publishable_l2SXqHQHFpz9U6L9WP2trA_raddbIjO';
 const SYNC_KEYS=['hsk.known','hsk.size','hsk.mine','hsk.mine.v','hsk.msize','hsk.chars','hsk.exs','hsk.theme'];
 var sb=(window.supabase&&typeof window.supabase.createClient==='function')?window.supabase.createClient(SB_URL,SB_KEY):null;
-var syncState={user:null,busy:false,msg:'',lastSync:store.get('hsk.lastSync','')};
+var syncState={user:null,checking:!!sb,busy:false,msg:'',lastSync:store.get('hsk.lastSync','')};
 var pushTimer=null,syncPaused=false;
 
 function collectLocalData(){
@@ -129,21 +129,26 @@ async function sbLogout(){
   if(!sb)return;
   await sb.auth.signOut();
   syncState.user=null;
-  syncState.msg='Berhasil keluar dari akun cloud.';
+  syncState.msg='Berhasil keluar dari akun.';
   render();
 }
 
 if(sb){
   sb.auth.getSession().then(({data})=>{
+    syncState.checking=false;
     if(data&&data.session&&data.session.user){
       syncState.user=data.session.user;
       syncNow('merge');
+    }else{
+      render();
     }
-  });
+  }).catch(()=>{syncState.checking=false;render()});
   sb.auth.onAuthStateChange((_ev,session)=>{
+    syncState.checking=false;
     const u=session&&session.user?session.user:null;
     const changed=(u&&u.id)!==(syncState.user&&syncState.user.id);
     syncState.user=u;
     if(u&&changed)syncNow('merge');
+    else if(!u&&changed)render();
   });
 }

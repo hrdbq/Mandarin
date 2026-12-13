@@ -28,6 +28,16 @@ function parse(){
 }
 function pengTabs(cur){return '<nav class="subtabs" aria-label="Pengenalan">'+[['','Cara belajar','cara'],['-nada','Nada','nada'],['-pinyin','Pinyin','pinyin'],['-tulis','Tulis Hanzi','tulis']].map(t=>'<a href="#pengenalan'+t[0]+'"'+(cur===t[2]?' aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav>'}
 function render(){
+  const locked=typeof syncState!=='undefined'&&!syncState.user;
+  if(document.body)document.body.classList.toggle('auth-locked',locked);
+  if(locked){
+    $('#view').innerHTML=syncState.checking
+      ?'<div class="w-full max-w-md mx-auto p-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-center text-sm text-[var(--muted)]">Memeriksa sesi login...</div>'
+      :vLogin();
+    document.title='Masuk · Belajar HSK';
+    if(window.lucide)lucide.createIcons();
+    return;
+  }
   const r=parse();let h;
   if(r.g==='home')h=vHome();
   else if(r.g==='learn')h=vLearn();
