@@ -42,7 +42,7 @@ function speak(text,cb){
   if(!TTS){if(cb)cb();return}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.8;if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u)}catch(e){if(cb)cb()}
 }
-const spkBtn=(t,x)=>TTS?'<button class="icon" data-act="say" data-t="'+esc(t)+'" aria-label="Dengarkan"'+(x||'')+'>'+SPK+'</button>':'';
+const spkBtn=(t,x)=>TTS?'<button type="button" class="spk" data-act="say" data-t="'+esc(t)+'" aria-label="Dengarkan"'+(x||'')+'>'+SPK+'</button>':'';
 const chips=(cur,act,opts)=>'<div class="chips" role="group">'+opts.map(o=>'<button class="chip'+(cur===o[0]?' on':'')+'" data-act="'+act+'" data-v="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>').join('')+'</div>';
 
 /* ---------- words ---------- */

@@ -148,8 +148,8 @@ function vocListHtml(L){
     return '<details class="drow"><summary><span class="hz">'+hzTone(w.hz,w.py)+'</span>'
       +'<span><b class="pinyin">'+py(w.py)+'</b>'+(L===0?' <span class="pos" style="font-size:.72rem;padding:1px 6px">HSK '+lv+'</span>':'')+'<br><span class="muted">'+esc(w.id)+'</span></span>'
       +'<span class="kdot'+(isk?' on':'')+'" title="'+(isk?'Hafal':'Belum hafal')+'"></span></summary>'
-      +'<div class="ex2"><div class="meta">'+(w.pos?'<span class="pos">'+esc(w.pos)+'</span>':'')+'<span class="pos">'+TOPIC[w.tp]+'</span>'+spkBtn(w.hz,' style="width:32px;height:32px"')+'</div>'
-      +(e?'<div class="hz" style="font-size:1.25rem">'+hzTone(e[0],e[1],w.hz)+'</div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div>':'<div class="muted">Contoh kalimat belum tersedia.</div>')
+      +'<div class="ex2"><div class="meta">'+spkBtn(w.hz)+(w.pos?'<span class="pos">'+esc(w.pos)+'</span>':'')+'<span class="pos">'+TOPIC[w.tp]+'</span></div>'
+      +(e?'<div class="flex items-center gap-1.5">'+spkBtn(e[0])+'<div class="hz" style="font-size:1.25rem">'+hzTone(e[0],e[1],w.hz)+'</div></div><div class="pinyin">'+py(e[1])+'</div><div class="muted">'+esc(e[2])+'</div>':'<div class="muted">Contoh kalimat belum tersedia.</div>')
       +'<div class="flex flex-wrap gap-2 mt-2.5 pt-2 border-t border-[var(--line)]">'
       +'<button type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border '+(isk?'bg-[var(--good-soft)] text-[var(--good)] border-[var(--good)]':'bg-transparent text-[var(--ink)] border-[var(--line-strong)]')+'" data-act="togKnown" data-v="'+esc(w.k)+'">'+(isk?'✓ Sudah Hafal':'Tandai Hafal')+'</button>'
       +'<button type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border '+(ism?'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]':'bg-transparent text-[var(--ink)] border-[var(--line-strong)]')+'" data-act="togMineVoc" data-v="'+esc(w.hz+'|'+w.py)+'">'+(ism?'✓ Di Hafalan Saya':'+ Hafalan Saya')+'</button>'

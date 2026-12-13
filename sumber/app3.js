@@ -68,7 +68,7 @@ function vMineWrite(){
   h+=padHtml();
   h+='<div class="row"><button class="btn'+(mui.hw==='anim'?' primary':'')+'" data-act="mHw" data-v="anim">Lihat urutan goresan</button><button class="btn'+(mui.hw==='quiz'?' primary':'')+'" data-act="mHw" data-v="quiz">Tes urutan goresan</button>'+(mui.hw?'<button class="btn" data-act="mHw" data-v="">Tutup</button>':'')+'</div>';
   if(mui.hw)h+='<div class="hwbox"><div id="hw" class="hwc"></div><p class="note" id="hwmsg">Memuat urutan goresan…</p></div>';
-  if(m.ex)h+='<div class="use"><div class="ex" style="border:0;padding:0"><div class="txt"><div class="hz">'+hzSp(m.ex[0],m.ex[1],m.hz)+'</div><div class="pinyin">'+py(m.ex[1])+'</div><div class="muted">'+esc(m.ex[2])+'</div></div>'+spkBtn(m.ex[0])+'</div></div>';
+  if(m.ex)h+='<div class="use"><div class="ex" style="border:0;padding:0"><div class="txt"><div class="flex items-center gap-1.5">'+spkBtn(m.ex[0])+'<div class="hz">'+hzSp(m.ex[0],m.ex[1],m.hz)+'</div></div><div class="pinyin">'+py(m.ex[1])+'</div><div class="muted">'+esc(m.ex[2])+'</div></div></div></div>';
   h+='<section class="exs"><h3>Contoh kalimat HSK 1–6</h3><div id="exbox">'+exsHtml(m)+'</div></section>';
   h+='<div id="chp">'+chpHtml()+'</div>';
   h+=mui.del===m.k?'<div class="row"><span>Hapus '+esc(m.hz)+' dari daftar hafalan?</span><button class="btn warn" data-act="mDelYes">Ya, hapus</button><button class="btn" data-act="mDelNo">Batal</button></div>':'<div class="row"><button class="btn" data-act="mDel">Hapus dari daftar</button></div>';
@@ -195,7 +195,7 @@ const setChp=()=>{const el=$('#chp');if(el)el.innerHTML=chpHtml()};
 function exsHtml(m){
   const list=exs[m.k],st=gen.st[m.k];
   let h='';
-  if(list&&list.length)h+='<div class="exl">'+list.map(e=>'<div class="exr"><span class="lvb">HSK '+e.lv+'</span><div class="txt"><div class="hz">'+hzSp(e.hz,e.py,m.hz)+'</div><div class="pinyin">'+py(e.py)+'</div><div class="muted">'+esc(e.id)+'</div></div>'+spkBtn(e.hz)+'</div>').join('')+'</div><p class="note muted">Klik hanzi mana pun untuk melihat artinya. Kalimat ditulis oleh Claude dan belum dicek penutur asli.</p>';
+  if(list&&list.length)h+='<div class="exl">'+list.map(e=>'<div class="exr"><span class="lvb">HSK '+e.lv+'</span><div class="txt"><div class="flex items-center gap-1.5">'+spkBtn(e.hz)+'<div class="hz">'+hzSp(e.hz,e.py,m.hz)+'</div></div><div class="pinyin">'+py(e.py)+'</div><div class="muted">'+esc(e.id)+'</div></div></div>').join('')+'</div><p class="note muted">Klik hanzi mana pun untuk melihat artinya. Kalimat ditulis oleh Claude dan belum dicek penutur asli.</p>';
   if(st==='run')return h+'<p class="note">Claude sedang menulis contoh kalimat. Biasanya perlu setengah menit.</p>';
   if(st&&st.indexOf('err:')===0){
     const code=st.slice(4);
