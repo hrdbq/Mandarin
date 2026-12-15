@@ -52,6 +52,8 @@ function render(){
   $('#view').innerHTML=h;
   document.querySelectorAll('[data-r]').forEach(a=>{if(a.dataset.r===(r.nav||r.g))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#count').textContent=known.size+' kata hafal';
+  const tt=$('#top-title');
+  if(tt){const m={home:'Home',learn:'Learn',vocabulary:'Vocabulary',practice:'Practice',progress:'Progress',profile:'Profile'};tt.textContent=m[r.nav||r.g]||'Belajar HSK'}
   document.title='Belajar HSK';
   if($('#pad'))mountPad();
   if($('#hw'))mountHW();

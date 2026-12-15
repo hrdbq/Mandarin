@@ -32,7 +32,6 @@ NAV = [
     ("vocabulary", "layers", "Vocabulary", "Kosakata dan flashcards"),
     ("practice", "target", "Practice", "Latihan dan evaluasi"),
     ("progress", "trending-up", "Progress", "Statistik dan perkembangan"),
-    ("profile", "user", "Profile", "Pengaturan dan preferensi"),
 ]
 
 
@@ -104,9 +103,15 @@ def build(include_n: bool = False) -> Path:
         '<span class="count" id="count2"></span>'
         '</aside>'
         '<div style="min-width:0">'
-        '<header class="top"><div class="wrap bar">'
-        '<a class="brand" href="#home"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>'
+        '<header class="top"><div class="wrap bar topbar">'
+        '<div class="top-left">'
+        '<a class="brand top-brand" href="#home"><span class="brand-hz" aria-hidden="true">汉</span><span>Belajar HSK</span></a>'
+        '<span class="top-title" id="top-title">Home</span>'
+        '</div>'
+        '<div class="top-right">'
         '<span class="count" id="count"></span>'
+        f'<a href="#profile" data-r="profile" class="hdr-prof" aria-label="Profile">{ICONS["user"]}<span>Profile</span></a>'
+        '</div>'
         '</div></header>'
         '<main class="wrap" id="view"></main>'
         '</div></div>'
