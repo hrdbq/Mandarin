@@ -27,10 +27,12 @@ function parse(){
   return {g:'home',nav:'home'};
 }
 function pengTabs(cur){return '<nav class="subtabs" aria-label="Pengenalan">'+[['','Cara belajar','cara'],['-nada','Nada','nada'],['-pinyin','Pinyin','pinyin'],['-tulis','Tulis Hanzi','tulis']].map(t=>'<a href="#pengenalan'+t[0]+'"'+(cur===t[2]?' aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav>'}
+let lastRouteKey='';
 function render(){
   const locked=typeof syncState!=='undefined'&&!syncState.user;
   if(document.body)document.body.classList.toggle('auth-locked',locked);
   if(locked){
+    lastRouteKey='auth';
     $('#view').innerHTML=syncState.checking
       ?'<div class="w-full max-w-md mx-auto p-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] text-center text-sm text-[var(--muted)]">Memeriksa sesi login...</div>'
       :vLogin();
@@ -49,7 +51,12 @@ function render(){
   else if(r.g==='pengenalan'){h=pengTabs(r.sub)+({cara:vCara,nada:vNada,pinyin:vPinyin,tulis:vTulisIntro}[r.sub])()}
   else if(r.g==='hafalan')h=vHafalan(r);
   else h=r.sub==='pkg'?vPkg(r):vLevel(r);
-  $('#view').innerHTML=h;
+  const vw=$('#view'),rk=r.g+'|'+(r.sub||'')+'|'+(r.L||'')+'|'+(r.n||'');
+  vw.innerHTML=h;
+  if(rk!==lastRouteKey){
+    lastRouteKey=rk;
+    if(vw.classList){vw.classList.remove('view-enter');void vw.offsetWidth;vw.classList.add('view-enter')}
+  }
   document.querySelectorAll('[data-r]').forEach(a=>{if(a.dataset.r===(r.nav||r.g))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#count').textContent=known.size+' kata hafal';
   const tt=$('#top-title');
