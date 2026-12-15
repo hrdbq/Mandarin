@@ -79,6 +79,7 @@ const ACT={
   playpk:()=>{const ws=curPk().words;let k=0;(function s(){if(k>=ws.length)return;const t=ws[k++].hz;speak(t,()=>setTimeout(s,500))})()},
   padPick:(b,v)=>{pad.i=+v;pad.strokes=[];render()},
   padGhost:()=>{pad.ghost=!pad.ghost;render()},
+  padSnap:()=>{pad.snap=!pad.snap;render()},
   padUndo:()=>{pad.strokes.pop();render()},
   padClear:()=>{pad.strokes=[];render()},
   mqAns:(b,v)=>{if(mq.ans!==null)return;const q=mq.qs[mq.idx];mq.ans=+v;if(q.opts[mq.ans].hz===q.w.hz){mq.score++;known.add(q.w.k)}else{mq.wrong.push(q.w);known.delete(q.w.k)}saveKnown();render()},
