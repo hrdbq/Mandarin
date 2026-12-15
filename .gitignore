@@ -1,4 +1,5 @@
 *.zip
+screenshots/
 node_modules/
 __pycache__/
 *.pyc
