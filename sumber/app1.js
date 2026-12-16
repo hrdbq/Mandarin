@@ -90,17 +90,22 @@ function fixStroke(st){
     const d=Math.abs(dy*st[i][0]-dx*st[i][1]+p1[0]*p0[1]-p1[1]*p0[0])/len;
     if(d>maxD)maxD=d;
   }
-  if(maxD<0.045&&maxD/len<0.14){
-    if(Math.abs(dy)<len*0.14)p1[1]=p0[1];
-    else if(Math.abs(dx)<len*0.14)p1[0]=p0[0];
+  const isHoriz=Math.abs(dy)<len*0.16,isVert=Math.abs(dx)<len*0.16;
+  if((isHoriz||isVert)&&maxD<0.038){
+    if(isHoriz)p1[1]=p0[1];
+    else p1[0]=p0[0];
     return [p0,p1];
   }
-  const out=[p0];
-  for(let i=1;i<st.length-1;i++){
-    out.push([(st[i-1][0]+st[i][0]*2+st[i+1][0])/4,(st[i-1][1]+st[i][1]*2+st[i+1][1])/4]);
+  let cur=st;
+  for(let pass=0;pass<2;pass++){
+    const out=[p0];
+    for(let i=1;i<cur.length-1;i++){
+      out.push([(cur[i-1][0]+cur[i][0]*2+cur[i+1][0])/4,(cur[i-1][1]+cur[i][1]*2+cur[i+1][1])/4]);
+    }
+    out.push(p1);
+    cur=out;
   }
-  out.push(p1);
-  return out;
+  return cur;
 }
 function padHtml(){
   const cur=pad.list[pad.i];
