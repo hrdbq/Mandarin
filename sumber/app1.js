@@ -96,8 +96,16 @@ function fixStroke(st){
     else p1[0]=p0[0];
     return [p0,p1];
   }
-  let cur=st;
+  const dec=[p0];
+  let last=p0;
+  for(let i=1;i<st.length-1;i++){
+    if(Math.hypot(st[i][0]-last[0],st[i][1]-last[1])>=0.045){dec.push(st[i]);last=st[i]}
+  }
+  if(Math.hypot(p1[0]-last[0],p1[1]-last[1])<0.025&&dec.length>1)dec[dec.length-1]=p1;
+  else dec.push(p1);
+  let cur=dec;
   for(let pass=0;pass<2;pass++){
+    if(cur.length<3)break;
     const out=[p0];
     for(let i=1;i<cur.length-1;i++){
       out.push([(cur[i-1][0]+cur[i][0]*2+cur[i+1][0])/4,(cur[i-1][1]+cur[i][1]*2+cur[i+1][1])/4]);
