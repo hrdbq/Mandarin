@@ -3401,7 +3401,8 @@ const chars=ws=>{const seen=new Set(),o=[];ws.forEach(w=>{const cs=Array.from(w.
 const hlEx=(s,hz)=>{const e=esc(s),h=esc(hz);return e.split(h).join('<span class="hl">'+h+'</span>')};
 
 /* ---------- writing pad ---------- */
-const pad={list:[],i:0,ghost:true,snap:true,strokes:[]};
+const pad={list:[],i:0,ghost:true,snap:true,guide:true,strokes:[]};
+let padWriter=null;
 function fixStroke(st){
   if(!st||st.length<3)return st;
   const p0=st[0],p1=[st[st.length-1][0],st[st.length-1][1]];
@@ -3439,42 +3440,87 @@ function fixStroke(st){
 }
 function padHtml(){
   const cur=pad.list[pad.i];
+  const btns=pad.guide
+    ?'<button class="btn" data-act="padGhost" aria-pressed="'+pad.ghost+'">Bayangan: '+(pad.ghost?'nyala':'mati')+'</button><button class="btn" data-act="padGuide" aria-pressed="true">Mode: Terpandu</button><button class="btn" data-act="padAnim">Lihat urutan</button><button class="btn warn" data-act="padClear">Ulangi</button>'
+    :'<button class="btn" data-act="padGhost" aria-pressed="'+pad.ghost+'">Bayangan: '+(pad.ghost?'nyala':'mati')+'</button><button class="btn" data-act="padGuide" aria-pressed="false">Mode: Bebas</button><button class="btn" data-act="padSnap" aria-pressed="'+pad.snap+'">Rapikan garis: '+(pad.snap?'nyala':'mati')+'</button><button class="btn" data-act="padUndo">Batalkan</button><button class="btn warn" data-act="padClear">Hapus</button>';
   return '<div class="picker" id="picker">'+pad.list.map((c,k)=>'<button class="'+(k===pad.i?'on':'')+'" data-act="padPick" data-v="'+k+'" aria-label="Karakter '+esc(c.c)+'">'+esc(c.c)+'</button>').join('')+'</div>'
-   +'<div class="pad field" id="pad"><div class="ghost'+(pad.ghost?'':' off')+'" id="ghost">'+esc(cur.c)+'</div><canvas id="cv" aria-label="Area menulis"></canvas></div>'
-   +'<div class="row split"><span class="note">Goresan: <b id="sc">0</b></span><div class="row">'+spkBtn(cur.from||cur.c)+'<button class="btn" data-act="padGhost" aria-pressed="'+pad.ghost+'">Bayangan: '+(pad.ghost?'nyala':'mati')+'</button><button class="btn" data-act="padSnap" aria-pressed="'+pad.snap+'">Rapikan garis: '+(pad.snap?'nyala':'mati')+'</button><button class="btn" data-act="padUndo">Batalkan</button><button class="btn warn" data-act="padClear">Hapus</button></div></div>'
+   +'<div class="pad field" id="pad"><div class="ghost'+(pad.ghost?'':' off')+'" id="ghost">'+esc(cur.c)+'</div><canvas id="cv" aria-label="Area menulis"></canvas><div id="hw-pad" style="position:absolute;inset:0;display:grid;place-items:center"></div></div>'
+   +'<div class="row split"><span class="note">Goresan: <b id="sc">0</b></span><div class="row">'+spkBtn(cur.from||cur.c)+btns+'</div></div>'
+   +'<p class="note muted" id="pad-msg" style="margin:0">'+(pad.guide?'Tulis mengikuti arah goresan. Jika sesuai, bayangan otomatis berubah jadi hitam satu per satu.':'Mode bebas: tulis bebas di atas kanvas.')+'</p>'
    +'<div class="row"><span class="hz" style="font-size:2rem">'+hzTone(cur.c,cur.py)+'</span><div><div class="pinyin">'+py(cur.py)+'</div><div class="muted">'+esc(cur.id)+'</div></div></div>';
 }
 function mountPad(){
-  const padEl=$('#pad'),cv=$('#cv');if(!padEl||!cv)return;
+  const padEl=$('#pad'),cv=$('#cv'),hwEl=$('#hw-pad');if(!padEl||!cv)return;
   const s=padEl.clientWidth,d=window.devicePixelRatio||1;
-  cv.width=Math.round(s*d);cv.height=Math.round(s*d);
   const g=$('#ghost');if(g)g.style.fontSize=(s*.74)+'px';
-  const ctx=cv.getContext('2d');
-  const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#000';
-  function redraw(){
-    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
-    ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=Math.max(5,s*.035);
-    pad.strokes.forEach(st=>{
-      if(st.length===1){ctx.beginPath();ctx.arc(st[0][0]*s,st[0][1]*s,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();return}
-      ctx.beginPath();ctx.moveTo(st[0][0]*s,st[0][1]*s);
-      if(st.length===2){ctx.lineTo(st[1][0]*s,st[1][1]*s)}
-      else{
-        for(let i=1;i<st.length-1;i++){
-          const mx=(st[i][0]+st[i+1][0])*s/2,my=(st[i][1]+st[i+1][1])*s/2;
-          ctx.quadraticCurveTo(st[i][0]*s,st[i][1]*s,mx,my);
+  const st=getComputedStyle(document.documentElement);
+  const ink=st.getPropertyValue('--ink').trim()||'#000';
+  const outlineCol=st.getPropertyValue('--line-strong').trim()||'#ccc';
+  const accentCol=st.getPropertyValue('--accent').trim()||'#B1223F';
+  padWriter=null;
+  const mountFree=()=>{
+    if(hwEl)hwEl.style.display='none';
+    cv.style.display='block';
+    if(g)g.style.display='';
+    cv.width=Math.round(s*d);cv.height=Math.round(s*d);
+    const ctx=cv.getContext('2d');
+    function redraw(){
+      ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+      ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=Math.max(5,s*.035);
+      pad.strokes.forEach(st=>{
+        if(st.length===1){ctx.beginPath();ctx.arc(st[0][0]*s,st[0][1]*s,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();return}
+        ctx.beginPath();ctx.moveTo(st[0][0]*s,st[0][1]*s);
+        if(st.length===2){ctx.lineTo(st[1][0]*s,st[1][1]*s)}
+        else{
+          for(let i=1;i<st.length-1;i++){
+            const mx=(st[i][0]+st[i+1][0])*s/2,my=(st[i][1]+st[i+1][1])*s/2;
+            ctx.quadraticCurveTo(st[i][0]*s,st[i][1]*s,mx,my);
+          }
+          ctx.lineTo(st[st.length-1][0]*s,st[st.length-1][1]*s);
         }
-        ctx.lineTo(st[st.length-1][0]*s,st[st.length-1][1]*s);
-      }
-      ctx.stroke();
+        ctx.stroke();
+      });
+      const sc=$('#sc');if(sc)sc.textContent=pad.strokes.length;
+    }
+    const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+    let cur=null;
+    cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];pad.strokes.push(cur);redraw()});
+    cv.addEventListener('pointermove',e=>{if(!cur)return;cur.push(pt(e));redraw()});
+    const end=()=>{if(cur&&pad.snap&&pad.strokes.length){pad.strokes[pad.strokes.length-1]=fixStroke(cur);redraw()}cur=null};
+    cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+    redraw();
+  };
+  if(pad.guide&&hwEl&&typeof loadHW==='function'){
+    const curCh=pad.list[pad.i];
+    cv.style.display='none';
+    if(g)g.style.display='none';
+    hwEl.style.display='grid';
+    hwEl.innerHTML='';
+    loadHW(ok=>{
+      if($('#hw-pad')!==hwEl)return;
+      if(!ok){const m=$('#pad-msg');if(m)m.textContent='Mode terpandu butuh koneksi internet. Beralih ke kanvas bebas.';mountFree();return}
+      try{
+        const sc=$('#sc');if(sc)sc.textContent='0';
+        const wr=HanziWriter.create(hwEl,curCh.c,{
+          width:s,height:s,padding:Math.round(s*.08),
+          showOutline:pad.ghost,showCharacter:false,
+          strokeColor:ink,outlineColor:outlineCol,drawingColor:ink,
+          highlightColor:accentCol,radicalColor:ink,
+          drawingWidth:Math.max(12,Math.round(s*.055)),
+          strokeAnimationSpeed:1.2,delayBetweenStrokes:200,
+          onLoadCharDataError:()=>{const m=$('#pad-msg');if(m)m.textContent='Data goresan tidak tersedia, beralih ke kanvas bebas.';mountFree()}
+        });
+        padWriter=wr;
+        wr.quiz({
+          leniency:1.35,showHintAfterMisses:2,highlightOnComplete:true,
+          onCorrectStroke:d=>{const sc2=$('#sc');if(sc2)sc2.textContent=d.strokeNum+1},
+          onComplete:()=>{const m=$('#pad-msg');if(m)m.textContent='Selesai! Semua goresan tepat.'}
+        });
+      }catch(e){mountFree()}
     });
-    const sc=$('#sc');if(sc)sc.textContent=pad.strokes.length;
+  }else{
+    mountFree();
   }
-  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
-  let cur=null;
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}cur=[pt(e)];pad.strokes.push(cur);redraw()});
-  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.push(pt(e));redraw()});
-  const end=()=>{if(cur&&pad.snap&&pad.strokes.length){pad.strokes[pad.strokes.length-1]=fixStroke(cur);redraw()}cur=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  redraw();
   const on=document.querySelector('#picker .on');if(on&&on.scrollIntoView){try{on.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
 }
 
@@ -3709,9 +3755,11 @@ const ACT={
   playpk:()=>{const ws=curPk().words;let k=0;(function s(){if(k>=ws.length)return;const t=ws[k++].hz;speak(t,()=>setTimeout(s,500))})()},
   padPick:(b,v)=>{pad.i=+v;pad.strokes=[];render()},
   padGhost:()=>{pad.ghost=!pad.ghost;render()},
+  padGuide:()=>{pad.guide=!pad.guide;pad.strokes=[];render()},
+  padAnim:()=>{if(padWriter)padWriter.animateCharacter({onComplete:()=>mountPad()})},
   padSnap:()=>{pad.snap=!pad.snap;render()},
   padUndo:()=>{pad.strokes.pop();render()},
-  padClear:()=>{pad.strokes=[];render()},
+  padClear:()=>{pad.strokes=[];if(pad.guide)mountPad();else render()},
   mqAns:(b,v)=>{if(mq.ans!==null)return;const q=mq.qs[mq.idx];mq.ans=+v;if(q.opts[mq.ans].hz===q.w.hz){mq.score++;known.add(q.w.k)}else{mq.wrong.push(q.w);known.delete(q.w.k)}saveKnown();render()},
   mqNext:()=>{mq.idx++;mq.ans=null;if(mq.idx>=mq.qs.length)mq.done=true;render()},
   mqRestart:()=>{const r=parse();if(r.g==='practice')startPracQuiz(pracLv,true);else mqStart(r.L,curPk());render()},
