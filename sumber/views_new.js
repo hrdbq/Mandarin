@@ -1,6 +1,6 @@
 /* ---------- 6-section app views (Home, Learn, Vocabulary, Practice, Progress, Profile) ---------- */
 let vocLv=+store.get('hsk.voclv',0);if(!(vocLv>=0&&vocLv<=4))vocLv=0;
-let vocShowAll=false;
+let vocShowAll=false,vocWriteWord=null;
 let pracLv=+store.get('hsk.praclv',1);if(!(pracLv>=1&&pracLv<=4))pracLv=1;
 let pracWriteMode='mine';
 let themePref=store.get('hsk.theme','system');
@@ -153,6 +153,7 @@ function vocListHtml(L){
       +'<div class="flex flex-wrap gap-2 mt-2.5 pt-2 border-t border-[var(--line)]">'
       +'<button type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border '+(isk?'bg-[var(--good-soft)] text-[var(--good)] border-[var(--good)]':'bg-transparent text-[var(--ink)] border-[var(--line-strong)]')+'" data-act="togKnown" data-v="'+esc(w.k)+'">'+(isk?'✓ Sudah Hafal':'Tandai Hafal')+'</button>'
       +'<button type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border '+(ism?'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]':'bg-transparent text-[var(--ink)] border-[var(--line-strong)]')+'" data-act="togMineVoc" data-v="'+esc(w.hz+'|'+w.py)+'">'+(ism?'✓ Di Hafalan Saya':'+ Hafalan Saya')+'</button>'
+      +'<button type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--line-strong)] bg-transparent text-[var(--ink)] hover:border-[var(--accent)]" data-act="vocWrite" data-v="'+lv+'|'+esc(w.hz+'|'+w.py)+'">Tulis Hanzi</button>'
       +'</div></div></details>';
   }).join('');
   if(limit<items.length){
@@ -166,6 +167,17 @@ function vVocabulary(r){
     +'<p class="muted">Jelajahi seluruh kosakata HSK 1–4 berdasarkan level atau tema, simpan ke Hafalan, dan latih dengan flashcard.</p></section>'+vocTabs(sub);
   if(sub==='hafalan')return h+vMineList();
   if(sub==='flashcards')return h+vFlash();
+  if(sub==='tulis'){
+    if(!vocWriteWord)return h+'<div class="empty">Pilih kata di <a href="#vocabulary">Daftar HSK 1–4</a> lalu klik <b>Tulis Hanzi</b> untuk berlatih menulis.</div>';
+    if(pad.src!=='voc:'+vocWriteWord.k){pad.list=chars([vocWriteWord]);pad.i=0;pad.strokes=[];pad.src='voc:'+vocWriteWord.k}
+    return h+'<div class="mb-3"><a href="#vocabulary" class="text-xs font-semibold text-[var(--accent)] no-underline">← Kembali ke Daftar Kosakata</a></div>'
+      +'<div class="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] mb-3 flex items-center justify-between gap-3">'
+      +'<div><div class="hz text-2xl font-bold">'+hzTone(vocWriteWord.hz,vocWriteWord.py)+'</div>'
+      +'<div class="pinyin text-sm">'+py(vocWriteWord.py)+'</div>'
+      +'<div class="text-xs text-[var(--muted)]">'+esc(vocWriteWord.id)+'</div></div>'
+      +spkBtn(vocWriteWord.hz)+'</div>'
+      +(pad.list.length?padHtml():'<div class="empty">Tidak ada karakter hanzi untuk kata ini.</div>');
+  }
   const lvlPool=vocLv===0?[1,2,3,4].flatMap(L=>LVD[L].words):LVD[vocLv].words;
   h+='<div class="flex flex-wrap items-center justify-between gap-2 mb-3">'
     +'<div class="flex flex-wrap gap-1.5">'

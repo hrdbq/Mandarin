@@ -16,7 +16,7 @@ function parse(){
   const h=(location.hash||'').replace('#','');let m;
   if(!h||h==='home'||h==='beranda')return {g:'home',nav:'home'};
   if(h==='learn')return {g:'learn',nav:'learn'};
-  if((m=h.match(/^vocabulary(?:-(daftar|hafalan|flashcards))?$/)))return {g:'vocabulary',nav:'vocabulary',sub:m[1]||'daftar'};
+  if((m=h.match(/^vocabulary(?:-(daftar|hafalan|flashcards|tulis))?$/)))return {g:'vocabulary',nav:'vocabulary',sub:m[1]||'daftar'};
   if((m=h.match(/^practice(?:-(kuis|nada|tulis))?$/)))return {g:'practice',nav:'practice',sub:m[1]||'kuis'};
   if(h==='progress')return {g:'progress',nav:'progress'};
   if(h==='profile')return {g:'profile',nav:'profile'};
@@ -91,6 +91,7 @@ const ACT={
   vocMore:()=>{vocShowAll=true;render()},
   togKnown:(b,v)=>{if(known.has(v))known.delete(v);else known.add(v);saveKnown();render()},
   togMineVoc:(b,v)=>{const p=v.indexOf('|'),hz=v.slice(0,p),pyv=v.slice(p+1),mkv='m:'+v,idx=mine.findIndex(m=>m.k===mkv);if(idx>=0){mine.splice(idx,1);saveMine();render();return}const hit=allWords().find(x=>x.w.hz===hz&&x.w.py===pyv);if(hit){addMine({k:mkv,hz:hit.w.hz,py:hit.w.py,id:hit.w.id,ex:hit.w.ex,L:hit.L})}},
+  vocWrite:(b,v)=>{const p=v.indexOf('|'),L=+v.slice(0,p),rest=v.slice(p+1),q=rest.indexOf('|'),hz=rest.slice(0,q),pyv=rest.slice(q+1);const w=LVD[L]&&LVD[L].words.find(x=>x.hz===hz&&x.py===pyv);if(!w)return;vocWriteWord=w;pad.list=chars([w]);pad.i=0;pad.strokes=[];pad.src='voc:'+w.k;location.hash='#vocabulary-tulis'},
   pracLv:(b,v)=>{pracLv=+v;store.set('hsk.praclv',pracLv);startPracQuiz(pracLv,true);render()},
   pracNew:()=>{startPracQuiz(pracLv,false);render()},
   pracWMode:(b,v)=>{pracWriteMode=v;render()},
