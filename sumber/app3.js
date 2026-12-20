@@ -17,7 +17,7 @@ function msearch(q){
 }
 function suggHtml(){
   const q=mui.q.trim();
-  if(!q){mui.sug=[];mui.sidx=-1;return ''}
+  if(!q){mui.sug=[];mui.sidx=-1;return '<p class="muted note">Ketik hanzi (misalnya 学习) atau pinyin (misalnya xuexi atau xué xí). Tanda nada boleh dikosongkan.</p>'}
   const r=msearch(q);mui.sug=r;mui.sidx=r.findIndex(x=>!hasMine(x.w));let h='';
   if(r.length&&hasMine(r[0].w))h+='<p class="note dupn" role="status"><b>'+esc(r[0].w.hz)+'</b> sudah ada di daftarmu, jadi tidak ditambahkan lagi.</p>';
   if(r.length)h+='<div class="sugl" role="listbox">'+r.map((x,i)=>{const have=hasMine(x.w),sel=i===mui.sidx;return '<button class="sug'+(have?' have':'')+(sel?' sel':'')+'" data-act="mAdd" data-v="'+i+'"'+(have?' disabled':'')+(sel?' aria-selected="true"':'')+'><span class="hz">'+esc(x.w.hz)+'</span><span><b class="pinyin">'+py(x.w.py)+'</b><br><span class="muted">'+esc(x.w.id)+'</span></span><span class="sg">'+(have?'Sudah ada':'Tambah')+'</span></button>'}).join('')+'</div>';
@@ -43,7 +43,7 @@ function mcardHtml(m,i){
   return '<div class="mcard ord">'+inner+'<div class="row mctl"><button class="btn" data-act="mMove" data-v="'+i+'|-1" aria-label="Geser '+esc(m.hz)+' ke atas"'+(i===0?' disabled':'')+'>↑</button><button class="btn" data-act="mMove" data-v="'+i+'|1" aria-label="Geser '+esc(m.hz)+' ke bawah"'+(i===mine.length-1?' disabled':'')+'>↓</button><select class="msel" data-i="'+i+'" aria-label="Pindahkan '+esc(m.hz)+' ke hari">'+opts+'</select></div></div>';
 }
 function vMineList(){
-  let h='<div class="addslot"><div class="addbox"><label class="lbl" for="addq">Tambah kata</label><div class="addrow"><svg class="addico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="addq" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik hanzi (学习) atau pinyin (xuexi)" value="'+esc(mui.q)+'"><kbd class="addkbd" aria-hidden="true">Shift</kbd></div><div id="sugg">'+suggHtml()+'</div></div></div>';
+  let h='<div class="addbox"><label class="lbl" for="addq">Tambah kata</label><input id="addq" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik hanzi atau pinyin" value="'+esc(mui.q)+'"><div id="sugg">'+suggHtml()+'</div></div>';
   if(!mine.length)return h+'<div class="empty">Belum ada kata. Ketik hanzi atau pinyin di atas, lalu pilih kata yang muncul.</div>';
   h+='<div class="msetup"><div class="row split"><b>'+mine.length+' kata dalam '+grpN()+' hari</b><button class="btn'+(mui.ord?' primary':'')+'" data-act="mOrd" aria-pressed="'+!!mui.ord+'">'+(mui.ord?'Selesai mengatur':'Atur urutan')+'</button></div>';
   h+='<div class="row"><span class="muted note">Kata per hari</span>'+chips(msize,'mSize',[5,10,15,20].map(n=>[n,String(n)]))+'<label class="muted note">Lainnya <input id="msz" class="sear" type="number" min="1" max="50" value="'+msize+'" aria-label="Jumlah kata per hari" style="width:4.5rem"></label></div>';
@@ -341,26 +341,6 @@ document.addEventListener('keyup',e=>{
   const q=$('#addq')||$('#sear');
   if(q)q.focus();
 });
-function syncAddDock(){
-  const slot=$('.addslot'),box=slot&&slot.querySelector('.addbox');
-  if(!slot||!box)return;
-  const r=slot.getBoundingClientRect();
-  const topH=(($('.top')&&$('.top').getBoundingClientRect().bottom)||56)+6;
-  const dock=r.bottom<topH;
-  if(dock){
-    if(!box.classList.contains('docked'))slot.style.minHeight=box.offsetHeight+'px';
-    box.classList.add('docked');
-    box.style.left=(r.left+r.width/2)+'px';
-    box.style.width=Math.min(500,Math.max(260,r.width))+'px';
-  }else{
-    box.classList.remove('docked');
-    box.style.left='';
-    box.style.width='';
-    slot.style.minHeight='';
-  }
-}
-window.addEventListener('scroll',syncAddDock,{passive:true});
-window.addEventListener('resize',syncAddDock);
 window.addEventListener('blur',()=>{shiftSolo=false});
 render();
 
