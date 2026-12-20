@@ -127,7 +127,22 @@ function vMineList(){
       h+='<section class="mgroup"><div class="row split"><h3>Hari '+(g+1)+' <span class="muted note">kata '+(a+1)+'–'+b+'</span></h3><div class="row"><a class="btn" href="#hafalan-kartu" data-act="mGrpCard" data-v="'+g+'">Flashcard</a><a class="btn" href="#hafalan-tulis" data-act="mOpen" data-v="'+a+'">Tulis</a></div></div><div class="mgrid">'+mine.slice(a,b).map((m,j)=>mcardHtml(m,a+j,hs)).join('')+'</div></section>';
     }
   }
-  return h+mDetailHtml(hs);
+  return h;
+}
+function syncDetailModal(){
+  let root=$('#mdlg-root');
+  const r=parse(),onList=(r.g==='hafalan'&&r.sub==='daftar')||(r.g==='vocabulary'&&r.sub==='hafalan');
+  if(!onList||!(mui.detail>=0&&mui.detail<mine.length)){
+    if(root)root.innerHTML='';
+    return;
+  }
+  if(!root){
+    root=document.createElement('div');
+    root.id='mdlg-root';
+    root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a)a(b,b.dataset.v)});
+    document.body.appendChild(root);
+  }
+  root.innerHTML=mDetailHtml(mineHomStats());
 }
 function vMineWrite(){
   if(!mine.length)return '<div class="empty">Belum ada kata. Tambahkan dulu di <a href="#hafalan">Daftar</a>.</div>';
@@ -336,13 +351,13 @@ Object.assign(ACT,{
   mSize:(b,v)=>{setMsize(+v)},
   mMove:(b,v)=>{const [i,d]=v.split('|').map(Number),j=i+d;if(j<0||j>=mine.length)return;reorder(()=>{const t=mine[i];mine[i]=mine[j];mine[j]=t});render()},
   mGrpCard:(b,v)=>{mui.grp=+v},
-  mHom:(b,v)=>{mui.hom=mui.hom===v&&v!==''?'':v;mui.detail=-1;mui.detailDel='';render()},
-  mDetail:(b,v)=>{mui.detail=+v;mui.detailDel='';render()},
-  mDetailClose:()=>{mui.detail=-1;mui.detailDel='';render()},
-  mDetailDel:()=>{if(mui.detail>=0&&mui.detail<mine.length){mui.detailDel=mine[mui.detail].k;render()}},
-  mDetailDelNo:()=>{mui.detailDel='';render()},
-  mDetailDelYes:()=>{const dm=mine[mui.detail];if(dm){delete exs[dm.k];store.set('hsk.exs',exs)}mine.splice(mui.detail,1);saveMine();mui.detail=-1;mui.detailDel='';if(mui.sel>=mine.length)mui.sel=Math.max(0,mine.length-1);render()},
-  mOpen:(b,v)=>{chinfo=null;mui.detail=-1;mui.detailDel='';mui.sel=+v;mui.del='';mui.hw=''},
+  mHom:(b,v)=>{mui.hom=mui.hom===v&&v!==''?'':v;mui.detail=-1;mui.detailDel='';syncDetailModal();render()},
+  mDetail:(b,v)=>{mui.detail=+v;mui.detailDel='';syncDetailModal()},
+  mDetailClose:()=>{mui.detail=-1;mui.detailDel='';syncDetailModal()},
+  mDetailDel:()=>{if(mui.detail>=0&&mui.detail<mine.length){mui.detailDel=mine[mui.detail].k;syncDetailModal()}},
+  mDetailDelNo:()=>{mui.detailDel='';syncDetailModal()},
+  mDetailDelYes:()=>{const dm=mine[mui.detail];if(dm){delete exs[dm.k];store.set('hsk.exs',exs)}mine.splice(mui.detail,1);saveMine();mui.detail=-1;mui.detailDel='';if(mui.sel>=mine.length)mui.sel=Math.max(0,mine.length-1);syncDetailModal();render()},
+  mOpen:(b,v)=>{chinfo=null;mui.detail=-1;mui.detailDel='';mui.sel=+v;mui.del='';mui.hw='';syncDetailModal()},
   mSel:(b,v)=>{chinfo=null;mui.sel=+v;mui.del='';mui.hw='';render()},
   mStep:(b,v)=>{chinfo=null;mui.sel=(mui.sel+ +v+mine.length)%mine.length;mui.del='';mui.hw='';render()},
   mHw:(b,v)=>{mui.hw=v;render()},
@@ -412,7 +427,7 @@ $('#view').addEventListener('input',e=>{if(e.target.id==='sear'){dl.q=e.target.v
 let shiftSolo=false;
 const isShiftKey=e=>e.key==='Shift'||e.code==='ShiftLeft'||e.code==='ShiftRight';
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&mui.detail>=0){mui.detail=-1;mui.detailDel='';render();return}
+  if(e.key==='Escape'&&mui.detail>=0){mui.detail=-1;mui.detailDel='';syncDetailModal();return}
   if(isShiftKey(e)&&!e.ctrlKey&&!e.altKey&&!e.metaKey){if(!e.repeat)shiftSolo=true}
   else shiftSolo=false;
 });

@@ -68,6 +68,7 @@ function render(){
   if($('#pad'))mountPad();
   if($('#hw'))mountHW();
   if(window.lucide)lucide.createIcons();
+  if(typeof syncDetailModal==='function')syncDetailModal();
   if(fid){
     const fe=document.getElementById(fid);
     if(fe){
