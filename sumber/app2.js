@@ -52,6 +52,9 @@ function render(){
   else if(r.g==='hafalan')h=vHafalan(r);
   else h=r.sub==='pkg'?vPkg(r):vLevel(r);
   const vw=$('#view'),rk=r.g+'|'+(r.sub||'')+'|'+(r.L||'')+'|'+(r.n||'');
+  const ae=document.activeElement,fid=ae&&vw.contains(ae)&&ae.id?ae.id:'';
+  let fpos=null;
+  if(fid&&typeof ae.selectionStart==='number'){try{fpos=[ae.selectionStart,ae.selectionEnd]}catch(e){}}
   vw.innerHTML=h;
   if(rk!==lastRouteKey){
     lastRouteKey=rk;
@@ -65,6 +68,13 @@ function render(){
   if($('#pad'))mountPad();
   if($('#hw'))mountHW();
   if(window.lucide)lucide.createIcons();
+  if(fid){
+    const fe=document.getElementById(fid);
+    if(fe){
+      fe.focus({preventScroll:true});
+      if(fpos&&typeof fe.setSelectionRange==='function'){try{fe.setSelectionRange(fpos[0],fpos[1])}catch(e){}}
+    }
+  }
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 window.addEventListener('resize',()=>{if($('#pad'))mountPad()});

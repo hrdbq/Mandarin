@@ -82,7 +82,7 @@ async function syncNow(mode){
     syncState.msg='Gagal sync: '+(err&&err.message?err.message:'cek koneksi atau tabel Supabase.');
   }finally{
     syncState.busy=false;
-    render();
+    if(mode!=='push'||parse().g==='profile')render();
   }
 }
 

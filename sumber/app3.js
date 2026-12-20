@@ -307,5 +307,20 @@ $('#view').addEventListener('change',e=>{
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=ACT[b.dataset.act];if(a)a(b,b.dataset.v)});
 $('#view').addEventListener('submit',e=>{if(e.target&&e.target.id==='auth-form'){e.preventDefault();if(typeof sbAuthAction==='function')sbAuthAction(loginTab)}});
 $('#view').addEventListener('input',e=>{if(e.target.id==='sear'){dl.q=e.target.value;vocShowAll=false;const r=parse(),el=$('#dlist');if(el)el.innerHTML=r.g==='vocabulary'?vocListHtml(vocLv):dlistHtml(r.L||vocLv)}});
+let shiftSolo=false;
+const isShiftKey=e=>e.key==='Shift'||e.code==='ShiftLeft'||e.code==='ShiftRight';
+document.addEventListener('keydown',e=>{
+  if(isShiftKey(e)&&!e.ctrlKey&&!e.altKey&&!e.metaKey){if(!e.repeat)shiftSolo=true}
+  else shiftSolo=false;
+});
+document.addEventListener('keyup',e=>{
+  if(!isShiftKey(e)||!shiftSolo)return;
+  shiftSolo=false;
+  const ae=document.activeElement,tag=ae&&ae.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(ae&&ae.isContentEditable))return;
+  const q=$('#addq')||$('#sear');
+  if(q)q.focus();
+});
+window.addEventListener('blur',()=>{shiftSolo=false});
 render();
 
