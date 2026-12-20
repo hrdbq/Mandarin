@@ -321,9 +321,21 @@ main{padding-block:18px calc(98px + env(safe-area-inset-bottom,0px));display:fle
 .sug.have{opacity:.6;cursor:default}
 .custom{display:flex;flex-direction:column;gap:10px;border:1px dashed var(--line-strong);border-radius:12px;padding:12px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.mcard{display:flex;flex-direction:column;gap:2px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.mcard{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);min-width:0;overflow-wrap:anywhere;cursor:pointer}
 .mcard .hz{font-size:1.9rem;line-height:1.25}
 .mcard:hover{border-color:var(--ink)}
+.mbadge{margin-top:4px;font-size:.74rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px;line-height:1.35}
+.mbadge.diff{color:var(--ds-secondary);background:var(--ds-secondary-subtle)}
+.hombar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.homtone{margin-top:10px}
+.homsec{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--ds-bg-canvas)}
+.homlbl{font-size:.82rem;color:var(--muted)}
+.homlist{display:flex;flex-wrap:wrap;gap:6px}
+.homitem{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-size:.86rem;text-align:left;cursor:pointer}
+.homitem:hover{border-color:var(--accent);background:var(--accent-soft)}
+.homitem .hz{font-size:1.2rem;line-height:1}
+.mdlg-bg{position:fixed;inset:0;z-index:40;background:rgba(15,23,42,.45);backdrop-filter:blur(2px)}
+.mdlg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;width:min(calc(100% - 24px),520px);max-height:85vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:18px;box-shadow:var(--ds-shadow-md)}
 .wpick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .wpick::-webkit-scrollbar{display:none}
 .wpick button{flex:none;min-width:48px;height:48px;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;font-family:var(--f-hanzi);font-size:1.2rem;padding:0 10px}

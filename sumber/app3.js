@@ -36,23 +36,97 @@ function hafTabs(cur){return '<nav class="subtabs" aria-label="Hafalan">'+[['','
 function vHafalan(r){
   return '<section class="pagehead"><h2>Hafalan</h2><p class="muted">Masukkan sendiri kata yang sudah kamu hafal. Tiap kata otomatis menjadi flashcard dan bisa dipakai untuk latihan menulis hanzi.</p></section>'+hafTabs(r.sub)+(r.sub==='daftar'?vMineList():r.sub==='kartu'?vFlash():vMineWrite());
 }
-function mcardHtml(m,i){
-  const inner='<span class="mno">'+(i+1)+'</span><span class="hz">'+hzTone(m.hz,m.py)+'</span><span class="pinyin">'+py(m.py||'')+'</span><span class="muted">'+esc(m.id||'')+'</span>';
-  if(!mui.ord)return '<a class="mcard" href="#hafalan-tulis" data-act="mOpen" data-v="'+i+'">'+inner+'</a>';
+const pyToneKey=s=>py(s||'').toLowerCase().replace(/\s+/g,'');
+function mineHomStats(){
+  const byBase=new Map(),byTone=new Map();
+  mine.forEach((m,i)=>{
+    const b=spy(m.py||''),t=pyToneKey(m.py||'');
+    if(b){if(!byBase.has(b))byBase.set(b,[]);byBase.get(b).push(i)}
+    if(t){if(!byTone.has(t))byTone.set(t,[]);byTone.get(t).push(i)}
+  });
+  return {byBase,byTone};
+}
+function mineHomFor(idx,hs){
+  const m=mine[idx];if(!m)return {same:[],diff:[]};
+  const b=spy(m.py||''),t=pyToneKey(m.py||'');
+  const baseList=(b&&hs.byBase.get(b))||[];
+  const same=[],diff=[];
+  baseList.forEach(j=>{
+    if(j===idx)return;
+    const jt=pyToneKey(mine[j].py||'');
+    if(t&&jt===t)same.push(j);else diff.push(j);
+  });
+  return {same,diff};
+}
+function homListHtml(idx,hs,act){
+  const {same,diff}=mineHomFor(idx,hs);
+  if(!same.length&&!diff.length)return '';
+  const m=mine[idx],tp=py(m.py||''),bp=spy(m.py||'');
+  const chip=j=>{const x=mine[j];return '<button type="button" class="homitem" data-act="'+act+'" data-v="'+j+'"><span class="hz">'+hzTone(x.hz,x.py)+'</span><span><b class="pinyin">'+py(x.py||'')+'</b><span class="muted"> · '+esc(x.id||'(tanpa arti)')+'</span></span></button>'};
+  let h='<div class="homsec">';
+  if(same.length)h+='<div class="homlbl">Nada sama (<b>'+esc(tp)+'</b> · '+(same.length+1)+' kata termasuk ini):</div><div class="homlist">'+same.map(chip).join('')+'</div>';
+  if(diff.length)h+='<div class="homlbl">Bunyi sama, nada berbeda (<b>'+esc(bp)+'</b> · '+diff.length+' kata lain):</div><div class="homlist">'+diff.map(chip).join('')+'</div>';
+  return h+'</div>';
+}
+function mcardHtml(m,i,hs){
+  const b=spy(m.py||''),t=pyToneKey(m.py||'');
+  const nBase=b&&hs?((hs.byBase.get(b)||[]).length):0;
+  const nTone=t&&hs?((hs.byTone.get(t)||[]).length):0;
+  let badge='';
+  if(nTone>1&&nBase>nTone)badge='<span class="mbadge">'+nTone+'× '+esc(py(m.py||''))+' · +'+(nBase-nTone)+' nada lain</span>';
+  else if(nTone>1)badge='<span class="mbadge">'+nTone+'× '+esc(py(m.py||''))+' (nada sama)</span>';
+  else if(nBase>1)badge='<span class="mbadge diff">'+nBase+'× '+esc(b)+' (beda nada)</span>';
+  const inner='<span class="mno">'+(i+1)+'</span><span class="hz">'+hzTone(m.hz,m.py)+'</span><span class="pinyin">'+py(m.py||'')+'</span><span class="muted">'+esc(m.id||'')+'</span>'+badge;
+  if(!mui.ord)return '<button type="button" class="mcard" data-act="mDetail" data-v="'+i+'">'+inner+'</button>';
   let opts='';for(let g=0;g<grpN();g++)opts+='<option value="'+g+'"'+(g===grpOf(i)?' selected':'')+'>Hari '+(g+1)+'</option>';
   return '<div class="mcard ord">'+inner+'<div class="row mctl"><button class="btn" data-act="mMove" data-v="'+i+'|-1" aria-label="Geser '+esc(m.hz)+' ke atas"'+(i===0?' disabled':'')+'>↑</button><button class="btn" data-act="mMove" data-v="'+i+'|1" aria-label="Geser '+esc(m.hz)+' ke bawah"'+(i===mine.length-1?' disabled':'')+'>↓</button><select class="msel" data-i="'+i+'" aria-label="Pindahkan '+esc(m.hz)+' ke hari">'+opts+'</select></div></div>';
+}
+function mDetailHtml(hs){
+  if(!(mui.detail>=0&&mui.detail<mine.length))return '';
+  const i=mui.detail,m=mine[i];
+  let h='<div class="mdlg-bg" data-act="mDetailClose"></div><div class="mdlg" role="dialog" aria-modal="true" aria-label="Detail kata '+esc(m.hz)+'">';
+  h+='<div class="row split"><div class="row">'+spkBtn(m.hz)+'<div><div class="hz" style="font-size:2rem;line-height:1.15">'+hzTone(m.hz,m.py)+'</div><div class="pinyin">'+py(m.py||'')+'</div></div></div><button type="button" class="btn" data-act="mDetailClose" aria-label="Tutup">Tutup</button></div>';
+  h+='<div class="muted" style="font-size:1rem">'+(m.id?esc(m.id):'<i>Belum ada arti</i>')+'</div>';
+  if(m.ex)h+='<div class="use"><div class="ex" style="border:0;padding:0"><div class="txt"><div class="flex items-center gap-1.5">'+spkBtn(m.ex[0])+'<div class="hz">'+hzSp(m.ex[0],m.ex[1],m.hz)+'</div></div><div class="pinyin">'+py(m.ex[1])+'</div><div class="muted">'+esc(m.ex[2])+'</div></div></div></div>';
+  h+=homListHtml(i,hs,'mDetail');
+  h+='<div class="row split" style="margin-top:4px"><a class="btn primary" href="#hafalan-tulis" data-act="mOpen" data-v="'+i+'">Latihan menulis</a>';
+  h+=mui.detailDel===m.k?'<div class="row"><button type="button" class="btn warn" data-act="mDetailDelYes">Ya, hapus</button><button type="button" class="btn" data-act="mDetailDelNo">Batal</button></div>':'<button type="button" class="btn" data-act="mDetailDel">Hapus</button>';
+  h+='</div></div>';
+  return h;
 }
 function vMineList(){
   let h='<div class="addbox"><label class="lbl" for="addq">Tambah kata</label><input id="addq" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik hanzi atau pinyin" value="'+esc(mui.q)+'"><div id="sugg">'+suggHtml()+'</div></div>';
   if(!mine.length)return h+'<div class="empty">Belum ada kata. Ketik hanzi atau pinyin di atas, lalu pilih kata yang muncul.</div>';
+  const hs=mineHomStats();
+  const homGroups=Array.from(hs.byBase.entries()).filter(([,arr])=>arr.length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+  if(mui.hom&&mui.hom!=='__all__'&&!homGroups.some(([b])=>b===mui.hom))mui.hom='';
   h+='<div class="msetup"><div class="row split"><b>'+mine.length+' kata dalam '+grpN()+' hari</b><button class="btn'+(mui.ord?' primary':'')+'" data-act="mOrd" aria-pressed="'+!!mui.ord+'">'+(mui.ord?'Selesai mengatur':'Atur urutan')+'</button></div>';
   h+='<div class="row"><span class="muted note">Kata per hari</span>'+chips(msize,'mSize',[5,10,15,20].map(n=>[n,String(n)]))+'<label class="muted note">Lainnya <input id="msz" class="sear" type="number" min="1" max="50" value="'+msize+'" aria-label="Jumlah kata per hari" style="width:4.5rem"></label></div>';
-  h+='<p class="muted note">Kata baru masuk di akhir. '+(mui.ord?'Geser kata dengan tombol panah, atau pilih hari tujuannya. Kata di batas hari akan ikut bergeser ke hari sebelah.':'Klik kata untuk latihan menulis.')+'</p></div>';
-  for(let g=0;g<grpN();g++){
-    const a=g*msize,b=Math.min(mine.length,a+msize);
-    h+='<section class="mgroup"><div class="row split"><h3>Hari '+(g+1)+' <span class="muted note">kata '+(a+1)+'–'+b+'</span></h3><div class="row"><a class="btn" href="#hafalan-kartu" data-act="mGrpCard" data-v="'+g+'">Flashcard</a><a class="btn" href="#hafalan-tulis" data-act="mOpen" data-v="'+a+'">Tulis</a></div></div><div class="mgrid">'+mine.slice(a,b).map((m,j)=>mcardHtml(m,a+j)).join('')+'</div></section>';
+  if(homGroups.length){
+    h+='<div class="hombar"><span class="muted note">Bunyi sama ('+homGroups.length+' bunyi):</span><button type="button" class="chip'+(mui.hom==='__all__'?' on':'')+'" data-act="mHom" data-v="__all__">Semua</button>';
+    h+=homGroups.map(([b,arr])=>'<button type="button" class="chip'+(mui.hom===b?' on':'')+'" data-act="mHom" data-v="'+esc(b)+'">'+esc(b)+' ('+arr.length+')</button>').join('');
+    if(mui.hom)h+='<button type="button" class="chip" data-act="mHom" data-v="">Kembali ke hari</button>';
+    h+='</div>';
   }
-  return h;
+  h+='<p class="muted note">Kata baru masuk di akhir. '+(mui.ord?'Geser kata dengan tombol panah, atau pilih hari tujuannya. Kata di batas hari akan ikut bergeser ke hari sebelah.':'Klik kata untuk lihat detail, bunyi sama, atau pilih latihan menulis.')+'</p></div>';
+  if(mui.hom){
+    const show=mui.hom==='__all__'?homGroups:homGroups.filter(([b])=>b===mui.hom);
+    show.forEach(([b,arr])=>{
+      const byT=new Map();
+      arr.forEach(idx=>{const t=pyToneKey(mine[idx].py||'')||b;if(!byT.has(t))byT.set(t,[]);byT.get(t).push(idx)});
+      h+='<section class="mgroup"><div class="row split"><h3>Bunyi <span class="pinyin">'+esc(b)+'</span> <span class="muted note">'+arr.length+' kata · '+byT.size+' nada</span></h3></div>';
+      byT.forEach((idxs,t)=>{
+        h+='<div class="homtone"><div class="muted note" style="margin-bottom:6px"><b>'+esc(t)+'</b> · '+idxs.length+' kata'+(idxs.length>1?' (nada sama, tulisan/arti berbeda)':'')+'</div><div class="mgrid">'+idxs.map(idx=>mcardHtml(mine[idx],idx,hs)).join('')+'</div></div>';
+      });
+      h+='</section>';
+    });
+  }else{
+    for(let g=0;g<grpN();g++){
+      const a=g*msize,b=Math.min(mine.length,a+msize);
+      h+='<section class="mgroup"><div class="row split"><h3>Hari '+(g+1)+' <span class="muted note">kata '+(a+1)+'–'+b+'</span></h3><div class="row"><a class="btn" href="#hafalan-kartu" data-act="mGrpCard" data-v="'+g+'">Flashcard</a><a class="btn" href="#hafalan-tulis" data-act="mOpen" data-v="'+a+'">Tulis</a></div></div><div class="mgrid">'+mine.slice(a,b).map((m,j)=>mcardHtml(m,a+j,hs)).join('')+'</div></section>';
+    }
+  }
+  return h+mDetailHtml(hs);
 }
 function vMineWrite(){
   if(!mine.length)return '<div class="empty">Belum ada kata. Tambahkan dulu di <a href="#hafalan">Daftar</a>.</div>';
@@ -70,6 +144,7 @@ function vMineWrite(){
   if(mui.hw)h+='<div class="hwbox"><div id="hw" class="hwc"></div><p class="note" id="hwmsg">Memuat urutan goresan…</p></div>';
   if(m.ex)h+='<div class="use"><div class="ex" style="border:0;padding:0"><div class="txt"><div class="flex items-center gap-1.5">'+spkBtn(m.ex[0])+'<div class="hz">'+hzSp(m.ex[0],m.ex[1],m.hz)+'</div></div><div class="pinyin">'+py(m.ex[1])+'</div><div class="muted">'+esc(m.ex[2])+'</div></div></div></div>';
   h+='<section class="exs"><h3>Contoh kalimat HSK 1–6</h3><div id="exbox">'+exsHtml(m)+'</div></section>';
+  h+=homListHtml(mui.sel,mineHomStats(),'mSel');
   h+='<div id="chp">'+chpHtml()+'</div>';
   h+=mui.del===m.k?'<div class="row"><span>Hapus '+esc(m.hz)+' dari daftar hafalan?</span><button class="btn warn" data-act="mDelYes">Ya, hapus</button><button class="btn" data-act="mDelNo">Batal</button></div>':'<div class="row"><button class="btn" data-act="mDel">Hapus dari daftar</button></div>';
   return h;
@@ -260,7 +335,13 @@ Object.assign(ACT,{
   mSize:(b,v)=>{setMsize(+v)},
   mMove:(b,v)=>{const [i,d]=v.split('|').map(Number),j=i+d;if(j<0||j>=mine.length)return;reorder(()=>{const t=mine[i];mine[i]=mine[j];mine[j]=t});render()},
   mGrpCard:(b,v)=>{mui.grp=+v},
-  mOpen:(b,v)=>{chinfo=null;mui.sel=+v;mui.del='';mui.hw=''},
+  mHom:(b,v)=>{mui.hom=mui.hom===v&&v!==''?'':v;mui.detail=-1;mui.detailDel='';render()},
+  mDetail:(b,v)=>{mui.detail=+v;mui.detailDel='';render()},
+  mDetailClose:()=>{mui.detail=-1;mui.detailDel='';render()},
+  mDetailDel:()=>{if(mui.detail>=0&&mui.detail<mine.length){mui.detailDel=mine[mui.detail].k;render()}},
+  mDetailDelNo:()=>{mui.detailDel='';render()},
+  mDetailDelYes:()=>{const dm=mine[mui.detail];if(dm){delete exs[dm.k];store.set('hsk.exs',exs)}mine.splice(mui.detail,1);saveMine();mui.detail=-1;mui.detailDel='';if(mui.sel>=mine.length)mui.sel=Math.max(0,mine.length-1);render()},
+  mOpen:(b,v)=>{chinfo=null;mui.detail=-1;mui.detailDel='';mui.sel=+v;mui.del='';mui.hw=''},
   mSel:(b,v)=>{chinfo=null;mui.sel=+v;mui.del='';mui.hw='';render()},
   mStep:(b,v)=>{chinfo=null;mui.sel=(mui.sel+ +v+mine.length)%mine.length;mui.del='';mui.hw='';render()},
   mHw:(b,v)=>{mui.hw=v;render()},
@@ -330,6 +411,7 @@ $('#view').addEventListener('input',e=>{if(e.target.id==='sear'){dl.q=e.target.v
 let shiftSolo=false;
 const isShiftKey=e=>e.key==='Shift'||e.code==='ShiftLeft'||e.code==='ShiftRight';
 document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&mui.detail>=0){mui.detail=-1;mui.detailDel='';render();return}
   if(isShiftKey(e)&&!e.ctrlKey&&!e.altKey&&!e.metaKey){if(!e.repeat)shiftSolo=true}
   else shiftSolo=false;
 });

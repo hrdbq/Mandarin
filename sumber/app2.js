@@ -162,7 +162,7 @@ const grpN=()=>Math.max(1,Math.ceil(mine.length/msize));
 const grpOf=i=>Math.floor(i/msize);
 const deckOf=()=>mui.grp<0?mine:mine.slice(mui.grp*msize,(mui.grp+1)*msize);
 function reorder(fn){const it=mine[mui.sel];fn();saveMine();mui.sel=Math.max(0,mine.indexOf(it))}
-const mui={q:'',sel:0,del:'',hw:'',sug:[],ord:false,grp:-1};
+const mui={q:'',sel:0,del:'',hw:'',sug:[],ord:false,grp:-1,hom:'',detail:-1,detailDel:''};
 const fc={sig:'',q:[],flip:false,mode:'hz',ok:0,miss:0,total:0,done:false};
 const HANRE=/[一-鿿]/;
 const mkey=w=>'m:'+w.hz+'|'+w.py;
