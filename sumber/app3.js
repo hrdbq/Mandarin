@@ -36,7 +36,7 @@ function hafTabs(cur){return '<nav class="subtabs" aria-label="Hafalan">'+[['','
 function vHafalan(r){
   return '<section class="pagehead"><h2>Hafalan</h2><p class="muted">Masukkan sendiri kata yang sudah kamu hafal. Tiap kata otomatis menjadi flashcard dan bisa dipakai untuk latihan menulis hanzi.</p></section>'+hafTabs(r.sub)+(r.sub==='daftar'?vMineList():r.sub==='kartu'?vFlash():vMineWrite());
 }
-const pyToneKey=s=>py(s||'').toLowerCase().replace(/\s+/g,'');
+const pyToneKey=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,'');
 function mineHomStats(){
   const byBase=new Map(),byTone=new Map();
   mine.forEach((m,i)=>{
@@ -61,20 +61,20 @@ function mineHomFor(idx,hs){
 function homListHtml(idx,hs,act){
   const {same,diff}=mineHomFor(idx,hs);
   if(!same.length&&!diff.length)return '';
-  const m=mine[idx],tp=py(m.py||''),bp=spy(m.py||'');
+  const m=mine[idx],tp=String(m.py||'').trim(),bp=spy(m.py||'');
   const chip=j=>{const x=mine[j];return '<button type="button" class="homitem" data-act="'+act+'" data-v="'+j+'"><span class="hz">'+hzTone(x.hz,x.py)+'</span><span><b class="pinyin">'+py(x.py||'')+'</b><span class="muted"> · '+esc(x.id||'(tanpa arti)')+'</span></span></button>'};
   let h='<div class="homsec">';
-  if(same.length)h+='<div class="homlbl">Nada sama (<b>'+esc(tp)+'</b> · '+(same.length+1)+' kata termasuk ini):</div><div class="homlist">'+same.map(chip).join('')+'</div>';
+  if(same.length)h+='<div class="homlbl">Nada sama (<b>'+py(tp)+'</b> · '+(same.length+1)+' kata termasuk ini):</div><div class="homlist">'+same.map(chip).join('')+'</div>';
   if(diff.length)h+='<div class="homlbl">Bunyi sama, nada berbeda (<b>'+esc(bp)+'</b> · '+diff.length+' kata lain):</div><div class="homlist">'+diff.map(chip).join('')+'</div>';
   return h+'</div>';
 }
 function mcardHtml(m,i,hs){
-  const b=spy(m.py||''),t=pyToneKey(m.py||'');
+  const b=spy(m.py||''),t=pyToneKey(m.py||''),pt=String(m.py||'').trim();
   const nBase=b&&hs?((hs.byBase.get(b)||[]).length):0;
   const nTone=t&&hs?((hs.byTone.get(t)||[]).length):0;
   let badge='';
-  if(nTone>1&&nBase>nTone)badge='<span class="mbadge">'+nTone+'× '+esc(py(m.py||''))+' · +'+(nBase-nTone)+' nada lain</span>';
-  else if(nTone>1)badge='<span class="mbadge">'+nTone+'× '+esc(py(m.py||''))+' (nada sama)</span>';
+  if(nTone>1&&nBase>nTone)badge='<span class="mbadge">'+nTone+'× '+esc(pt)+' · +'+(nBase-nTone)+' nada lain</span>';
+  else if(nTone>1)badge='<span class="mbadge">'+nTone+'× '+esc(pt)+' (nada sama)</span>';
   else if(nBase>1)badge='<span class="mbadge diff">'+nBase+'× '+esc(b)+' (beda nada)</span>';
   const inner='<span class="mno">'+(i+1)+'</span><span class="hz">'+hzTone(m.hz,m.py)+'</span><span class="pinyin">'+py(m.py||'')+'</span><span class="muted">'+esc(m.id||'')+'</span>'+badge;
   if(!mui.ord)return '<button type="button" class="mcard" data-act="mDetail" data-v="'+i+'">'+inner+'</button>';
@@ -116,7 +116,8 @@ function vMineList(){
       arr.forEach(idx=>{const t=pyToneKey(mine[idx].py||'')||b;if(!byT.has(t))byT.set(t,[]);byT.get(t).push(idx)});
       h+='<section class="mgroup"><div class="row split"><h3>Bunyi <span class="pinyin">'+esc(b)+'</span> <span class="muted note">'+arr.length+' kata · '+byT.size+' nada</span></h3></div>';
       byT.forEach((idxs,t)=>{
-        h+='<div class="homtone"><div class="muted note" style="margin-bottom:6px"><b>'+esc(t)+'</b> · '+idxs.length+' kata'+(idxs.length>1?' (nada sama, tulisan/arti berbeda)':'')+'</div><div class="mgrid">'+idxs.map(idx=>mcardHtml(mine[idx],idx,hs)).join('')+'</div></div>';
+        const lbl=mine[idxs[0]].py?py(mine[idxs[0]].py):esc(t);
+        h+='<div class="homtone"><div class="muted note" style="margin-bottom:6px"><b>'+lbl+'</b> · '+idxs.length+' kata'+(idxs.length>1?' (nada sama, tulisan/arti berbeda)':'')+'</div><div class="mgrid">'+idxs.map(idx=>mcardHtml(mine[idx],idx,hs)).join('')+'</div></div>';
       });
       h+='</section>';
     });
