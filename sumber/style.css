@@ -309,9 +309,10 @@ main{padding-block:18px calc(98px + env(safe-area-inset-bottom,0px));display:fle
 .tone .icon svg{width:18px;height:18px}
 
 /* Hafalan */
-.addbox{display:flex;flex-direction:column;gap:8px;position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--glass);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--glass-border);border-radius:16px;padding:12px;box-shadow:var(--glass-shadow)}
-@media(min-width:900px){.addbox{bottom:16px}}
-.addbox #sugg{max-height:42vh;overflow-y:auto}
+.addbox{display:flex;flex-direction:column;gap:10px}
+.addbox.docked{position:fixed;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:25;gap:8px;background:var(--glass);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--glass-border);border-radius:16px;padding:12px;box-shadow:var(--glass-shadow)}
+@media(min-width:900px){.addbox.docked{bottom:16px}}
+.addbox.docked #sugg{order:-1;max-height:42vh;overflow-y:auto}
 .addbox #sugg:empty{display:none}
 .lbl{font-weight:700}
 .addbox .sear,.custom .sear{width:100%}

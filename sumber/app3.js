@@ -43,16 +43,16 @@ function mcardHtml(m,i){
   return '<div class="mcard ord">'+inner+'<div class="row mctl"><button class="btn" data-act="mMove" data-v="'+i+'|-1" aria-label="Geser '+esc(m.hz)+' ke atas"'+(i===0?' disabled':'')+'>↑</button><button class="btn" data-act="mMove" data-v="'+i+'|1" aria-label="Geser '+esc(m.hz)+' ke bawah"'+(i===mine.length-1?' disabled':'')+'>↓</button><select class="msel" data-i="'+i+'" aria-label="Pindahkan '+esc(m.hz)+' ke hari">'+opts+'</select></div></div>';
 }
 function vMineList(){
-  const box='<div class="addbox"><div id="sugg">'+suggHtml()+'</div><label class="lbl" for="addq">Tambah kata</label><input id="addq" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik hanzi (学习) atau pinyin (xuexi) · Shift" value="'+esc(mui.q)+'"></div>';
-  if(!mine.length)return box+'<div class="empty">Belum ada kata. Ketik hanzi atau pinyin, lalu pilih kata yang muncul.</div>';
-  let h='<div class="msetup"><div class="row split"><b>'+mine.length+' kata dalam '+grpN()+' hari</b><button class="btn'+(mui.ord?' primary':'')+'" data-act="mOrd" aria-pressed="'+!!mui.ord+'">'+(mui.ord?'Selesai mengatur':'Atur urutan')+'</button></div>';
+  let h='<div class="addslot"><div class="addbox"><label class="lbl" for="addq">Tambah kata</label><input id="addq" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik hanzi (学习) atau pinyin (xuexi) · Shift" value="'+esc(mui.q)+'"><div id="sugg">'+suggHtml()+'</div></div></div>';
+  if(!mine.length)return h+'<div class="empty">Belum ada kata. Ketik hanzi atau pinyin di atas, lalu pilih kata yang muncul.</div>';
+  h+='<div class="msetup"><div class="row split"><b>'+mine.length+' kata dalam '+grpN()+' hari</b><button class="btn'+(mui.ord?' primary':'')+'" data-act="mOrd" aria-pressed="'+!!mui.ord+'">'+(mui.ord?'Selesai mengatur':'Atur urutan')+'</button></div>';
   h+='<div class="row"><span class="muted note">Kata per hari</span>'+chips(msize,'mSize',[5,10,15,20].map(n=>[n,String(n)]))+'<label class="muted note">Lainnya <input id="msz" class="sear" type="number" min="1" max="50" value="'+msize+'" aria-label="Jumlah kata per hari" style="width:4.5rem"></label></div>';
   h+='<p class="muted note">Kata baru masuk di akhir. '+(mui.ord?'Geser kata dengan tombol panah, atau pilih hari tujuannya. Kata di batas hari akan ikut bergeser ke hari sebelah.':'Klik kata untuk latihan menulis.')+'</p></div>';
   for(let g=0;g<grpN();g++){
     const a=g*msize,b=Math.min(mine.length,a+msize);
     h+='<section class="mgroup"><div class="row split"><h3>Hari '+(g+1)+' <span class="muted note">kata '+(a+1)+'–'+b+'</span></h3><div class="row"><a class="btn" href="#hafalan-kartu" data-act="mGrpCard" data-v="'+g+'">Flashcard</a><a class="btn" href="#hafalan-tulis" data-act="mOpen" data-v="'+a+'">Tulis</a></div></div><div class="mgrid">'+mine.slice(a,b).map((m,j)=>mcardHtml(m,a+j)).join('')+'</div></section>';
   }
-  return h+box;
+  return h;
 }
 function vMineWrite(){
   if(!mine.length)return '<div class="empty">Belum ada kata. Tambahkan dulu di <a href="#hafalan">Daftar</a>.</div>';
@@ -341,6 +341,26 @@ document.addEventListener('keyup',e=>{
   const q=$('#addq')||$('#sear');
   if(q)q.focus();
 });
+function syncAddDock(){
+  const slot=$('.addslot'),box=slot&&slot.querySelector('.addbox');
+  if(!slot||!box)return;
+  const r=slot.getBoundingClientRect();
+  const topH=(($('.top')&&$('.top').getBoundingClientRect().bottom)||56)+6;
+  const dock=r.bottom<topH;
+  if(dock){
+    if(!box.classList.contains('docked'))slot.style.minHeight=box.offsetHeight+'px';
+    box.classList.add('docked');
+    box.style.left=r.left+'px';
+    box.style.width=r.width+'px';
+  }else{
+    box.classList.remove('docked');
+    box.style.left='';
+    box.style.width='';
+    slot.style.minHeight='';
+  }
+}
+window.addEventListener('scroll',syncAddDock,{passive:true});
+window.addEventListener('resize',syncAddDock);
 window.addEventListener('blur',()=>{shiftSolo=false});
 render();
 
