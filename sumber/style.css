@@ -317,6 +317,7 @@ main{padding-block:18px calc(98px + env(safe-area-inset-bottom,0px));display:fle
 .sug .hz{font-size:1.6rem;min-width:44px}
 .sug .sg{font-weight:700;color:var(--accent);font-size:.9rem}
 .sug:hover:not(:disabled){border-color:var(--ink)}
+.sug.sel:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
 .sug.have{opacity:.6;cursor:default}
 .custom{display:flex;flex-direction:column;gap:10px;border:1px dashed var(--line-strong);border-radius:12px;padding:12px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}

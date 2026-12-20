@@ -17,10 +17,10 @@ function msearch(q){
 }
 function suggHtml(){
   const q=mui.q.trim();
-  if(!q){mui.sug=[];return '<p class="muted note">Ketik hanzi (misalnya 学习) atau pinyin (misalnya xuexi atau xué xí). Tanda nada boleh dikosongkan.</p>'}
-  const r=msearch(q);mui.sug=r;let h='';
+  if(!q){mui.sug=[];mui.sidx=-1;return '<p class="muted note">Ketik hanzi (misalnya 学习) atau pinyin (misalnya xuexi atau xué xí). Tanda nada boleh dikosongkan.</p>'}
+  const r=msearch(q);mui.sug=r;mui.sidx=r.findIndex(x=>!hasMine(x.w));let h='';
   if(r.length&&hasMine(r[0].w))h+='<p class="note dupn" role="status"><b>'+esc(r[0].w.hz)+'</b> sudah ada di daftarmu, jadi tidak ditambahkan lagi.</p>';
-  if(r.length)h+='<div class="sugl">'+r.map((x,i)=>{const have=hasMine(x.w);return '<button class="sug'+(have?' have':'')+'" data-act="mAdd" data-v="'+i+'"'+(have?' disabled':'')+'><span class="hz">'+esc(x.w.hz)+'</span><span><b class="pinyin">'+py(x.w.py)+'</b><br><span class="muted">'+esc(x.w.id)+'</span></span><span class="sg">'+(have?'Sudah ada':'Tambah')+'</span></button>'}).join('')+'</div>';
+  if(r.length)h+='<div class="sugl" role="listbox">'+r.map((x,i)=>{const have=hasMine(x.w),sel=i===mui.sidx;return '<button class="sug'+(have?' have':'')+(sel?' sel':'')+'" data-act="mAdd" data-v="'+i+'"'+(have?' disabled':'')+(sel?' aria-selected="true"':'')+'><span class="hz">'+esc(x.w.hz)+'</span><span><b class="pinyin">'+py(x.w.py)+'</b><br><span class="muted">'+esc(x.w.id)+'</span></span><span class="sg">'+(have?'Sudah ada':'Tambah')+'</span></button>'}).join('')+'</div>';
   if(HANRE.test(q)){
     const hz=hanOnly(q);
     if(!r.some(x=>x.w.hz===hz))h+='<div class="custom"><p class="note">'+esc(hz)+' belum ada di daftar HSK 1–4. Kamu tetap bisa menambahkannya sendiri.</p><input id="cpy" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pinyin, mis. xué xí (boleh kosong)" aria-label="Pinyin"><input id="cid" class="sear" type="text" autocomplete="off" placeholder="Arti (boleh kosong)" aria-label="Arti"><button class="btn primary" data-act="mAddC">Tambah '+esc(hz)+'</button></div>';
@@ -288,11 +288,31 @@ Object.assign(ACT,{
   exGen:()=>{const m=mine[mui.sel];if(!m)return;delete gen.st[m.k];gen.chain=gen.chain.then(()=>genEx(m)).catch(()=>{});refreshEx(m.k);gen.st[m.k]='run';refreshEx(m.k)}
 });
 $('#view').addEventListener('input',e=>{if(e.target.id==='addq'){mui.q=e.target.value;const el=$('#sugg');if(el)el.innerHTML=suggHtml()}});
+function paintSug(){
+  document.querySelectorAll('#sugg .sug').forEach((b,i)=>{
+    const on=i===mui.sidx;
+    b.classList.toggle('sel',on);
+    if(on){b.setAttribute('aria-selected','true');b.scrollIntoView({block:'nearest'})}
+    else b.removeAttribute('aria-selected');
+  });
+}
+function moveSug(dir){
+  const n=mui.sug.length;if(!n)return;
+  const start=mui.sidx>=0?mui.sidx:(dir>0?-1:0);
+  for(let k=1;k<=n;k++){
+    const idx=(start+dir*k+n*2)%n;
+    if(!hasMine(mui.sug[idx].w)){mui.sidx=idx;paintSug();return}
+  }
+}
 $('#view').addEventListener('keydown',e=>{
-  if(e.target.id==='addq'&&e.key==='Enter'&&!e.isComposing){
+  if(e.target.id!=='addq'||e.isComposing)return;
+  if(e.key==='ArrowDown'){e.preventDefault();moveSug(1);return}
+  if(e.key==='ArrowUp'){e.preventDefault();moveSug(-1);return}
+  if(e.key==='Enter'){
     e.preventDefault();
-    const x=mui.sug[0];
-    if(x&&!hasMine(x.w))ACT.mAdd(null,'0');
+    const idx=mui.sidx>=0?mui.sidx:0;
+    const x=mui.sug[idx];
+    if(x&&!hasMine(x.w))ACT.mAdd(null,String(idx));
   }
 });
 $('#view').addEventListener('change',e=>{
