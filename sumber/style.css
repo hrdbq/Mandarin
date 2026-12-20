@@ -309,7 +309,10 @@ main{padding-block:18px calc(98px + env(safe-area-inset-bottom,0px));display:fle
 .tone .icon svg{width:18px;height:18px}
 
 /* Hafalan */
-.addbox{display:flex;flex-direction:column;gap:10px}
+.addbox{display:flex;flex-direction:column;gap:8px;position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--glass);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--glass-border);border-radius:16px;padding:12px;box-shadow:var(--glass-shadow)}
+@media(min-width:900px){.addbox{bottom:16px}}
+.addbox #sugg{max-height:42vh;overflow-y:auto}
+.addbox #sugg:empty{display:none}
 .lbl{font-weight:700}
 .addbox .sear,.custom .sear{width:100%}
 .sugl{display:flex;flex-direction:column;gap:8px}
@@ -348,7 +351,7 @@ body.auth-locked .app{display:block;min-height:100vh}
 body.auth-locked main.wrap{min-height:100vh;display:grid;place-items:center;padding-block:24px}
 :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-transparency:reduce){
-  .top,.bottom,.side{background:var(--surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .top,.bottom,.side,.addbox{background:var(--surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
 @keyframes viewEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .view-enter{animation:viewEnter .24s cubic-bezier(.22,1,.36,1) both}

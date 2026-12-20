@@ -17,7 +17,7 @@ function msearch(q){
 }
 function suggHtml(){
   const q=mui.q.trim();
-  if(!q){mui.sug=[];mui.sidx=-1;return '<p class="muted note">Ketik hanzi (misalnya 学习) atau pinyin (misalnya xuexi atau xué xí). Tanda nada boleh dikosongkan.</p>'}
+  if(!q){mui.sug=[];mui.sidx=-1;return ''}
   const r=msearch(q);mui.sug=r;mui.sidx=r.findIndex(x=>!hasMine(x.w));let h='';
   if(r.length&&hasMine(r[0].w))h+='<p class="note dupn" role="status"><b>'+esc(r[0].w.hz)+'</b> sudah ada di daftarmu, jadi tidak ditambahkan lagi.</p>';
   if(r.length)h+='<div class="sugl" role="listbox">'+r.map((x,i)=>{const have=hasMine(x.w),sel=i===mui.sidx;return '<button class="sug'+(have?' have':'')+(sel?' sel':'')+'" data-act="mAdd" data-v="'+i+'"'+(have?' disabled':'')+(sel?' aria-selected="true"':'')+'><span class="hz">'+esc(x.w.hz)+'</span><span><b class="pinyin">'+py(x.w.py)+'</b><br><span class="muted">'+esc(x.w.id)+'</span></span><span class="sg">'+(have?'Sudah ada':'Tambah')+'</span></button>'}).join('')+'</div>';
@@ -43,16 +43,16 @@ function mcardHtml(m,i){
   return '<div class="mcard ord">'+inner+'<div class="row mctl"><button class="btn" data-act="mMove" data-v="'+i+'|-1" aria-label="Geser '+esc(m.hz)+' ke atas"'+(i===0?' disabled':'')+'>↑</button><button class="btn" data-act="mMove" data-v="'+i+'|1" aria-label="Geser '+esc(m.hz)+' ke bawah"'+(i===mine.length-1?' disabled':'')+'>↓</button><select class="msel" data-i="'+i+'" aria-label="Pindahkan '+esc(m.hz)+' ke hari">'+opts+'</select></div></div>';
 }
 function vMineList(){
-  let h='<div class="addbox"><label class="lbl" for="addq">Tambah kata</label><input id="addq" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik hanzi atau pinyin" value="'+esc(mui.q)+'"><div id="sugg">'+suggHtml()+'</div></div>';
-  if(!mine.length)return h+'<div class="empty">Belum ada kata. Ketik hanzi atau pinyin di atas, lalu pilih kata yang muncul.</div>';
-  h+='<div class="msetup"><div class="row split"><b>'+mine.length+' kata dalam '+grpN()+' hari</b><button class="btn'+(mui.ord?' primary':'')+'" data-act="mOrd" aria-pressed="'+!!mui.ord+'">'+(mui.ord?'Selesai mengatur':'Atur urutan')+'</button></div>';
+  const box='<div class="addbox"><div id="sugg">'+suggHtml()+'</div><label class="lbl" for="addq">Tambah kata</label><input id="addq" class="sear" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ketik hanzi (学习) atau pinyin (xuexi) · Shift" value="'+esc(mui.q)+'"></div>';
+  if(!mine.length)return box+'<div class="empty">Belum ada kata. Ketik hanzi atau pinyin, lalu pilih kata yang muncul.</div>';
+  let h='<div class="msetup"><div class="row split"><b>'+mine.length+' kata dalam '+grpN()+' hari</b><button class="btn'+(mui.ord?' primary':'')+'" data-act="mOrd" aria-pressed="'+!!mui.ord+'">'+(mui.ord?'Selesai mengatur':'Atur urutan')+'</button></div>';
   h+='<div class="row"><span class="muted note">Kata per hari</span>'+chips(msize,'mSize',[5,10,15,20].map(n=>[n,String(n)]))+'<label class="muted note">Lainnya <input id="msz" class="sear" type="number" min="1" max="50" value="'+msize+'" aria-label="Jumlah kata per hari" style="width:4.5rem"></label></div>';
   h+='<p class="muted note">Kata baru masuk di akhir. '+(mui.ord?'Geser kata dengan tombol panah, atau pilih hari tujuannya. Kata di batas hari akan ikut bergeser ke hari sebelah.':'Klik kata untuk latihan menulis.')+'</p></div>';
   for(let g=0;g<grpN();g++){
     const a=g*msize,b=Math.min(mine.length,a+msize);
     h+='<section class="mgroup"><div class="row split"><h3>Hari '+(g+1)+' <span class="muted note">kata '+(a+1)+'–'+b+'</span></h3><div class="row"><a class="btn" href="#hafalan-kartu" data-act="mGrpCard" data-v="'+g+'">Flashcard</a><a class="btn" href="#hafalan-tulis" data-act="mOpen" data-v="'+a+'">Tulis</a></div></div><div class="mgrid">'+mine.slice(a,b).map((m,j)=>mcardHtml(m,a+j)).join('')+'</div></section>';
   }
-  return h;
+  return h+box;
 }
 function vMineWrite(){
   if(!mine.length)return '<div class="empty">Belum ada kata. Tambahkan dulu di <a href="#hafalan">Daftar</a>.</div>';
