@@ -89,7 +89,7 @@ function mDetailHtml(hs){
   h+='<div class="muted" style="font-size:1rem">'+(m.id?esc(m.id):'<i>Belum ada arti</i>')+'</div>';
   if(m.ex)h+='<div class="use"><div class="ex" style="border:0;padding:0"><div class="txt"><div class="flex items-center gap-1.5">'+spkBtn(m.ex[0])+'<div class="hz">'+hzSp(m.ex[0],m.ex[1],m.hz)+'</div></div><div class="pinyin">'+py(m.ex[1])+'</div><div class="muted">'+esc(m.ex[2])+'</div></div></div></div>';
   h+=homListHtml(i,hs,'mDetail');
-  h+='<div class="row split" style="margin-top:4px"><a class="btn primary" href="#hafalan-tulis" data-act="mOpen" data-v="'+i+'">Latihan menulis</a>';
+  h+='<div class="row split" style="gap:8px;margin-top:4px"><a class="btn primary" href="#hafalan-tulis" data-act="mOpen" data-v="'+i+'">Latihan menulis</a>';
   h+=mui.detailDel===m.k?'<div class="row"><button type="button" class="btn warn" data-act="mDetailDelYes">Ya, hapus</button><button type="button" class="btn" data-act="mDetailDelNo">Batal</button></div>':'<button type="button" class="btn" data-act="mDetailDel">Hapus</button>';
   h+='</div></div>';
   return h;
